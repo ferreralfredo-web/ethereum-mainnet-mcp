@@ -1,5 +1,3 @@
-# ethereum-mainnet-mcp
-MCP Server &amp; Direct-to-Origin Bare-Metal Ethereum Mainnet RPC (Nethermind + Lighthouse, EU GDPR Zero-Logs) for Claude Code, Cursor &amp; Windsurf.
 # Ethereum Mainnet MCP Server — Ferrer RPC Cloud
 
 Connect **Claude Code**, **Cursor**, **Windsurf**, and any Model Context Protocol (MCP) client directly to a dedicated **bare-metal Ethereum Mainnet** node in Europe (Catalonia, EU).
@@ -14,10 +12,10 @@ Connect **Claude Code**, **Cursor**, **Windsurf**, and any Model Context Protoco
 ## Quick Setup (10 Seconds)
 
 ### 1. Get your API Key
-Obtain an instant flat-rate API key at [ferreralfredo.com](https://ferreralfredo.com).
+Obtain an instant flat-rate API key (**Pro** or **Enterprise** plan) at [ferreralfredo.com](https://ferreralfredo.com).
 
 ### 2. Configure your MCP Client
-Add the following block to your MCP configuration file:
+Add the following block to your MCP configuration file (or copy [mcp-config.example.json](./mcp-config.example.json)):
 
 - **Claude Code / Claude Desktop:** `claude_desktop_config.json`
 - **Cursor:** `.cursor/mcp.json`
@@ -33,19 +31,21 @@ Add the following block to your MCP configuration file:
 }
 ```
 
-*(Note: Verify the exact `/mcp/v1/` path format from your dashboard email or the "10-Second Integration" tab on [ferreralfredo.com](https://ferreralfredo.com)).*
-
 ---
 
-## What You Can Ask Your AI Agent
-Once connected, your AI assistant can query live Ethereum Mainnet state directly without rate-limit bottlenecks:
-- *"Check the latest finalized block and current base fee on Ethereum Mainnet."*
-- *"Inspect the bytecode and recent logs for contract `0x...`."*
-- *"Simulate a transaction or check wallet balance and nonce before broadcasting."*
+## Available MCP Tools (Pro & Enterprise Plans)
+
+This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/list`, `tools/call`) at `POST https://ferreralfredo.com<API_KEY>` and exposes the following native tools to your AI agent:
+
+- **`eth_mainnet_status`**: Returns live Ethereum Mainnet block height and current gas price directly from our Nethermind execution node.
+- **`eth_get_balance`**: Returns the live ETH and Wei balance for any `0x` address.
+- **`audit_smart_contract`**: Runs an automated AI security scan on smart contract bytecode using our local GPU inference engine (informational analysis, 100% private — no code is ever sent to third-party AI clouds).
 
 ---
 
 ## Infrastructure Specs
-- **Topology:** Direct-to-Origin dedicated bare-metal (Catalonia, Spain, EU)
+- **Topology:** Direct-to-Origin dedicated bare-metal (Catalonia, EU)
 - **Capacity Policy:** Strictly capped active subscriptions per physical node to guarantee unthrottled RPS
+- **Machine-Readable Specs:** [`llms.txt`](https://ferreralfredo.com) · [`SKILL.md`](https://ferreralfredo.com)
 - **Operator:** Estrategias y Desarrollos de Mercados SL
+
