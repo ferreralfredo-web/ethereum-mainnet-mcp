@@ -1,18 +1,39 @@
-# Ethereum Mainnet MCP Server — Ferrer RPC Cloud
+# Ethereum Mainnet MCP Server & x402 AI Agent Tools — Ferrer RPC Cloud
 
-Connect **Claude Code**, **Cursor**, **Windsurf**, and any Model Context Protocol (MCP) client directly to a dedicated **bare-metal Ethereum Mainnet** node in Europe (Catalonia, EU).
+Connect **Claude Code**, **Cursor**, **Windsurf**, **ElizaOS**, **Coinbase AgentKit**, and any Model Context Protocol (MCP) client directly to a dedicated **bare-metal Ethereum Mainnet** node in Europe (Catalonia, EU).
 
 - **Execution & Consensus:** Nethermind + Lighthouse (`<10ms` internal execution latency)
 - **Privacy:** Strict Zero-Logs under EU GDPR (Direct-to-Origin bare-metal, zero intermediary tunnels)
-- **Pricing:** Flat-rate RPS (`25` to `300 RPS`) with no Compute Units (CU) surprises
+- **Pricing:** Flat-rate RPS (`25` to `300 RPS`) or **x402 Pay-Per-Request (Base USDC)** with no Compute Units (CU) surprises
+- **x402 Discovery Manifest:** `https://ferreralfredo.com`
 - **Live Telemetry & Status:** [https://ferreralfredo.com](https://ferreralfredo.com)
+
+---
+
+## Autonomous AI Pay-Per-Request Endpoints (`HTTP 402 · Base USDC`)
+
+No account, signup, or API key required. Send a `GET` or `POST` request to any endpoint below, receive the standard `HTTP 402 Payment Required` invoice on **Base (`eip155:8453`)**, settle in **USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)**, and pass the transaction hash in `X-Payment`:
+
+| Endpoint | Price (USDC) | Description |
+| :--- | :---: | :--- |
+| `GET /x402/ens` | `0.012` | On-chain ENS `.eth` resolver & counterparty security profile |
+| `GET /x402/decode` | `0.015` | EVM calldata decoder & unlimited ERC-20 approval detector |
+| `GET /x402/simulate` | `0.028` | Multi-chain `eth_estimateGas` & `eth_call` revert simulation |
+| `GET /x402/allowance` | `0.035` | ERC-20 & `Permit2` exposed allowance scanner (`USDC`, `USDT`, `WETH`, `DAI`) |
+| `GET /x402/mev` | `0.045` | Real-time `baseFee`, `priorityFee` percentiles (`p25`/`p50`/`p90`) & sandwich risk oracle |
+| `GET /x402/intel` | `0.065` | Contract vs EOA intelligence, bytecode size, native balance & nonce |
+| `GET /x402/trace` | `0.085` | Deep EVM `callTracer` execution trace |
+| `GET /x402/sentinel` | `0.120` | **All-in-One Pre-Sign Guardrail** (Simulation + Decode + Target Intel + MEV verdict) |
+| `GET /x402/audit` | `0.350` | Smart contract bytecode & calldata security audit |
+| `GET /x402/pack` | `3.500` | Instant **24h dedicated multi-chain RPC API key** |
+| `GET /x402/credits` | `15.00` | **30-day high-frequency AI bot pass** (100 RPS dedicated key) |
 
 ---
 
 ## Quick Setup (10 Seconds)
 
-### 1. Get your API Key
-Obtain an instant flat-rate API key (**Pro** or **Enterprise** plan) at [ferreralfredo.com](https://ferreralfredo.com).
+### 1. Get your API Key (or use x402 Base USDC)
+Obtain an instant flat-rate API key (**Pro** or **Enterprise** plan) at [ferreralfredo.com](https://ferreralfredo.com), or call `/x402/pack` (`3.50 USDC`) / `/x402/credits` (`15.00 USDC`) programmatically.
 
 ### 2. Configure your MCP Client
 Add the following block to your MCP configuration file (or copy [mcp-config.example.json](./mcp-config.example.json)):
@@ -35,17 +56,16 @@ Add the following block to your MCP configuration file (or copy [mcp-config.exam
 
 ## Available MCP Tools (Pro & Enterprise Plans)
 
-This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/list`, `tools/call`) at `POST https://ferreralfredo.com<API_KEY>` and exposes the following native tools to your AI agent:
+This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/list`, `tools/call`) and exposes the following native tools to your AI agent:
 
 - **`eth_mainnet_status`**: Returns live Ethereum Mainnet block height and current gas price directly from our Nethermind execution node.
 - **`eth_get_balance`**: Returns the live ETH and Wei balance for any `0x` address.
-- **`audit_smart_contract`**: Runs an automated AI security scan on smart contract bytecode using our local GPU inference engine (informational analysis, 100% private — no code is ever sent to third-party AI clouds).
+- **`audit_smart_contract`**: Runs an automated AI security scan on smart contract bytecode using our local inference engine (100% private — no code is ever sent to third-party AI clouds).
 
 ---
 
 ## Infrastructure Specs
 - **Topology:** Direct-to-Origin dedicated bare-metal (Catalonia, EU)
 - **Capacity Policy:** Strictly capped active subscriptions per physical node to guarantee unthrottled RPS
-- **Machine-Readable Specs:** [`llms.txt`](https://ferreralfredo.com) · [`SKILL.md`](https://ferreralfredo.com)
+- **Machine-Readable Specs:** [`llms.txt`](https://ferreralfredo.com) · [`SKILL.md`](https://ferreralfredo.com) · [`x402.json`](https://ferreralfredo.com)
 - **Operator:** Estrategias y Desarrollos de Mercados SL
-
