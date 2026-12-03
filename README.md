@@ -24,16 +24,19 @@ No account, signup, or API key required. Send a `GET` or `POST` request to any e
 | `GET /x402/intel` | `0.065` | Contract vs EOA intelligence, bytecode size, native balance & nonce |
 | `GET /x402/trace` | `0.085` | Deep EVM `callTracer` execution trace |
 | `GET /x402/sentinel` | `0.120` | **All-in-One Pre-Sign Guardrail** (Simulation + Decode + Target Intel + MEV verdict) |
+| `GET /x402/token-launch` | `0.250` | **New Token Anti-Honeypot Scanner** (Blacklist, Pause, Mint & Upgradeable Proxy trap checks) |
 | `GET /x402/audit` | `0.350` | Smart contract bytecode & calldata security audit |
 | `GET /x402/pack` | `3.500` | Instant **24h dedicated multi-chain RPC API key** |
+| `GET /x402/whale-watch` | `9.900` | **7-day real-time whale & pool webhook subscription** (up to 10 wallets) |
 | `GET /x402/credits` | `15.00` | **30-day high-frequency AI bot pass** (100 RPS dedicated key) |
+| `GET /x402/enterprise-pass` | `99.00` | **30-day Enterprise bare-metal node pass** (300 RPS · Priority Routing) |
 
 ---
 
 ## Quick Setup (10 Seconds)
 
 ### 1. Get your API Key (or use x402 Base USDC)
-Obtain an instant flat-rate API key (**Pro** or **Enterprise** plan) at [ferreralfredo.com](https://ferreralfredo.com), or call `/x402/pack` (`3.50 USDC`) / `/x402/credits` (`15.00 USDC`) programmatically.
+Obtain an instant flat-rate API key (**Pro** or **Enterprise** plan) at [ferreralfredo.com](https://ferreralfredo.com), or call `/x402/pack` (`3.50 USDC`), `/x402/credits` (`15.00 USDC`), or `/x402/enterprise-pass` (`99.00 USDC`) programmatically.
 
 ### 2. Configure your MCP Client
 Add the following block to your MCP configuration file (or copy [mcp-config.example.json](./mcp-config.example.json)):
