@@ -18,12 +18,15 @@ No account, signup, or API key required. Send a `GET` or `POST` request to any e
 | :--- | :---: | :--- |
 | `GET /x402/ens` | `0.012` | On-chain ENS `.eth` resolver & counterparty security profile |
 | `GET /x402/decode` | `0.015` | EVM calldata decoder & unlimited ERC-20 approval detector |
+| `GET /x402/tx-receipt` | `0.020` | Certified on-chain TX receipt & block finality verifier |
 | `GET /x402/simulate` | `0.028` | Multi-chain `eth_estimateGas` & `eth_call` revert simulation |
+| `GET /x402/abi-fetch` | `0.030` | Contract proxy (`EIP-1967`/`EIP-1167`) & bytecode selector extractor |
 | `GET /x402/allowance` | `0.035` | ERC-20 & `Permit2` exposed allowance scanner (`USDC`, `USDT`, `WETH`, `DAI`) |
 | `GET /x402/mev` | `0.045` | Real-time `baseFee`, `priorityFee` percentiles (`p25`/`p50`/`p90`) & sandwich risk oracle |
 | `GET /x402/intel` | `0.065` | Contract vs EOA intelligence, bytecode size, native balance & nonce |
 | `GET /x402/trace` | `0.085` | Deep EVM `callTracer` execution trace |
 | `GET /x402/sentinel` | `0.120` | **All-in-One Pre-Sign Guardrail** (Simulation + Decode + Target Intel + MEV verdict) |
+| `GET /x402/private-tx` | `0.150` | **Direct Bare-Metal P2P Raw TX Broadcaster** (Strict Zero-Logs) |
 | `GET /x402/token-launch` | `0.250` | **New Token Anti-Honeypot Scanner** (Blacklist, Pause, Mint & Upgradeable Proxy trap checks) |
 | `GET /x402/audit` | `0.350` | Smart contract bytecode & calldata security audit |
 | `GET /x402/pack` | `3.500` | Instant **24h dedicated multi-chain RPC API key** |
