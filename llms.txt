@@ -1,0 +1,45 @@
+# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 17 Autonomous x402 AI Tools (EU / Barcelona)
+> Operator: Estrategias y Desarrollos de Mercados SL (CIF B67498667) · Location: Catalonia, Spain (EU)
+> Website: https://ferreralfredo.com
+> x402 Discovery Manifest: https://ferreralfredo.com/.well-known/x402.json
+> GitHub MCP Server: https://github.com/ferreralfredo-web/ethereum-mainnet-mcp
+> Privacy & Compliance: Strict Zero-Logs (EU GDPR), Non-Custodial, EU VIES B2B VAT Reverse Charge
+
+## 1. Autonomous Pay-Per-Request Endpoints for AI Agents (HTTP 402 · Base USDC)
+- Payment Network: Base Mainnet (eip155:8453)
+- Asset: USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)
+- Settlement: Send GET/POST to endpoint -> receive HTTP 402 invoice -> pay USDC on Base -> pass tx hash in `X-Payment` header.
+
+### Micro-Queries & Verification (0.012 – 0.035 USDC)
+- GET /x402/ens (0.012 USDC): On-chain ENS .eth resolver & counterparty security profile (EOA vs Contract, ETH balance, nonce).
+- GET /x402/decode (0.015 USDC): EVM calldata decoder & unlimited ERC-20 approval detector.
+- GET /x402/tx-receipt (0.020 USDC): Certified on-chain transaction receipt, block number, confirmations & logs count.
+- GET /x402/simulate (0.028 USDC): Multi-chain eth_estimateGas & eth_call pre-execution revert check.
+- GET /x402/abi-fetch (0.030 USDC): EIP-1967 proxy implementation resolver & contract bytecode function selector extractor.
+- GET /x402/allowance (0.035 USDC): ERC-20 & Permit2 exposed allowance scanner (USDC, USDT, WETH, DAI).
+
+### MEV Oracles, Deep Intelligence & Pre-Sign Guardrails (0.045 – 0.350 USDC)
+- GET /x402/mev (0.045 USDC): Live baseFeeGwei, priorityFee percentiles (p25/p50/p90) & sandwich protection advisor.
+- GET /x402/intel (0.065 USDC): On-chain address intelligence (EOA vs SMART_CONTRACT, bytecode size, balance, nonce) in <10ms.
+- GET /x402/trace (0.085 USDC): Deep EVM callTracer execution trace.
+- GET /x402/sentinel (0.120 USDC): All-in-one pre-sign guardrail combining simulation, calldata decode, target intel & MEV gas check.
+- GET /x402/private-tx (0.150 USDC): Direct bare-metal P2P raw transaction broadcaster (eth_sendRawTransaction) with strict Zero-Logs.
+- GET /x402/token-launch (0.250 USDC): New ERC-20 token anti-honeypot & bytecode trap scanner (blacklist, pause, mint, upgradeable proxy).
+- GET /x402/audit (0.350 USDC): Automated smart contract bytecode & calldata security audit.
+
+### Dedicated Passes, Whale Alerts & High-Frequency Bot Keys (3.50 – 99.00 USDC)
+- GET /x402/pack (3.50 USDC): Instant 24h dedicated multi-chain RPC API key.
+- GET /x402/whale-watch (9.90 USDC): 7-day real-time whale & pool movement webhook subscription (up to 10 wallets).
+- GET /x402/credits (15.00 USDC): 30-day high-frequency AI bot pass (100 RPS dedicated key).
+- GET /x402/agent-cluster (99.00 USDC): 30-day Enterprise bare-metal node access (300 RPS, priority routing).
+
+## 2. Dedicated Flat-Rate Bare-Metal RPC & Webhooks (30-Day Prepaid · EUR / ETH)
+- Developer (25 RPS): 39 EUR / 0.025 ETH — HTTPS & WSS, zero Compute Units caps.
+- Pro (100 RPS): 89 EUR / 0.057 ETH — HTTPS, WSS, Beacon API, Local AI Audit, TX Simulation & MCP Server.
+- Enterprise (300 RPS): 199 EUR – 499 EUR — Single/Dual/Tri-Chain (Ethereum, Arbitrum One, Base), IP Whitelisting & Anti-MEV.
+- AI On-Chain Webhooks: Starter 29 EUR (5 wallets) · AI Pro 69 EUR (25 wallets + local Ollama risk summary).
+
+### Additional x402 Endpoints
+- `/x402/gas-oracle` (0.01 USDC): Live block baseFeeGwei & p25/p50/p90 priority fee percentiles — `https://ferreralfredo.com/x402/gas-oracle`
+- `/x402/pool-spot` (0.02 USDC): Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader — `https://ferreralfredo.com/x402/pool-spot`
+- `/x402/mempool-watch` (0.04 USDC): Real-time pending mempool transaction count & txpool inspector — `https://ferreralfredo.com/x402/mempool-watch`

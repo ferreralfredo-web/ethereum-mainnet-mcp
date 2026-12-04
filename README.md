@@ -75,3 +75,8 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - **Capacity Policy:** Strictly capped active subscriptions per physical node to guarantee unthrottled RPS
 - **Machine-Readable Specs:** [`llms.txt`](https://ferreralfredo.com) · [`SKILL.md`](https://ferreralfredo.com) · [`x402.json`](https://ferreralfredo.com)
 - **Operator:** Estrategias y Desarrollos de Mercados SL
+
+### Expanded x402 Tool Catalog (20 Endpoints Live)
+- `/x402/gas-oracle` (**0.01 USDC** on Base): Live block baseFeeGwei & p25/p50/p90 priority fee percentiles — `https://ferreralfredo.com/x402/gas-oracle`
+- `/x402/pool-spot` (**0.02 USDC** on Base): Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader — `https://ferreralfredo.com/x402/pool-spot`
+- `/x402/mempool-watch` (**0.04 USDC** on Base): Real-time pending mempool transaction count & txpool inspector — `https://ferreralfredo.com/x402/mempool-watch`
