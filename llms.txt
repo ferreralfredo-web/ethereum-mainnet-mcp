@@ -43,3 +43,4 @@
 - `/x402/gas-oracle` (0.01 USDC): Live block baseFeeGwei & p25/p50/p90 priority fee percentiles — `https://ferreralfredo.com/x402/gas-oracle`
 - `/x402/pool-spot` (0.02 USDC): Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader — `https://ferreralfredo.com/x402/pool-spot`
 - `/x402/mempool-watch` (0.04 USDC): Real-time pending mempool transaction count & txpool inspector — `https://ferreralfredo.com/x402/mempool-watch`
+- **POST /x402/ai-explain-tx (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer.

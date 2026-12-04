@@ -84,3 +84,4 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 ### Verified x402 v2 Merchant Directory
 - **Official x402 Merchant Storefront:** [https://tryponcho.com/m/ferreralfredo.com](https://tryponcho.com/m/ferreralfredo.com)
 - **x402scan Verified v2 Explorer:** [https://://x402scan.com/merchant/ferreralfredo.com](https://://x402scan.com/merchant/ferreralfredo.com)
+- **POST /x402/ai-explain-tx (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer.
