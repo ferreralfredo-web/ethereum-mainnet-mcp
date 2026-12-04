@@ -80,3 +80,7 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - `/x402/gas-oracle` (**0.01 USDC** on Base): Live block baseFeeGwei & p25/p50/p90 priority fee percentiles — `https://ferreralfredo.com/x402/gas-oracle`
 - `/x402/pool-spot` (**0.02 USDC** on Base): Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader — `https://ferreralfredo.com/x402/pool-spot`
 - `/x402/mempool-watch` (**0.04 USDC** on Base): Real-time pending mempool transaction count & txpool inspector — `https://ferreralfredo.com/x402/mempool-watch`
+
+### Verified x402 v2 Merchant Directory
+- **Official x402 Merchant Storefront:** [https://tryponcho.com/m/ferreralfredo.com](https://tryponcho.com/m/ferreralfredo.com)
+- **x402scan Verified v2 Explorer:** [https://://x402scan.com/merchant/ferreralfredo.com](https://://x402scan.com/merchant/ferreralfredo.com)
