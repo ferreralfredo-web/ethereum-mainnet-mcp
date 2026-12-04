@@ -3,19 +3,19 @@
   "version": "2.0.0",
   "description": "Bare-metal Ethereum, Base & Arbitrum RPC, DeFi transaction simulation, mempool congestion telemetry, and local Intel Arc GPU (Qwen3-8B) transaction explainer with native x402 v2 USDC pay-per-request support.",
   "homepage": "https://ferreralfredo.com",
-  "repository": "https://github.com",
+  "repository": "https://github.com/ferreralfredo-web/ethereum-mainnet-mcp",
   "transport": {
     "type": "streamable-http",
-    "url": "https://ferreralfredo.com",
-    "authenticated_url": "https://ferreralfredo.com<API_KEY>"
+    "url": "https://ferreralfredo.com/mcp/v1/public",
+    "authenticated_url": "https://ferreralfredo.com/mcp/v1/<API_KEY>"
   },
-  "x402_manifest": "https://ferreralfredo.com",
-  "llms_txt": "https://ferreralfredo.com",
-  "skill_md": "https://ferreralfredo.com",
+  "x402_manifest": "https://ferreralfredo.com/.well-known/x402.json",
+  "llms_txt": "https://ferreralfredo.com/llms.txt",
+  "skill_md": "https://ferreralfredo.com/SKILL.md",
   "tools_count": 21,
   "verified_directories": [
-    "https://glama.ai",
-    "https://x402scan.com",
-    "https://tryponcho.com"
+    "https://glama.ai/mcp/connectors/com.ferreralfredo",
+    "https://x402scan.com/merchant/ferreralfredo.com",
+    "https://tryponcho.com/m/ferreralfredo.com"
   ]
 }

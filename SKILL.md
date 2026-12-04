@@ -36,7 +36,7 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 ## Dedicated RPC & MCP Endpoints (Flat-Rate API Key)
 - **JSON-RPC HTTPS:** `https://ferreralfredo.com/v1/YOUR_API_KEY`
 - **WebSocket WSS:** `wss://://ferreralfredo.com`
-- **MCP Server:** `https://ferreralfredo.com/mcp/v1/YOUR_API_KEY`
+- **MCP Server:** `https://ferreralfredo.com/mcp/v1/public/v1/public/v1/YOUR_API_KEY`
 
 - GET /x402/gas-oracle?chain=ethereum (0.008 USDC): BaseFee & PriorityFee percentiles.
 - GET /x402/pool-spot?pool=0x...&chain=base (0.015 USDC): Uniswap v2/v3 pool reserves & spot.
