@@ -24,12 +24,12 @@
 - GET /x402/trace (0.085 USDC): Deep EVM callTracer execution trace.
 - GET /x402/sentinel (0.120 USDC): All-in-one pre-sign guardrail combining simulation, calldata decode, target intel & MEV gas check.
 - GET /x402/private-tx (0.150 USDC): Direct bare-metal P2P raw transaction broadcaster (eth_sendRawTransaction) with strict Zero-Logs.
-- GET /x402/token-launch (0.250 USDC): New ERC-20 token anti-honeypot & bytecode trap scanner (blacklist, pause, mint, upgradeable proxy).
+- GET /x402/token-launch (0.080 USDC): New ERC-20 token anti-honeypot & bytecode trap scanner (blacklist, pause, mint, upgradeable proxy).
 - GET /x402/audit (0.350 USDC): Automated smart contract bytecode & calldata security audit.
 
 ### Dedicated Passes, Whale Alerts & High-Frequency Bot Keys (3.50 – 99.00 USDC)
 - GET /x402/pack (3.50 USDC): Instant 24h dedicated multi-chain RPC API key.
-- GET /x402/whale-watch (9.90 USDC): 7-day real-time whale & pool movement webhook subscription (up to 10 wallets).
+- GET /x402/whale-watch (0.050 USDC): 7-day real-time whale & pool movement webhook subscription (up to 10 wallets).
 - GET /x402/credits (15.00 USDC): 30-day high-frequency AI bot pass (100 RPS dedicated key).
 - GET /x402/agent-cluster (99.00 USDC): 30-day Enterprise bare-metal node access (300 RPS, priority routing).
 

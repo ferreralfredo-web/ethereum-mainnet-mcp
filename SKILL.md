@@ -26,10 +26,10 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 9. **`GET https://ferreralfredo.com/x402/trace`** (`0.085 USDC`) — Deep EVM `callTracer` execution trace.
 10. **`GET https://ferreralfredo.com/x402/sentinel`** (`0.120 USDC`) — All-in-one pre-sign guardrail (Simulation + Decode + Target Intel + MEV verdict).
 11. **`GET https://ferreralfredo.com/x402/private-tx`** (`0.150 USDC`) — Direct bare-metal P2P raw TX broadcaster (`eth_sendRawTransaction`, Zero-Logs).
-12. **`GET https://ferreralfredo.com/x402/token-launch`** (`0.250 USDC`) — New token anti-honeypot & bytecode trap scanner.
+12. **`GET https://ferreralfredo.com/x402/token-launch`** (`0.080 USDC`) — New token anti-honeypot & bytecode trap scanner.
 13. **`GET https://ferreralfredo.com/x402/audit`** (`0.350 USDC`) — Smart contract bytecode & calldata security audit.
 14. **`GET https://ferreralfredo.com/x402/pack`** (`3.50 USDC`) — Instant 24h dedicated multi-chain RPC API key.
-15. **`GET https://ferreralfredo.com/x402/whale-watch`** (`9.90 USDC`) — 7-day real-time whale & pool webhook subscription (up to 10 wallets).
+15. **`GET https://ferreralfredo.com/x402/whale-watch`** (`0.050 USDC`) — 7-day real-time whale & pool webhook subscription (up to 10 wallets).
 16. **`GET https://ferreralfredo.com/x402/credits`** (`15.00 USDC`) — 30-day high-frequency AI bot pass (100 RPS dedicated key).
 17. **`GET https://ferreralfredo.com/x402/agent-cluster`** (`99.00 USDC`) — 30-day Autonomous AI Agent Cluster pass (300 RPS).
 

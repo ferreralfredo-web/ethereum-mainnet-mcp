@@ -1,0 +1,171 @@
+{
+  "x402Version": 1,
+  "provider": "Ferrer RPC Cloud",
+  "network": "base",
+  "chainId": 8453,
+  "currency": "USDC",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0x7AfC67828B64021F4Cfcd2F64e14D828c6659d84",
+  "endpoints": [
+    {
+      "id": "simulate",
+      "method": "POST",
+      "path": "/x402/simulate",
+      "url": "https://ferreralfredo.com/x402/simulate",
+      "priceUSDC": "0.028",
+      "description": "EVM simulation"
+    },
+    {
+      "id": "audit",
+      "method": "POST",
+      "path": "/x402/audit",
+      "url": "https://ferreralfredo.com/x402/audit",
+      "priceUSDC": "0.350",
+      "description": "Contract security audit"
+    },
+    {
+      "id": "pack",
+      "method": "POST",
+      "path": "/x402/pack",
+      "url": "https://ferreralfredo.com/x402/pack",
+      "priceUSDC": "3.50",
+      "description": "24h RPC & x402 pass"
+    },
+    {
+      "id": "mev",
+      "method": "POST",
+      "path": "/x402/mev",
+      "url": "https://ferreralfredo.com/x402/mev",
+      "priceUSDC": "0.045",
+      "description": "MEV risk simulator"
+    },
+    {
+      "id": "decode",
+      "method": "POST",
+      "path": "/x402/decode",
+      "url": "https://ferreralfredo.com/x402/decode",
+      "priceUSDC": "0.015",
+      "description": "ABI/calldata decoder"
+    },
+    {
+      "id": "intel",
+      "method": "POST",
+      "path": "/x402/intel",
+      "url": "https://ferreralfredo.com/x402/intel",
+      "priceUSDC": "0.065",
+      "description": "Wallet risk intel"
+    },
+    {
+      "id": "trace",
+      "method": "POST",
+      "path": "/x402/trace",
+      "url": "https://ferreralfredo.com/x402/trace",
+      "priceUSDC": "0.085",
+      "description": "Full debug_traceCall"
+    },
+    {
+      "id": "allowance",
+      "method": "POST",
+      "path": "/x402/allowance",
+      "url": "https://ferreralfredo.com/x402/allowance",
+      "priceUSDC": "0.035",
+      "description": "Token approval scanner"
+    },
+    {
+      "id": "ens",
+      "method": "POST",
+      "path": "/x402/ens",
+      "url": "https://ferreralfredo.com/x402/ens",
+      "priceUSDC": "0.012",
+      "description": "ENS resolver"
+    },
+    {
+      "id": "sentinel",
+      "method": "POST",
+      "path": "/x402/sentinel",
+      "url": "https://ferreralfredo.com/x402/sentinel",
+      "priceUSDC": "0.120",
+      "description": "Anomaly sentinel"
+    },
+    {
+      "id": "credits",
+      "method": "POST",
+      "path": "/x402/credits",
+      "url": "https://ferreralfredo.com/x402/credits",
+      "priceUSDC": "15.00",
+      "description": "30d prepaid credits"
+    },
+    {
+      "id": "token-launch",
+      "method": "POST",
+      "path": "/x402/token-launch",
+      "url": "https://ferreralfredo.com/x402/token-launch",
+      "priceUSDC": "0.080",
+      "description": "Anti-honeypot scanner"
+    },
+    {
+      "id": "whale-watch",
+      "method": "POST",
+      "path": "/x402/whale-watch",
+      "url": "https://ferreralfredo.com/x402/whale-watch",
+      "priceUSDC": "0.050",
+      "description": "Whale transfer scanner"
+    },
+    {
+      "id": "agent-cluster",
+      "method": "POST",
+      "path": "/x402/agent-cluster",
+      "url": "https://ferreralfredo.com/x402/agent-cluster",
+      "priceUSDC": "99.00",
+      "description": "30d 300 RPS cluster"
+    },
+    {
+      "id": "tx-receipt",
+      "method": "POST",
+      "path": "/x402/tx-receipt",
+      "url": "https://ferreralfredo.com/x402/tx-receipt",
+      "priceUSDC": "0.020",
+      "description": "Tx receipt analyzer"
+    },
+    {
+      "id": "abi-fetch",
+      "method": "POST",
+      "path": "/x402/abi-fetch",
+      "url": "https://ferreralfredo.com/x402/abi-fetch",
+      "priceUSDC": "0.030",
+      "description": "Verified ABI fetcher"
+    },
+    {
+      "id": "private-tx",
+      "method": "POST",
+      "path": "/x402/private-tx",
+      "url": "https://ferreralfredo.com/x402/private-tx",
+      "priceUSDC": "0.150",
+      "description": "MEV-protected relay"
+    },
+    {
+      "id": "gas-oracle",
+      "method": "POST",
+      "path": "/x402/gas-oracle",
+      "url": "https://ferreralfredo.com/x402/gas-oracle",
+      "priceUSDC": "0.010",
+      "description": "Live gas percentiles"
+    },
+    {
+      "id": "pool-spot",
+      "method": "POST",
+      "path": "/x402/pool-spot",
+      "url": "https://ferreralfredo.com/x402/pool-spot",
+      "priceUSDC": "0.020",
+      "description": "Uniswap V3 spot price"
+    },
+    {
+      "id": "mempool-watch",
+      "method": "POST",
+      "path": "/x402/mempool-watch",
+      "url": "https://ferreralfredo.com/x402/mempool-watch",
+      "priceUSDC": "0.040",
+      "description": "Pending mempool count"
+    }
+  ]
+}
