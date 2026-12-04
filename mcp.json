@@ -1,159 +1,21 @@
 {
-  "schema_version": "1.0",
-  "name": "ferrer-rpc-cloud-x402",
-  "description": "Bare-Metal European Ethereum & L2 RPC + 11 Autonomous AI Security, Simulation, ENS & MEV Tools with Base USDC x402 Micropayments (Zero-Logs).",
-  "provider": {
-    "name": "Ferrer RPC Cloud",
+  "name": "Ferrer RPC Cloud \u2014 Ethereum & DeFi x402 MCP",
+  "version": "2.0.0",
+  "description": "Bare-metal Ethereum, Base & Arbitrum RPC, DeFi transaction simulation, mempool congestion telemetry, and local Intel Arc GPU (Qwen3-8B) transaction explainer with native x402 v2 USDC pay-per-request support.",
+  "homepage": "https://ferreralfredo.com",
+  "repository": "https://github.com",
+  "transport": {
+    "type": "streamable-http",
     "url": "https://ferreralfredo.com",
-    "location": "Barcelona, EU"
+    "authenticated_url": "https://ferreralfredo.com<API_KEY>"
   },
-  "discovery": {
-    "x402": "https://ferreralfredo.com/.well-known/x402.json"
-  },
-  "payment": {
-    "protocol": "x402",
-    "network": "eip155:8453",
-    "currency": "USDC",
-    "wallet": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84"
-  },
-  "tools": [
-    {
-      "name": "x402_sentinel",
-      "price_usdc": "0.12",
-      "endpoint": "https://ferreralfredo.com/x402/sentinel",
-      "description": "All-in-one pre-sign guardrail: simulates TX, decodes calldata, inspects target contract & checks MEV gas."
-    },
-    {
-      "name": "x402_credits",
-      "price_usdc": "15.00",
-      "endpoint": "https://ferreralfredo.com/x402/credits",
-      "description": "30-day high-frequency bot API key (100 RPS) paid in Base USDC."
-    },
-    {
-      "name": "x402_simulate",
-      "price_usdc": "0.028",
-      "endpoint": "https://ferreralfredo.com/x402/simulate",
-      "description": "Multi-chain eth_estimateGas and eth_call revert check."
-    },
-    {
-      "name": "x402_audit",
-      "price_usdc": "0.35",
-      "endpoint": "https://ferreralfredo.com/x402/audit",
-      "description": "Smart contract bytecode & calldata security audit."
-    },
-    {
-      "name": "x402_pack",
-      "price_usdc": "3.50",
-      "endpoint": "https://ferreralfredo.com/x402/pack",
-      "description": "Instant 24h multi-chain RPC API key."
-    },
-    {
-      "name": "x402_mev",
-      "price_usdc": "0.045",
-      "endpoint": "https://ferreralfredo.com/x402/mev",
-      "description": "Real-time baseFee, priorityFee percentiles (p25/p50/p90) & sandwich protection."
-    },
-    {
-      "name": "x402_decode",
-      "price_usdc": "0.015",
-      "endpoint": "https://ferreralfredo.com/x402/decode",
-      "description": "EVM calldata decoder & unlimited approval risk detector."
-    },
-    {
-      "name": "x402_intel",
-      "price_usdc": "0.065",
-      "endpoint": "https://ferreralfredo.com/x402/intel",
-      "description": "On-chain address intelligence (EOA vs Smart Contract, bytecode size, balance, nonce)."
-    },
-    {
-      "name": "x402_trace",
-      "price_usdc": "0.085",
-      "endpoint": "https://ferreralfredo.com/x402/trace",
-      "description": "Deep EVM callTracer simulation."
-    },
-    {
-      "name": "x402_allowance",
-      "price_usdc": "0.035",
-      "endpoint": "https://ferreralfredo.com/x402/allowance",
-      "description": "ERC-20 & Permit2 exposed allowance scanner (USDC, USDT, WETH, DAI)."
-    },
-    {
-      "name": "x402_ens",
-      "price_usdc": "0.012",
-      "endpoint": "https://ferreralfredo.com/x402/ens",
-      "description": "On-chain ENS .eth resolver & counterparty security profile."
-    },
-    {
-      "name": "x402_token_launch",
-      "endpoint": "https://ferreralfredo.com/x402/token-launch",
-      "path": "/x402/token-launch",
-      "price_usdc": "0.08",
-      "network": "base",
-      "description": "Anti-honeypot & token contract safety scanner (mint/proxy/owner/tax checks)"
-    },
-    {
-      "name": "x402_whale_watch",
-      "endpoint": "https://ferreralfredo.com/x402/whale-watch",
-      "path": "/x402/whale-watch",
-      "price_usdc": "0.05",
-      "network": "base",
-      "description": "Real-time ERC-20 whale transfer & smart-money movement scanner"
-    },
-    {
-      "name": "x402_agent_cluster",
-      "endpoint": "https://ferreralfredo.com/x402/agent-cluster",
-      "path": "/x402/agent-cluster",
-      "price_usdc": "99.00",
-      "network": "base",
-      "description": "30-day high-throughput 300 RPS autonomous AI agent cluster pass"
-    },
-    {
-      "name": "x402_tx_receipt",
-      "endpoint": "https://ferreralfredo.com/x402/tx-receipt",
-      "path": "/x402/tx-receipt",
-      "price_usdc": "0.02",
-      "network": "base",
-      "description": "Decoded transaction receipt, gas used & event logs analyzer"
-    },
-    {
-      "name": "x402_abi_fetch",
-      "endpoint": "https://ferreralfredo.com/x402/abi-fetch",
-      "path": "/x402/abi-fetch",
-      "price_usdc": "0.03",
-      "network": "base",
-      "description": "Verified smart contract ABI & function signature resolver"
-    },
-    {
-      "name": "x402_private_tx",
-      "endpoint": "https://ferreralfredo.com/x402/private-tx",
-      "path": "/x402/private-tx",
-      "price_usdc": "0.10",
-      "network": "base",
-      "description": "MEV-protected private transaction relay submission"
-    },
-    {
-      "name": "x402_gas_oracle",
-      "endpoint": "https://ferreralfredo.com/x402/gas-oracle",
-      "path": "/x402/gas-oracle",
-      "price_usdc": "0.01",
-      "network": "base",
-      "description": "Live block baseFeeGwei & p25/p50/p90 priority fee percentiles"
-    },
-    {
-      "name": "x402_pool_spot",
-      "endpoint": "https://ferreralfredo.com/x402/pool-spot",
-      "path": "/x402/pool-spot",
-      "price_usdc": "0.02",
-      "network": "base",
-      "description": "Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader"
-    },
-    {
-      "name": "x402_mempool_watch",
-      "endpoint": "https://ferreralfredo.com/x402/mempool-watch",
-      "path": "/x402/mempool-watch",
-      "price_usdc": "0.04",
-      "network": "base",
-      "description": "Real-time pending mempool transaction count & txpool inspector"
-    }
+  "x402_manifest": "https://ferreralfredo.com",
+  "llms_txt": "https://ferreralfredo.com",
+  "skill_md": "https://ferreralfredo.com",
+  "tools_count": 21,
+  "verified_directories": [
+    "https://glama.ai",
+    "https://x402scan.com",
+    "https://tryponcho.com"
   ]
 }

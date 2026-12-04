@@ -1,6 +1,6 @@
 ---
 name: ferrer-rpc-cloud
-description: Dedicated European Bare-Metal Ethereum & L2 RPC + 17 Autonomous x402 AI Security, MEV, ENS & Simulation Tools (Base USDC · Zero-Logs).
+description: Dedicated European Bare-Metal Ethereum & L2 RPC + 20 Autonomous x402 AI Security, MEV, ENS & Simulation Tools (Base USDC · Zero-Logs).
 homepage: https://ferreralfredo.com
 ---
 
@@ -26,10 +26,10 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 9. **`GET https://ferreralfredo.com/x402/trace`** (`0.085 USDC`) — Deep EVM `callTracer` execution trace.
 10. **`GET https://ferreralfredo.com/x402/sentinel`** (`0.120 USDC`) — All-in-one pre-sign guardrail (Simulation + Decode + Target Intel + MEV verdict).
 11. **`GET https://ferreralfredo.com/x402/private-tx`** (`0.150 USDC`) — Direct bare-metal P2P raw TX broadcaster (`eth_sendRawTransaction`, Zero-Logs).
-12. **`GET https://ferreralfredo.com/x402/token-launch`** (`0.080 USDC`) — New token anti-honeypot & bytecode trap scanner.
+12. **`GET https://ferreralfredo.com/x402/token-launch`** (`0.250 USDC`) — New token anti-honeypot & bytecode trap scanner.
 13. **`GET https://ferreralfredo.com/x402/audit`** (`0.350 USDC`) — Smart contract bytecode & calldata security audit.
 14. **`GET https://ferreralfredo.com/x402/pack`** (`3.50 USDC`) — Instant 24h dedicated multi-chain RPC API key.
-15. **`GET https://ferreralfredo.com/x402/whale-watch`** (`0.050 USDC`) — 7-day real-time whale & pool webhook subscription (up to 10 wallets).
+15. **`GET https://ferreralfredo.com/x402/whale-watch`** (`9.90 USDC`) — 7-day real-time whale & pool webhook subscription (up to 10 wallets).
 16. **`GET https://ferreralfredo.com/x402/credits`** (`15.00 USDC`) — 30-day high-frequency AI bot pass (100 RPS dedicated key).
 17. **`GET https://ferreralfredo.com/x402/agent-cluster`** (`99.00 USDC`) — 30-day Autonomous AI Agent Cluster pass (300 RPS).
 
@@ -38,11 +38,9 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 - **WebSocket WSS:** `wss://://ferreralfredo.com`
 - **MCP Server:** `https://ferreralfredo.com/mcp/v1/YOUR_API_KEY`
 
-### Additional x402 Endpoints
-- `/x402/gas-oracle` (0.01 USDC): Live block baseFeeGwei & p25/p50/p90 priority fee percentiles — `https://ferreralfredo.com/x402/gas-oracle`
-- `/x402/pool-spot` (0.02 USDC): Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader — `https://ferreralfredo.com/x402/pool-spot`
-- `/x402/mempool-watch` (0.04 USDC): Real-time pending mempool transaction count & txpool inspector — `https://ferreralfredo.com/x402/mempool-watch`
-- **POST /x402/ai-explain-tx (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer.
+- GET /x402/gas-oracle?chain=ethereum (0.008 USDC): BaseFee & PriorityFee percentiles.
+- GET /x402/pool-spot?pool=0x...&chain=base (0.015 USDC): Uniswap v2/v3 pool reserves & spot.
+- GET /x402/mempool-watch?chain=ethereum (0.050 USDC): Live pending block & mempool telemetry.
 
 ## x402 v2 Pay-Per-Request Catalog (21 Endpoints · Base Mainnet USDC)
 - **Discovery (OpenAPI 3.1):** `https://ferreralfredo.com/openapi.json`
