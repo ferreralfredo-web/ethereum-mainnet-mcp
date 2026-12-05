@@ -16,7 +16,7 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 ## Autonomous x402 Endpoints (GET or POST · Pass Base TX hash in `X-Payment`)
 
 1. **`GET https://ferreralfredo.com/x402/ens`** (`0.012 USDC`) — On-chain ENS `.eth` resolver & counterparty risk profile.
-2. **`GET https://ferreralfredo.com/x402/decode`** (`0.015 USDC`) — EVM calldata decoder & unlimited ERC-20 approval detector.
+2. **`GET https://ferreralfredo.com/x402/decode`** (`0.25 USDC`) — EVM calldata decoder & unlimited ERC-20 approval detector.
 3. **`GET https://ferreralfredo.com/x402/tx-receipt`** (`0.020 USDC`) — Certified on-chain TX receipt & block finality verifier.
 4. **`GET https://ferreralfredo.com/x402/simulate`** (`0.028 USDC`) — Multi-chain `eth_estimateGas` & `eth_call` revert simulation.
 5. **`GET https://ferreralfredo.com/x402/abi-fetch`** (`0.030 USDC`) — EIP-1967 proxy resolver & bytecode function selector extractor.
@@ -39,7 +39,7 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 - **MCP Server:** `https://ferreralfredo.com/mcp/v1/public/v1/public/v1/YOUR_API_KEY`
 
 - GET /x402/gas-oracle?chain=ethereum (0.008 USDC): BaseFee & PriorityFee percentiles.
-- GET /x402/pool-spot?pool=0x...&chain=base (0.015 USDC): Uniswap v2/v3 pool reserves & spot.
+- GET /x402/pool-spot?pool=0x...&chain=base (0.25 USDC): Uniswap v2/v3 pool reserves & spot.
 - GET /x402/mempool-watch?chain=ethereum (0.050 USDC): Live pending block & mempool telemetry.
 
 ## x402 v2 Pay-Per-Request Catalog (21 Endpoints · Base Mainnet USDC)
@@ -52,7 +52,7 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 - **POST `/x402/audit` (`0.35 USDC`):** AI Smart Contract security audit on bare-metal GPU
 - **POST `/x402/pack` (`3.50 USDC`):** 24h Unified Multi-Chain API Key (ETH + ARB + BASE)
 - **POST `/x402/mev` (`0.045 USDC`):** Real-time Gas, MEV Priority Percentiles & Sandwich Risk Oracle
-- **POST `/x402/decode` (`0.015 USDC`):** EVM Calldata Decoder & AI Intent Risk Classifier
+- **POST `/x402/decode` (`0.25 USDC`):** EVM Calldata Decoder & AI Intent Risk Classifier
 - **POST `/x402/intel` (`0.065 USDC`):** On-Chain Address & Contract Risk Intelligence (EOA/Bytecode/Balance)
 - **POST `/x402/trace` (`0.085 USDC`):** Deep EVM Call Tracer & Pre-Execution Balance Diff (Anti-Drainer)
 - **POST `/x402/allowance` (`0.035 USDC`):** ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI)
@@ -76,6 +76,6 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 - GET/POST /x402/contract-storage (0.030 USDC): Direct EVM storage slot reader (eth_getStorageAt) & EIP-1967 proxy implementation detector.
 - GET/POST /x402/event-logs (0.045 USDC): Fast bare-metal contract event logs scanner (eth_getLogs) filtered by address & topic0.
 
-### Live DEX Price Oracle & Merchant Checkout Verifier (0.008 - 0.015 USDC)
+### Live DEX Price Oracle & Merchant Checkout Verifier (0.008 - 0.25 USDC)
 - GET/POST /x402/price-feed (0.008 USDC): Real-time bare-metal Uniswap V3 spot price oracle (ETH/USDC, WBTC/USDC, ARB/USDC) across Ethereum, Arbitrum & Base.
-- GET/POST /x402/verify-payment (0.015 USDC): Merchant crypto checkout & on-chain receipt verifier for ETH and USDC payments.
+- GET/POST /x402/verify-payment (0.25 USDC): Merchant crypto checkout & on-chain receipt verifier for ETH and USDC payments.
