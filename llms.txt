@@ -1,5 +1,5 @@
-# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 20 Autonomous x402 AI Tools (EU / Barcelona)
-> Operator: Estrategias y Desarrollos de Mercados SL (CIF B67498667) · Location: Catalonia, Spain (EU)
+# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 25 Autonomous x402 AI Tools (EU / Barcelona)
+> Operator: Estrategias y Desarrollos de Mercados SL (CIF B67498667) · Location: Barcelona, Catalunya, EU · Global Worldwide Service
 > Website: https://ferreralfredo.com
 > x402 Discovery Manifest: https://ferreralfredo.com/.well-known/x402.json
 > GitHub MCP Server: https://github.com/ferreralfredo-web/ethereum-mainnet-mcp
@@ -70,3 +70,9 @@
 - **POST `/x402/pool-spot` (`0.020 USDC`):** Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader
 - **POST `/x402/mempool-watch` (`0.040 USDC`):** Live Bare-Metal Pending Block & Mempool Congestion Telemetry
 - **POST `/x402/ai-explain-tx` (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer
+
+### Extended EVM State, Portfolio & Event Telemetry (0.020 - 0.045 USDC)
+- GET/POST /x402/tx-nonce-sim (0.020 USDC): Pre-sign nonce (latest vs pending), ETH gas balance & fee estimator.
+- GET/POST /x402/erc20-balances (0.025 USDC): Multi-token wallet portfolio reader (ETH + USDC, USDT, WETH, DAI) across Ethereum, Arbitrum & Base.
+- GET/POST /x402/contract-storage (0.030 USDC): Direct EVM storage slot reader (eth_getStorageAt) & EIP-1967 proxy implementation detector.
+- GET/POST /x402/event-logs (0.045 USDC): Fast bare-metal contract event logs scanner (eth_getLogs) filtered by address & topic0.
