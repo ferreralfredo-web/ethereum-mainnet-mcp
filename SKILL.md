@@ -75,3 +75,7 @@ Use this skill to interact with Ethereum Mainnet (Nethermind + Lighthouse, <10ms
 - GET/POST /x402/erc20-balances (0.025 USDC): Multi-token wallet portfolio reader (ETH + USDC, USDT, WETH, DAI) across Ethereum, Arbitrum & Base.
 - GET/POST /x402/contract-storage (0.030 USDC): Direct EVM storage slot reader (eth_getStorageAt) & EIP-1967 proxy implementation detector.
 - GET/POST /x402/event-logs (0.045 USDC): Fast bare-metal contract event logs scanner (eth_getLogs) filtered by address & topic0.
+
+### Live DEX Price Oracle & Merchant Checkout Verifier (0.008 - 0.015 USDC)
+- GET/POST /x402/price-feed (0.008 USDC): Real-time bare-metal Uniswap V3 spot price oracle (ETH/USDC, WBTC/USDC, ARB/USDC) across Ethereum, Arbitrum & Base.
+- GET/POST /x402/verify-payment (0.015 USDC): Merchant crypto checkout & on-chain receipt verifier for ETH and USDC payments.
