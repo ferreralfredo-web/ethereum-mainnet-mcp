@@ -1,5 +1,5 @@
 {
-  "name": "Ferrer RPC Cloud \u2014 Ethereum & DeFi x402 MCP",
+  "name": "Ferrer RPC Cloud — Ethereum & DeFi x402 MCP",
   "version": "2.0.0",
   "description": "Bare-metal Ethereum, Base & Arbitrum RPC, DeFi transaction simulation, mempool congestion telemetry, and local Intel Arc GPU (Qwen3-8B) transaction explainer with native x402 v2 USDC pay-per-request support.",
   "homepage": "https://ferreralfredo.com",
@@ -47,5 +47,38 @@
     "cross-chain-arb",
     "due-diligence",
     "webhook-30d"
-  ]
+  ],
+  "sdk_x402_routes": {
+    "/v1/x402": "0.004 USDC",
+    "/arb/v1/x402": "0.004 USDC",
+    "/base/v1/x402": "0.004 USDC",
+    "/op/v1/x402": "0.004 USDC",
+    "/pol/v1/x402": "0.004 USDC",
+    "/v1/chat/completions": "0.025 USDC",
+    "/mev/v1/x402": "0.150 USDC",
+    "/simulate/v1/x402": "0.120 USDC",
+    "/audit/v1/x402": "0.350 USDC",
+    "/aml/v1/x402": "0.035 USDC",
+    "/oracle/v1/x402": "0.008 USDC"
+  },
+  "remote_mcp": {
+    "url": "https://ferreralfredo.com",
+    "transport": "streamable-http",
+    "sse": true,
+    "auth": "x402-v2-usdc",
+    "tools": [
+      "eth_rpc",
+      "arb_rpc",
+      "base_rpc",
+      "op_rpc",
+      "pol_rpc",
+      "ai_chat_zero_logs",
+      "send_private_mev_tx",
+      "simulate_tx_sentinel",
+      "audit_smart_contract",
+      "screen_aml_ofac",
+      "get_spot_oracle_price",
+      "decode_tx_or_calldata"
+    ]
+  }
 }
