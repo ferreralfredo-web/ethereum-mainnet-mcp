@@ -125,3 +125,4 @@ Pay-per-request JSON-RPC across **Ethereum, Base, Arbitrum, Optimism & Polygon**
 - **Discovery Probe:** Send `Prefer: x402-probe` header for zero-quota HTTP 402 invoice metadata.
 - **Multi-Chain USDC:** Settle on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)**.
 - **MCP Fan-Out Tool:** `batch_onchain_check` (single-call balance, nonce, gas & bytecode check).
+- **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
