@@ -25,9 +25,20 @@
 - **Unified Multi-Chain JSON-RPC (`POST /x402/evm-rpc` · `0.004 USDC`):** Send `{"network":"ethereum","method":"eth_blockNumber","params":[]}` with `PAYMENT-SIGNATURE` header (zero API key required).
 
 - **x402 v2 Gasless Settlement (`EIP-3009` + `PAYMENT-RESPONSE`):** Accepts both standard x402 v2 Base64 EIP-3009 `transferWithAuthorization` payloads in `PAYMENT-SIGNATURE` (compatible with `@x402/fetch`, Python `x402`, and `Nethereum.X402`) and direct Base (`eip155:8453`) USDC `tx_hash` headers (`PAYMENT-SIGNATURE` / `X-Payment`), returning a signed `PAYMENT-RESPONSE` receipt.
-- **SDK Drop-In x402 & Batch:** `POST /v1/x402`, `/arb/v1/x402`, `/base/v1/x402` (`0.004 USDC`) + JSON-RPC Batch & `Prefer: x402-probe` discovery header.
+- **SDK Drop-In x402 & Batch:** `POST /v1/x402`, `/arb/v1/x402`, `/base/v1/x402`, `/op/v1/x402`, `/pol/v1/x402` (`0.004 USDC`) + JSON-RPC Batch & `Prefer: x402-probe` discovery header.
 - **Multi-Chain x402 Settlement:** Pay USDC on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)** (send `X-Payment-Network: polygon|monad|base` for on-chain tx hashes).
 - **MCP Fan-Out Tool (`batch_onchain_check`):** Single-call ETH balance, nonce, gas price & contract detection on `/mcp/v1/YOUR_API_KEY`.
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
 - **Bestseller x402 Endpoints (38 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
 - **High-Margin Enterprise x402 Endpoints (38 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
+
+- **High-Margin SDK Drop-Ins (Zero API Key):** `POST /v1/chat/completions` (`0.025 USDC` OpenAI SDK), `/mev/v1/x402` (`0.150 USDC` Flashbots Anti-MEV), `/simulate/v1/x402` (`0.120 USDC` Pre-Sign Sentinel), `/audit/v1/x402` (`0.350 USDC` GPU Audit), `/aml/v1/x402` (`0.035 USDC` OFAC/KYT), `/oracle/v1/x402` (`0.008 USDC` Uniswap V3 Spot).
+
+## Drop-In SDK x402 Endpoints (Zero API Key, HTTP 402 USDC)
+- **EVM Multi-Chain RPC (`0.004 USDC`/call or batch 1–25):** `POST /v1/x402` (Ethereum), `/arb/v1/x402` (Arbitrum), `/base/v1/x402` (Base), `/op/v1/x402` (Optimism), `/pol/v1/x402` (Polygon)
+- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (Intel Arc GPU Qwen2.5-Coder, Zero-Logs)
+- **Anti-MEV Private TX (`0.150 USDC`):** `POST /mev/v1/x402`
+- **Pre-Sign Sentinel Simulation (`0.120 USDC`):** `POST /simulate/v1/x402`
+- **Smart Contract GPU Audit (`0.350 USDC`):** `POST /audit/v1/x402`
+- **OFAC / KYT AML Screening (`0.035 USDC`):** `POST /aml/v1/x402`
+- **Uniswap V3 Spot Oracle (`0.008 USDC`):** `POST /oracle/v1/x402`
