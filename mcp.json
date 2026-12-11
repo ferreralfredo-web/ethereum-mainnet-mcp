@@ -35,11 +35,17 @@
     "pass-500": "1.50 USDC (500 calls)",
     "header": "X-X402-Pass"
   },
-  "x402_tools_count": 34,
+  "x402_tools_count": 38,
   "bestsellers": [
     "web-extract",
     "dex-quote",
     "llm-infer",
     "aml-screen"
+  ],
+  "high_margin_endpoints": [
+    "x402-auditor",
+    "cross-chain-arb",
+    "due-diligence",
+    "webhook-30d"
   ]
 }
