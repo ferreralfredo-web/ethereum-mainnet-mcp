@@ -1,4 +1,4 @@
-# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 30 x402 AI Tools
+# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 34 x402 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
@@ -20,7 +20,7 @@
 - **Public x402 Discovery MCP:** `https://ferreralfredo.com/mcp`
 
 ## 3. Autonomous Pay-Per-Request API (x402 v2 · Base USDC)
-30 endpoints paid per request via USDC on Base Mainnet (`eip155:8453`) to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84` passing tx hash in `X-Payment` header. See `/llms.txt` or `/openapi.json` for full schema.
+34 endpoints paid per request via USDC on Base Mainnet (`eip155:8453`) to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84` passing tx hash in `X-Payment` header. See `/llms.txt` or `/openapi.json` for full schema.
 
 - **Unified Multi-Chain JSON-RPC (`POST /x402/evm-rpc` · `0.004 USDC`):** Send `{"network":"ethereum","method":"eth_blockNumber","params":[]}` with `PAYMENT-SIGNATURE` header (zero API key required).
 
@@ -29,3 +29,4 @@
 - **Multi-Chain x402 Settlement:** Pay USDC on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)** (send `X-Payment-Network: polygon|monad|base` for on-chain tx hashes).
 - **MCP Fan-Out Tool (`batch_onchain_check`):** Single-call ETH balance, nonce, gas price & contract detection on `/mcp/v1/YOUR_API_KEY`.
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
+- **Bestseller x402 Endpoints (34 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).

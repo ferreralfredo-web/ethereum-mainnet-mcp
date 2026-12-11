@@ -34,5 +34,12 @@
     "pass-100": "0.35 USDC (100 calls)",
     "pass-500": "1.50 USDC (500 calls)",
     "header": "X-X402-Pass"
-  }
+  },
+  "x402_tools_count": 34,
+  "bestsellers": [
+    "web-extract",
+    "dex-quote",
+    "llm-infer",
+    "aml-screen"
+  ]
 }

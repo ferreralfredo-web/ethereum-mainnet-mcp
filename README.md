@@ -102,12 +102,12 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - **POST `/x402/allowance` (`0.035 USDC`):** ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI)
 - **POST `/x402/ens` (`0.012 USDC`):** On-Chain ENS Name Resolver & Counterparty Risk Profile
 - **POST `/x402/sentinel` (`0.12 USDC`):** All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict)
-- **POST `/x402/credits` (`15.00 USDC`):** High-Frequency AI Bot Pass (30 Days Dedicated Key · 100 RPS)
+- **POST `/x402/credits` (`15.00 USDC`):** High-Frequency AI Bot Pass (34 Days Dedicated Key · 100 RPS)
 - **POST `/x402/token-launch` (`0.080 USDC`):** ERC-20 Token Launchpad & Liquidity Pool Risk Scanner
 - **POST `/x402/whale-watch` (`0.050 USDC`):** Real-Time Whale & Smart Money Wallet Flow Tracker
 - **POST `/x402/agent-cluster` (`99.00 USDC`):** 30-Day Dedicated Autonomous AI Agent Cluster (300 RPS · Priority Routing)
 - **POST `/x402/tx-receipt` (`0.020 USDC`):** Certified On-Chain TX Receipt & Block Finality Verifier
-- **POST `/x402/abi-fetch` (`0.030 USDC`):** Contract Proxy (EIP-1967/1167) & Bytecode Selector Extractor
+- **POST `/x402/abi-fetch` (`0.034 USDC`):** Contract Proxy (EIP-1967/1167) & Bytecode Selector Extractor
 - **POST `/x402/private-tx` (`0.150 USDC`):** Direct Bare-Metal P2P Raw Transaction Broadcaster (Strict Zero-Logs)
 - **POST `/x402/gas-oracle` (`0.010 USDC`):** Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle
 - **POST `/x402/pool-spot` (`0.020 USDC`):** Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader
@@ -126,3 +126,4 @@ Pay-per-request JSON-RPC across **Ethereum, Base, Arbitrum, Optimism & Polygon**
 - **Multi-Chain USDC:** Settle on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)**.
 - **MCP Fan-Out Tool:** `batch_onchain_check` (single-call balance, nonce, gas & bytecode check).
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
+- **Bestseller x402 Endpoints (34 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
