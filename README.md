@@ -119,3 +119,9 @@ Pay-per-request JSON-RPC across **Ethereum, Base, Arbitrum, Optimism & Polygon**
 - **A2A Agent Card:** `https://ferreralfredo.com/.well-known/agent-card.json`
 - **x402 Discovery:** `https://ferreralfredo.com/.well-known/x402.json`
 - **MCP Endpoint:** `https://ferreralfredo.com/mcp`
+
+## Zero-Key x402 SDK Routes, Batch RPC & Multi-Chain Settlement
+- **Drop-In Endpoints:** `POST /v1/x402` (Ethereum), `/arb/v1/x402` (Arbitrum), `/base/v1/x402` (Base) — single & JSON-RPC Batch (up to 25 calls) at `0.004 USDC`.
+- **Discovery Probe:** Send `Prefer: x402-probe` header for zero-quota HTTP 402 invoice metadata.
+- **Multi-Chain USDC:** Settle on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)**.
+- **MCP Fan-Out Tool:** `batch_onchain_check` (single-call balance, nonce, gas & bytecode check).
