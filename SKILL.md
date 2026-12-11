@@ -42,3 +42,4 @@
 - **Smart Contract GPU Audit (`0.350 USDC`):** `POST /audit/v1/x402`
 - **OFAC / KYT AML Screening (`0.035 USDC`):** `POST /aml/v1/x402`
 - **Uniswap V3 Spot Oracle (`0.008 USDC`):** `POST /oracle/v1/x402`
+- **Remote Streamable HTTP / SSE MCP Server:** `POST https://ferreralfredo.com` (`initialize` & `tools/list` free, `tools/call` metered automatically via x402 USDC).
