@@ -113,3 +113,9 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - **POST `/x402/pool-spot` (`0.020 USDC`):** Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader
 - **POST `/x402/mempool-watch` (`0.040 USDC`):** Live Bare-Metal Pending Block & Mempool Congestion Telemetry
 - **POST `/x402/ai-explain-tx` (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer
+
+## Unified Multi-Chain JSON-RPC Gateway (`POST /x402/evm-rpc` · `0.004 USDC`)
+Pay-per-request JSON-RPC across **Ethereum, Base, Arbitrum, Optimism & Polygon** with **zero API key** and **x402 v2 Gasless EIP-3009** (`PAYMENT-SIGNATURE` + `PAYMENT-RESPONSE` receipt):
+- **A2A Agent Card:** `https://ferreralfredo.com/.well-known/agent-card.json`
+- **x402 Discovery:** `https://ferreralfredo.com/.well-known/x402.json`
+- **MCP Endpoint:** `https://ferreralfredo.com/mcp`
