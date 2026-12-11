@@ -17,5 +17,17 @@
     "https://glama.ai/mcp/connectors/com.ferreralfredo",
     "https://x402scan.com/merchant/ferreralfredo.com",
     "https://tryponcho.com/m/ferreralfredo.com"
+  ],
+  "supports_x402_probe": true,
+  "supports_jsonrpc_batch": true,
+  "x402_sdk_routes": [
+    "/v1/x402",
+    "/arb/v1/x402",
+    "/base/v1/x402"
+  ],
+  "payment_networks": [
+    "eip155:8453",
+    "eip155:137",
+    "eip155:143"
   ]
 }
