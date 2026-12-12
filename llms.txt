@@ -85,3 +85,5 @@
 - **Free HTTP 402 Probe:** `curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"`
 
 - **MCP 2025-03-26 & Glama TDQS 5/5:** All 42 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
+
+- **MCP 2025-03-26 & Glama TDQS Certified (`v2.7.1`):** All 42 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
