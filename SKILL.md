@@ -55,6 +55,8 @@ metadata:
 - **Uniswap V3 Spot Oracle (`0.008 USDC`):** `POST /oracle/v1/x402`
 - **Remote Streamable HTTP / SSE MCP Server:** `POST https://ferreralfredo.com` (`initialize` & `tools/list` free, `tools/call` metered automatically via x402 USDC).
 
+- **Event Logs Pagination & Range Metadata (`POST /x402/event-logs`):** Returns `fromBlock`, `toBlock`, `count`, and `truncated` (`true` when > 20 logs match).
+
 ## 4. Quickstart SDK Examples
 ### TypeScript (`@x402/fetch`)
 ```ts
