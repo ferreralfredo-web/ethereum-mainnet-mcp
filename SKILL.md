@@ -1,6 +1,6 @@
 ---
 name: ferrer-rpc-cloud-x402
-description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 39 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
+description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 40 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
 version: 2.1.0
 homepage: https://ferreralfredo.com
 metadata:
@@ -9,7 +9,7 @@ metadata:
     primaryEnv: "X402_PRIVATE_KEY"
 ---
 
-# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 39 x402 AI Tools
+# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 40 x402 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
@@ -58,6 +58,8 @@ metadata:
 - **Event Logs Pagination & Range Metadata (`POST /x402/event-logs`):** Returns `fromBlock`, `toBlock`, `count`, and `truncated` (`true` when > 20 logs match).
 
 - **Sync-Aware Multi-Chain Auto-Routing (ETH, ARB, Base):** Automatic zero-downtime routing to local EU bare-metal NVMe nodes once synced, with instant failover continuity during L2 snapshot sync.
+
+- **Non-Custodial DeFi Swap TX Builder (`POST /x402/build-swap-tx` · `0.025 USDC`):** Ready-to-sign Uniswap V3 `SwapRouter02` calldata + real-time on-chain slippage protection (`ETH`, `ARB`, `Base`).
 
 ## 4. Quickstart SDK Examples
 ### TypeScript (`@x402/fetch`)
