@@ -1,6 +1,6 @@
 ---
 name: ferrer-rpc-cloud-x402
-description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 38 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
+description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 39 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
 version: 2.1.0
 homepage: https://ferreralfredo.com
 metadata:
@@ -9,7 +9,7 @@ metadata:
     primaryEnv: "X402_PRIVATE_KEY"
 ---
 
-# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 38 x402 AI Tools
+# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 39 x402 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
