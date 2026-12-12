@@ -1,6 +1,6 @@
 {
   "name": "Ferrer RPC Cloud \u2014 Ethereum & DeFi x402 MCP",
-  "version": "2.7.1",
+  "version": "2.8.0",
   "description": "Bare-metal Ethereum, Base & Arbitrum RPC, DeFi transaction simulation, mempool congestion telemetry, and local Intel Arc GPU (Qwen3-8B) transaction explainer with native x402 v2 USDC pay-per-request support.",
   "homepage": "https://ferreralfredo.com",
   "repository": "https://github.com/ferreralfredo-web/ethereum-mainnet-mcp",
@@ -578,6 +578,157 @@
       },
       "annotations": {
         "title": "Erc20 Balances",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_facilitate",
+      "description": "Validate a third-party Base64 EIP-3009 PAYMENT-SIGNATURE against expectedPayTo and minUnits via secp256k1 ecrecover, issuing a signed EU zero-logs clearing receipt. Use as an external x402 B2B facilitator; use x402_verify_payment for mined txHashes. Cost: 0.005 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "paymentHeader": {
+            "type": "string",
+            "description": "Base64-encoded PAYMENT-SIGNATURE EIP-3009 payload from third-party payer"
+          },
+          "expectedPayTo": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "examples": [
+              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+            ],
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "minUnits": {
+            "type": "integer",
+            "default": 1000,
+            "description": "Minimum USDC atomic units (6 decimals)"
+          }
+        },
+        "required": [
+          "paymentHeader",
+          "expectedPayTo"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Facilitate",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_escrow",
+      "description": "Create, inspect, or release an agent-to-agent conditional escrow locked against a sha256_deliverable hash or on-chain tx_hash, issuing a secp256k1 settlement proof upon condition match. Use for two-party agent deals; use x402_verify_settlement for direct one-way transfers. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "release",
+              "status"
+            ],
+            "default": "create",
+            "description": "Escrow lifecycle action"
+          },
+          "escrowId": {
+            "type": "string",
+            "description": "Escrow ID (required for release/status)"
+          },
+          "buyer": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "examples": [
+              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+            ],
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "seller": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "examples": [
+              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+            ],
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "amountUsdc": {
+            "type": "number",
+            "default": 5.0,
+            "description": "Escrow deal value in USDC"
+          },
+          "conditionType": {
+            "type": "string",
+            "enum": [
+              "sha256_deliverable",
+              "tx_hash"
+            ],
+            "default": "sha256_deliverable"
+          },
+          "expectedHash": {
+            "type": "string",
+            "description": "Expected SHA-256 deliverable hash or 0x txHash"
+          },
+          "proofPayload": {
+            "type": "string",
+            "description": "Deliverable text/data or 0x txHash to verify on release"
+          },
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Escrow",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
