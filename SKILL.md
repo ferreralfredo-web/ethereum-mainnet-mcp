@@ -31,7 +31,7 @@ metadata:
 - **Public x402 Discovery MCP:** `https://ferreralfredo.com/mcp`
 
 ## 3. Autonomous Pay-Per-Request API (x402 v2 · Base USDC)
-38 endpoints paid per request via USDC on Base Mainnet (`eip155:8453`) to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84` passing tx hash in `X-Payment` header. See `/llms.txt` or `/openapi.json` for full schema.
+42 endpoints paid per request via USDC on Base Mainnet (`eip155:8453`) to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84` passing tx hash in `X-Payment` header. See `/llms.txt` or `/openapi.json` for full schema.
 
 - **Unified Multi-Chain JSON-RPC (`POST /x402/evm-rpc` · `0.004 USDC`):** Send `{"network":"ethereum","method":"eth_blockNumber","params":[]}` with `PAYMENT-SIGNATURE` header (zero API key required).
 
@@ -84,3 +84,5 @@ console.log(await res.json());
 ```bash
 curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 ```
+
+- **MCP 2025-03-26 & Glama TDQS 5/5:** All 42 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
