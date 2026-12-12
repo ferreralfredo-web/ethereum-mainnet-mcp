@@ -1,3 +1,14 @@
+---
+name: ferrer-rpc-cloud-x402
+description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 38 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
+version: 2.1.0
+homepage: https://ferreralfredo.com
+metadata:
+  openclaw:
+    emoji: "⚡"
+    primaryEnv: "X402_PRIVATE_KEY"
+---
+
 # Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 38 x402 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
@@ -43,3 +54,21 @@
 - **OFAC / KYT AML Screening (`0.035 USDC`):** `POST /aml/v1/x402`
 - **Uniswap V3 Spot Oracle (`0.008 USDC`):** `POST /oracle/v1/x402`
 - **Remote Streamable HTTP / SSE MCP Server:** `POST https://ferreralfredo.com` (`initialize` & `tools/list` free, `tools/call` metered automatically via x402 USDC).
+
+## 4. Quickstart SDK Examples
+### TypeScript (`@x402/fetch`)
+```ts
+import { wrapFetchWithPayment } from "@x402/fetch";
+const fetch402 = wrapFetchWithPayment(fetch, walletClient);
+const res = await fetch402("https://ferreralfredo.com/v1/x402", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ jsonrpc: "2.0", method: "eth_blockNumber", params: Array(0), id: 1 })
+});
+console.log(await res.json());
+```
+
+### Discovery Probe (Free HTTP 402 Inspection)
+```bash
+curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
+```
