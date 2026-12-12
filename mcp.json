@@ -1,6 +1,6 @@
 {
   "name": "Ferrer RPC Cloud \u2014 Ethereum & DeFi x402 MCP",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Bare-metal Ethereum, Base & Arbitrum RPC, DeFi transaction simulation, mempool congestion telemetry, and local Intel Arc GPU (Qwen3-8B) transaction explainer with native x402 v2 USDC pay-per-request support.",
   "homepage": "https://ferreralfredo.com",
   "repository": "https://github.com/ferreralfredo-web/ethereum-mainnet-mcp",
@@ -85,7 +85,7 @@
   "tools": [
     {
       "name": "x402_evm_rpc",
-      "description": "[0.004 USDC \u00b7 Base x402] Unified Multi-Chain JSON-RPC Gateway (Ethereum, Base, Arbitrum, Optimism, Polygon). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Execute any raw Ethereum JSON-RPC method (eth_blockNumber, eth_call, eth_getLogs) on ethereum, arbitrum, base, optimism, or polygon. Use for low-level RPC calls not covered by specialized tools. Cost: 0.004 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -153,7 +153,7 @@
     },
     {
       "name": "x402_price_feed",
-      "description": "[0.008 USDC \u00b7 Base x402] Real-Time Bare-Metal DEX Price Oracle (ETH/USDC, WBTC/USDC, ARB/USDC via Uniswap V3). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Fetch real-time on-chain DEX spot prices (e.g., ETH/USDC, WBTC/USDC) from Uniswap V3 pools. Use for current price lookup; use x402_dex_quote when you need exact swap output with slippage. Cost: 0.008 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -211,7 +211,7 @@
     },
     {
       "name": "x402_gas_oracle",
-      "description": "[0.010 USDC \u00b7 Base x402] Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Retrieve current EIP-1559 base fee, priority fee, and gas price tiers in Gwei. Use before setting transaction fee parameters. Cost: 0.010 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -257,7 +257,7 @@
     },
     {
       "name": "x402_ens",
-      "description": "[0.012 USDC \u00b7 Base x402] On-Chain ENS Name Resolver & Counterparty Risk Profile. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Resolve an ENS domain (e.g., vitalik.eth) to its 0x address or reverse-resolve an address to its primary ENS name on Ethereum. Cost: 0.012 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -297,7 +297,7 @@
     },
     {
       "name": "x402_decode",
-      "description": "[0.015 USDC \u00b7 Base x402] EVM Calldata Decoder & AI Intent Risk Classifier. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Decode hex-encoded EVM transaction calldata (0x...) into function signature and typed arguments. Use for raw hex calldata; use x402_ai_explain_tx for a mined txHash. Cost: 0.015 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -353,7 +353,7 @@
     },
     {
       "name": "x402_tx_receipt",
-      "description": "[0.020 USDC \u00b7 Base x402] Certified On-Chain TX Receipt & Block Finality Verifier. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Fetch the mined transaction receipt, status (success/reverted), gas used, and event logs for a 66-char txHash. Cost: 0.020 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -410,7 +410,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "[0.020 USDC \u00b7 Base x402] Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Query current sqrtPriceX96, tick, and liquidity reserves directly from a Uniswap V3 pool contract address. Cost: 0.020 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -467,7 +467,7 @@
     },
     {
       "name": "x402_tx_nonce_sim",
-      "description": "[0.020 USDC \u00b7 Base x402] Pre-Sign Nonce (Latest vs Pending), Gas Balance & Fee Estimator. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Check the current account nonce and estimate safe gas limit for a pending transaction from an address. Cost: 0.020 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -529,7 +529,7 @@
     },
     {
       "name": "x402_erc20_balances",
-      "description": "[0.025 USDC \u00b7 Base x402] Multi-Token Wallet Portfolio Reader (ETH + USDC/USDT/WETH/DAI). Returns deterministic JSON with cryptographic receipt.",
+      "description": "List native ETH and major ERC-20 token balances for an address. Use for balances only; use x402_address_profile for combined balances, nonce, contract type, and AML risk. Cost: 0.025 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -586,7 +586,7 @@
     },
     {
       "name": "x402_guard_tx",
-      "description": "[0.025 USDC \u00b7 Base x402] Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (ETH/ARB/Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Evaluate transaction safety before signing via eth_call dry-run, bytecode inspection, OFAC check, and slippage rules, returning SAFE/WARN/CRITICAL plus a secp256k1 challenge code. Use as a pre-sign firewall; use x402_simulate for raw dry-run output only. Cost: 0.025 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -671,7 +671,7 @@
     },
     {
       "name": "x402_simulate",
-      "description": "[0.028 USDC \u00b7 Base x402] Multi-chain TX simulation (Ethereum, Arbitrum, Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Dry-run an unsigned transaction via eth_call without broadcasting to verify willSucceed, gasUsed, and revertReason. Use for pure execution check; use x402_guard_tx for risk warnings or x402_trace for internal call frames. Cost: 0.028 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -746,7 +746,7 @@
     },
     {
       "name": "x402_abi_fetch",
-      "description": "[0.030 USDC \u00b7 Base x402] Contract Proxy (EIP-1967/1167) & Bytecode Selector Extractor. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Retrieve the verified contract ABI JSON for a smart contract address. Cost: 0.030 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -803,7 +803,7 @@
     },
     {
       "name": "x402_contract_storage",
-      "description": "[0.030 USDC \u00b7 Base x402] Direct EVM Storage Slot & EIP-1967 Proxy Implementation Reader. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Read the raw 32-byte value stored at a specific storage slot index of a smart contract. Cost: 0.030 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -865,7 +865,7 @@
     },
     {
       "name": "x402_allowance",
-      "description": "[0.035 USDC \u00b7 Base x402] ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Audit active ERC-20 token spending approvals granted by an owner address to DEX routers and contracts to detect unlimited allowances. Cost: 0.035 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -922,7 +922,7 @@
     },
     {
       "name": "x402_mempool_watch",
-      "description": "[0.040 USDC \u00b7 Base x402] Live Bare-Metal Pending Block & Mempool Congestion Telemetry. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Inspect pending mempool congestion, base fee pressure, and queued transaction counts. Use for network congestion; use x402_mev for sandwich/arbitrage risk. Cost: 0.040 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -968,7 +968,7 @@
     },
     {
       "name": "x402_mev",
-      "description": "[0.045 USDC \u00b7 Base x402] Real-time Gas, MEV Priority Percentiles & Sandwich Risk Oracle. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Analyze current block MEV activity, priority fee spikes, and sandwich risk before submitting DEX swaps. Cost: 0.045 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1014,7 +1014,7 @@
     },
     {
       "name": "x402_event_logs",
-      "description": "[0.045 USDC \u00b7 Base x402] Fast Bare-Metal Contract Event Logs Scanner (eth_getLogs). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Query historical contract event logs filtered by contract address, optional topic0 hash, and block lookback window (1-2000 blocks). Cost: 0.045 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1082,7 +1082,7 @@
     },
     {
       "name": "x402_whale_watch",
-      "description": "[0.050 USDC \u00b7 Base x402] Real-Time Whale & Smart Money Wallet Flow Tracker. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Register a real-time HTTPS webhook alert for large transfers on a target address. Non-idempotent: each call charges 0.01 USDC and creates a new watch subscription. Cost: 0.050 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1144,7 +1144,7 @@
     },
     {
       "name": "x402_intel",
-      "description": "[0.065 USDC \u00b7 Base x402] On-Chain Address & Contract Risk Intelligence (EOA/Bytecode/Balance). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Classify an address as EOA or SMART_CONTRACT, returning bytecode size, transaction count, and deployment metadata. Use for contract metadata; use x402_address_profile for full portfolio + AML. Cost: 0.065 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1201,7 +1201,7 @@
     },
     {
       "name": "x402_token_launch",
-      "description": "[0.080 USDC \u00b7 Base x402] ERC-20 Token Launchpad & Liquidity Pool Risk Scanner. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Analyze an ERC-20 token contract for mint permissions, owner privileges, liquidity lock signals, and honeypot indicators. Use specifically for ERC-20 tokens; use x402_due_diligence for general address risk. Cost: 0.080 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1258,7 +1258,7 @@
     },
     {
       "name": "x402_trace",
-      "description": "[0.085 USDC \u00b7 Base x402] Deep EVM Call Tracer & Pre-Execution Balance Diff (Anti-Drainer). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Execute an EVM call trace returning internal sub-calls, opcodes, and execution depth for an unsigned transaction. Use when debugging internal contract calls; use x402_simulate for simple pass/fail. Cost: 0.085 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1331,7 +1331,7 @@
     },
     {
       "name": "x402_sentinel",
-      "description": "[0.12 USDC \u00b7 Base x402] All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Run an all-in-one pre-execution security bundle combining eth_call simulation, internal call trace, and address intel in one call. Use when you want simulation + trace + intel together; use x402_guard_tx for graduated human-confirmation challenges. Cost: 0.12 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1404,7 +1404,7 @@
     },
     {
       "name": "x402_private_tx",
-      "description": "[0.150 USDC \u00b7 Base x402] Direct Bare-Metal P2P Raw Transaction Broadcaster (Strict Zero-Logs). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Broadcast a signed raw RLP transaction (0x...) directly to block builders bypassing public mempools to prevent MEV frontrunning. Non-idempotent: each call charges 0.015 USDC and broadcasts the transaction. Cost: 0.150 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1457,7 +1457,7 @@
     },
     {
       "name": "x402_ai_explain_tx",
-      "description": "[0.150 USDC \u00b7 Base x402] Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Fetch a mined transaction by txHash and generate a plain-language explanation of its token transfers and contract actions using local zero-logs Qwen3-8B inference. Cost: 0.150 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1514,7 +1514,7 @@
     },
     {
       "name": "x402_verify_settlement",
-      "description": "[0.0666 USDC \u00b7 Base x402] Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (ETH/ARB/Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Verify an on-chain payment by txHash against recipient and minAmount, and issue an EIP-191 secp256k1 ecrecover cryptographic settlement certificate (verify signer at /.well-known/oracle-signer.json). Use when you need an on-chain verifiable Solidity ecrecover proof; use x402_verify_payment for a simple boolean check. Cost: 0.0666 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1596,7 +1596,7 @@
     },
     {
       "name": "x402_verify_payment",
-      "description": "[0.30 USDC \u00b7 Base x402] Merchant Crypto Checkout & On-Chain Receipt Verifier (ETH & USDC across ETH/ARB/Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Confirm whether a mined txHash transferred at least minAmount of asset (USDC/ETH) to recipient, returning verified=true if matched or false if below minAmount/wrong recipient. Use for simple payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover signature. Cost: 0.30 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1673,7 +1673,7 @@
     },
     {
       "name": "x402_audit",
-      "description": "[0.35 USDC \u00b7 Base x402] AI Smart Contract security audit on bare-metal GPU. Returns deterministic JSON with cryptographic receipt.",
+      "description": "Scan contract bytecode or calldata hex for dangerous opcodes (SELFDESTRUCT, DELEGATECALL), unlimited approvals, and known exploit patterns. Cost: 0.35 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1726,7 +1726,7 @@
     },
     {
       "name": "x402_pass_100",
-      "description": "[0.35 USDC \u00b7 Base x402] Prepaid x402 Pass \u00b7 100 RPC calls (0.40 USDC value \u00b7 30d). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Issue a prepaid API key with 100 RPC/x402 credits for high-frequency calls without per-request signing. Non-idempotent: each call charges 0.25 USDC and mints a new 100-credit key (smallest tier; see x402_pass_500 for 500 credits). Cost: 0.35 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1772,7 +1772,7 @@
     },
     {
       "name": "x402_pass_500",
-      "description": "[1.50 USDC \u00b7 Base x402] Prepaid x402 Pass \u00b7 500 RPC calls (2.00 USDC value \u00b7 30d). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Issue a prepaid API key with 500 RPC/x402 credits for sustained agent workloads. Non-idempotent: each call charges 1.00 USDC and mints a new 500-credit key (5x volume over x402_pass_100). Cost: 1.50 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1818,7 +1818,7 @@
     },
     {
       "name": "x402_pack",
-      "description": "[3.50 USDC \u00b7 Base x402] 24h Unified Multi-Chain API Key (ETH + ARB + BASE). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Provision a multi-service developer starter bundle combining RPC quota and x402 tool credits. Non-idempotent: each call charges 1.50 USDC and creates a new bundle key. Cost: 3.50 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1864,7 +1864,7 @@
     },
     {
       "name": "x402_credits",
-      "description": "[15.00 USDC \u00b7 Base x402] High-Frequency AI Bot Pass (30 Days Dedicated Key \u00b7 100 RPS). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Mint a flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via X-402-Pass header. Non-idempotent: each call charges 2.50 USDC and issues a new credit token. Cost: 15.00 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1910,7 +1910,7 @@
     },
     {
       "name": "x402_web_extract",
-      "description": "[0.008 USDC \u00b7 Base x402] Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF \u00b7 Zero-Logs). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Fetch a public HTTPS URL and extract clean readable text and Markdown stripped of HTML boilerplate. Cost: 0.008 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1951,7 +1951,7 @@
     },
     {
       "name": "x402_build_swap_tx",
-      "description": "[0.025 USDC \u00b7 Base x402] Non-Custodial Uniswap V3 Calldata & Slippage Builder (Ready-to-Sign TX for ETH/ARB/Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata with minAmountOut calculated from slippageBps, ready for wallet signing. Use to build swap calldata; use x402_dex_quote for price quote only. Cost: 0.025 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2022,7 +2022,7 @@
     },
     {
       "name": "x402_dex_quote",
-      "description": "[0.020 USDC \u00b7 Base x402] On-Chain Uniswap V3 Exact Swap Quote & Price Impact Calculator (ETH/ARB/Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Calculate expected output amount and price impact for swapping amountIn of a token pair on Uniswap V3. Use for read-only quoting; use x402_build_swap_tx to generate executable calldata. Cost: 0.020 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2080,7 +2080,7 @@
     },
     {
       "name": "x402_llm_infer",
-      "description": "[0.025 USDC \u00b7 Base x402] Private Zero-Logs LLM Inference on Bare-Metal Intel Arc GPU (Qwen3-8B). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Run private zero-logs text generation on local Intel Arc GPU (Qwen3-8B) with no external cloud API logging. Cost: 0.025 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2121,7 +2121,7 @@
     },
     {
       "name": "x402_address_profile",
-      "description": "[0.025 USDC \u00b7 Base x402] Unified Address Profile (EOA/Contract + Native & ERC20 Balances + Nonce + AML). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Aggregate EOA/contract classification, native + ERC-20 balances, nonce, and AML risk score in one call. Use for complete account overview; use individual tools if you only need balances or nonce. Cost: 0.025 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2178,7 +2178,7 @@
     },
     {
       "name": "x402_aml_screen",
-      "description": "[0.035 USDC \u00b7 Base x402] Real-Time Wallet AML/KYT Sanctions & Risk Screening (OFAC + On-Chain Heuristics). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Screen an address against OFAC sanctions and exploit blacklists, returning sanctioned boolean and risk score. Use for compliance check; use x402_due_diligence for full behavioral audit. Cost: 0.035 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2235,7 +2235,7 @@
     },
     {
       "name": "x402_x402_auditor",
-      "description": "[0.15 USDC \u00b7 Base x402] Certify Any External x402 Endpoint (HTTP 402 Probe, v2 Schema & TLS Security). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Probe an external x402 HTTP 402 URL to validate its PAYMENT-REQUIRED header, EIP-3009 Base USDC domain, and response latency. Cost: 0.15 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2273,7 +2273,7 @@
     },
     {
       "name": "x402_cross_chain_arb",
-      "description": "[0.35 USDC \u00b7 Base x402] Real-Time Multi-Chain DEX Spread & Arbitrage Scanner (Ethereum vs Arbitrum vs Base). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Compare spot DEX prices for a token pair simultaneously across Ethereum, Arbitrum, and Base to detect cross-chain arbitrage spreads. Cost: 0.35 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2308,7 +2308,7 @@
     },
     {
       "name": "x402_due_diligence",
-      "description": "[0.95 USDC \u00b7 Base x402] Deep Multi-Source Token & Protocol Due Diligence Report (On-Chain + OFAC + Intel Arc AI). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Perform comprehensive counterparty due diligence combining AML screening, contract bytecode audit, age, and activity history. Cost: 0.95 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2365,7 +2365,7 @@
     },
     {
       "name": "x402_webhook_30d",
-      "description": "[25.00 USDC \u00b7 Base x402] Autonomous 30-Day Real-Time On-Chain Webhook Subscription (5 Wallets + HMAC + AI). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Activate a 30-day managed HTTPS webhook monitor delivering HMAC-SHA256 signed JSON alerts for address activity. Non-idempotent: each call charges 5.00 USDC and registers a new 30-day subscription. Cost: 25.00 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2417,7 +2417,7 @@
     },
     {
       "name": "x402_agent_cluster",
-      "description": "[99.00 USDC \u00b7 Base x402] 30-Day Dedicated Autonomous AI Agent Cluster (300 RPS \u00b7 Priority Routing). Returns deterministic JSON with cryptographic receipt.",
+      "description": "Provision a dedicated 30-day high-throughput enterprise cluster pass (10,000 calls) for multi-agent swarms. Non-idempotent: each call charges 99.00 USDC and creates a new 30-day cluster key. Cost: 99.00 USDC (settled on Base eip155:8453). Supported chains: ethereum, arbitrum, base, optimism, polygon.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
