@@ -12,7 +12,7 @@
   "x402_manifest": "https://ferreralfredo.com/.well-known/x402.json",
   "llms_txt": "https://ferreralfredo.com/llms.txt",
   "skill_md": "https://ferreralfredo.com/SKILL.md",
-  "tools_count": 21,
+  "tools_count": 44,
   "verified_directories": [
     "https://glama.ai/mcp/connectors/com.ferreralfredo",
     "https://x402scan.com/merchant/ferreralfredo.com",
@@ -35,7 +35,7 @@
     "pass-500": "1.50 USDC (500 calls)",
     "header": "X-X402-Pass"
   },
-  "x402_tools_count": 38,
+  "x402_tools_count": 44,
   "bestsellers": [
     "web-extract",
     "dex-quote",
