@@ -57,6 +57,8 @@ metadata:
 
 - **Event Logs Pagination & Range Metadata (`POST /x402/event-logs`):** Returns `fromBlock`, `toBlock`, `count`, and `truncated` (`true` when > 20 logs match).
 
+- **Sync-Aware Multi-Chain Auto-Routing (ETH, ARB, Base):** Automatic zero-downtime routing to local EU bare-metal NVMe nodes once synced, with instant failover continuity during L2 snapshot sync.
+
 ## 4. Quickstart SDK Examples
 ### TypeScript (`@x402/fetch`)
 ```ts
