@@ -65,7 +65,7 @@ metadata:
 - **GET/POST `/x402/build-swap-tx` (`0.025 USDC`):** Non-Custodial Uniswap V3 Calldata & Slippage Builder (Ready-to-Sign TX for ETH/ARB/Base)
 - **GET/POST `/x402/verify-settlement` (`0.0666 USDC`):** Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (ETH/ARB/Base · Signer: `/.well-known/oracle-signer.json`)
 
-- **GET/POST `/x402/guard-tx` (`0.015 USDC`):** Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (ETH/ARB/Base)
+- **GET/POST `/x402/guard-tx` (`0.025 USDC`):** Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (ETH/ARB/Base)
 
 ## 4. Quickstart SDK Examples
 ### TypeScript (`@x402/fetch`)
