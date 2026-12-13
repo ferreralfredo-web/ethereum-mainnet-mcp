@@ -12,7 +12,7 @@
   "x402_manifest": "https://ferreralfredo.com/.well-known/x402.json",
   "llms_txt": "https://ferreralfredo.com/llms.txt",
   "skill_md": "https://ferreralfredo.com/SKILL.md",
-  "tools_count": 44,
+  "tools_count": 49,
   "verified_directories": [
     "https://glama.ai/mcp/connectors/com.ferreralfredo",
     "https://x402scan.com/merchant/ferreralfredo.com",
@@ -35,7 +35,7 @@
     "pass-500": "1.50 USDC (500 calls)",
     "header": "X-X402-Pass"
   },
-  "x402_tools_count": 44,
+  "x402_tools_count": 49,
   "bestsellers": [
     "web-extract",
     "dex-quote",
@@ -578,157 +578,6 @@
       },
       "annotations": {
         "title": "Erc20 Balances",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "x402_facilitate",
-      "description": "Validate a third-party Base64 EIP-3009 PAYMENT-SIGNATURE against expectedPayTo and minUnits via secp256k1 ecrecover, issuing a signed EU zero-logs clearing receipt. Use as an external x402 B2B facilitator; use x402_verify_payment for mined txHashes. Cost: 0.005 USDC via HTTP 402 (Base USDC eip155:8453).",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "paymentHeader": {
-            "type": "string",
-            "description": "Base64-encoded PAYMENT-SIGNATURE EIP-3009 payload from third-party payer"
-          },
-          "expectedPayTo": {
-            "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "examples": [
-              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
-            ],
-            "description": "0x-prefixed 42-character EVM address"
-          },
-          "minUnits": {
-            "type": "integer",
-            "default": 1000,
-            "description": "Minimum USDC atomic units (6 decimals)"
-          }
-        },
-        "required": [
-          "paymentHeader",
-          "expectedPayTo"
-        ]
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "paid": {
-            "type": "object",
-            "description": "Verified x402 payment receipt"
-          },
-          "result": {
-            "type": "object",
-            "description": "Deterministic tool output payload"
-          }
-        }
-      },
-      "annotations": {
-        "title": "Facilitate",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "x402_escrow",
-      "description": "Create, inspect, or release an agent-to-agent conditional escrow locked against a sha256_deliverable hash or on-chain tx_hash, issuing a secp256k1 settlement proof upon condition match. Use for two-party agent deals; use x402_verify_settlement for direct one-way transfers. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "action": {
-            "type": "string",
-            "enum": [
-              "create",
-              "release",
-              "status"
-            ],
-            "default": "create",
-            "description": "Escrow lifecycle action"
-          },
-          "escrowId": {
-            "type": "string",
-            "description": "Escrow ID (required for release/status)"
-          },
-          "buyer": {
-            "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "examples": [
-              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
-            ],
-            "description": "0x-prefixed 42-character EVM address"
-          },
-          "seller": {
-            "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "examples": [
-              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
-            ],
-            "description": "0x-prefixed 42-character EVM address"
-          },
-          "amountUsdc": {
-            "type": "number",
-            "default": 5.0,
-            "description": "Escrow deal value in USDC"
-          },
-          "conditionType": {
-            "type": "string",
-            "enum": [
-              "sha256_deliverable",
-              "tx_hash"
-            ],
-            "default": "sha256_deliverable"
-          },
-          "expectedHash": {
-            "type": "string",
-            "description": "Expected SHA-256 deliverable hash or 0x txHash"
-          },
-          "proofPayload": {
-            "type": "string",
-            "description": "Deliverable text/data or 0x txHash to verify on release"
-          },
-          "chain": {
-            "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
-          }
-        },
-        "required": [
-          "action"
-        ]
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "paid": {
-            "type": "object",
-            "description": "Verified x402 payment receipt"
-          },
-          "result": {
-            "type": "object",
-            "description": "Deterministic tool output payload"
-          }
-        }
-      },
-      "annotations": {
-        "title": "Escrow",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1657,6 +1506,328 @@
       },
       "annotations": {
         "title": "Ai Explain Tx",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_facilitate",
+      "description": "Verify an EIP-3009 Base USDC PAYMENT-SIGNATURE payload via ecrecover and issue a signed secp256k1 EU zero-logs settlement receipt for third-party APIs. Cost: 0.005 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Facilitate",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_escrow",
+      "description": "Create, inspect, or release an agent-to-agent conditional escrow with SHA-256 deliverable verification and secp256k1 oracle proof. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Escrow",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_institutional_desk",
+      "description": "Generate an institutional TWAP multi-DEX liquidity routing quote and slippage proof across Ethereum, Arbitrum, and Base. Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Institutional Desk",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_whale_dark_exec",
+      "description": "Execute a large order privately via bare-metal P2P routing without public mempool exposure to prevent MEV frontrunning. Cost: 0.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Whale Dark Exec",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_otc_desk_pass",
+      "description": "Mint a 30-day institutional OTC desk pass with 300 RPS priority routing across EU bare-metal nodes. Cost: 49.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Otc Desk Pass",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_tax_valuation_proof",
+      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Tax Valuation Proof",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_protocol_health_cert",
+      "description": "Issue a real-time protocol solvency and smart contract risk certificate signed by our secp256k1 oracle. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Protocol Health Cert",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
