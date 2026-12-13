@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 53,
+  "count": 54,
   "services": {
     "evm-rpc": {
       "price_usdc": "0.004",
@@ -151,6 +151,11 @@
       "price_usdc": "4.50",
       "units": 4500000,
       "desc": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle"
+    },
+    "tx-finality-proof": {
+      "price_usdc": "1.00",
+      "units": 1000000,
+      "desc": "GDPR-Compliant Irreversible Settlement Receipt (Casper FFG Finality + Optional EIP-191 Owner Full Disclosure + secp256k1 Oracle Seal)"
     },
     "tx-graph-trace": {
       "price_usdc": "1.80",

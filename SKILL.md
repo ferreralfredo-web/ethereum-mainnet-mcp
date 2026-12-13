@@ -1,6 +1,6 @@
 ---
 name: ferrer-rpc-cloud-x402
-description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 53 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
+description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 54 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
 version: 2.1.0
 homepage: https://ferreralfredo.com
 metadata:
@@ -9,7 +9,7 @@ metadata:
     primaryEnv: "X402_PRIVATE_KEY"
 ---
 
-# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 53 x402 AI Tools
+# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 54 x402 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
@@ -41,8 +41,8 @@ metadata:
 - **Multi-Chain x402 Settlement:** Pay USDC on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)** (send `X-Payment-Network: polygon|monad|base` for on-chain tx hashes).
 - **MCP Fan-Out Tool (`batch_onchain_check`):** Single-call ETH balance, nonce, gas price & contract detection on `/mcp/v1/YOUR_API_KEY`.
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
-- **Bestseller x402 Endpoints (53 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
-- **High-Margin Enterprise x402 Endpoints (53 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
+- **Bestseller x402 Endpoints (54 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
+- **High-Margin Enterprise x402 Endpoints (54 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
 
 - **High-Margin SDK Drop-Ins (Zero API Key):** `POST /v1/chat/completions` (`0.025 USDC` OpenAI SDK), `/mev/v1/x402` (`0.150 USDC` Flashbots Anti-MEV), `/simulate/v1/x402` (`0.120 USDC` Pre-Sign Sentinel), `/audit/v1/x402` (`0.350 USDC` GPU Audit), `/aml/v1/x402` (`0.035 USDC` OFAC/KYT), `/oracle/v1/x402` (`0.008 USDC` Uniswap V3 Spot).
 
@@ -88,9 +88,9 @@ console.log(await res.json());
 curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 ```
 
-- **MCP 2025-03-26 & Glama TDQS 5/5:** All 53 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS 5/5:** All 54 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
 
-- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 53 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 54 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
 
 ## Institutional Whale & Broker Execution Desk (x402 v2 / EIP-3009 · MiCA Best-Execution)
 - **POST `/x402/institutional-desk` (`1.50 USDC`):** Tier-1 Smart Order Router — Live Uniswap V3 liquidity split (ETH/ARB/Base) + pending mempool sandwich radar + ready-to-sign SwapRouter02 calldata + MiCA `secp256k1` proof.
@@ -99,6 +99,7 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 
 ## Institutional EU DAC8/MiCA Compliance & Smart Contract Certification (x402 v2 / EIP-3009)
 - **POST `/x402/tax-valuation-proof` (`4.50 USDC`):** Owner-authorized 5-chain (ETH/ARB/Base/OP/Polygon) DAC8/MiCA & DeFi (Aave V3/Lido/RocketPool) tax audit dossier supporting MetaMask/Ledger (EIP-191), Safe Multisig (EIP-1271) & Exchange/Bank micro-TX proofs + `secp256k1` `ecrecover` seal.
+- **POST `/x402/tx-finality-proof` (`1.00 USDC`):** GDPR-Compliant Irreversible Settlement Receipt (Casper FFG Finality + Optional EIP-191 Owner Full Disclosure + `secp256k1` Oracle Seal).
 - **POST `/x402/tx-graph-trace` (`1.80 USDC`):** Zero-Log On-Chain Transaction & ERC-20 Hop Graph Trace (Sender, Receiver, Token Transfers & Counterparties).
 - **POST `/x402/privacy-exposure-audit` (`2.00 USDC`):** Zero-Log On-Chain Privacy & OPSEC Exposure Audit (Address Reuse, Nonce Footprint, Balance Visibility & Clustering Vectors).
 - **POST `/x402/reserve-proof` (`2.50 USDC`):** Real-Time On-Chain Token Supply vs. Vault Reserve Ratio Proof (`collateralRatioPct`) signed by `secp256k1` Oracle.

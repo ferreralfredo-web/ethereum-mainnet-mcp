@@ -1787,6 +1787,64 @@
       }
     },
     {
+      "name": "x402_tx_finality_proof",
+      "description": "Verify whether a transaction has reached irreversible Casper FFG / rollup finality and issue a secp256k1-signed settlement receipt with GDPR-minimized masking by default or full details upon EIP-191 owner signature. Cost: 1.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          },
+          "txHash": {
+            "type": "string",
+            "description": "0x transaction hash (66 chars)"
+          },
+          "ownerSignature": {
+            "type": "string",
+            "default": "",
+            "description": "Optional EIP-191 signature of Verify ownership for Ferrer RPC: <lowercase_address> to include sender, receiver, and value"
+          }
+        },
+        "required": [
+          "txHash"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Tx Finality Proof",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_tx_graph_trace",
       "description": "Trace on-chain native and ERC-20 Transfer hops from a transaction hash or inspect address graph activity with zero logs retained. Cost: 1.80 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
@@ -1816,6 +1874,11 @@
           "address": {
             "type": "string",
             "default": ""
+          },
+          "ownerSignature": {
+            "type": "string",
+            "default": "",
+            "description": "Optional EIP-191 personal_sign of Verify ownership for Ferrer RPC: <lowercase_address> for full unmasked owner access"
           }
         }
       },
