@@ -1,87 +1,9 @@
 {
-  "name": "Ferrer RPC Cloud \u2014 Ethereum & DeFi x402 MCP",
-  "version": "2.8.0",
-  "description": "Bare-metal Ethereum, Base & Arbitrum RPC, DeFi transaction simulation, mempool congestion telemetry, and local Intel Arc GPU (Qwen3-8B) transaction explainer with native x402 v2 USDC pay-per-request support.",
-  "homepage": "https://ferreralfredo.com",
-  "repository": "https://github.com/ferreralfredo-web/ethereum-mainnet-mcp",
-  "transport": {
-    "type": "streamable-http",
-    "url": "https://ferreralfredo.com/mcp/v1/public",
-    "authenticated_url": "https://ferreralfredo.com/mcp/v1/<API_KEY>"
-  },
-  "x402_manifest": "https://ferreralfredo.com/.well-known/x402.json",
-  "llms_txt": "https://ferreralfredo.com/llms.txt",
-  "skill_md": "https://ferreralfredo.com/SKILL.md",
-  "tools_count": 49,
-  "verified_directories": [
-    "https://glama.ai/mcp/connectors/com.ferreralfredo",
-    "https://x402scan.com/merchant/ferreralfredo.com",
-    "https://tryponcho.com/m/ferreralfredo.com"
-  ],
-  "supports_x402_probe": true,
-  "supports_jsonrpc_batch": true,
-  "x402_sdk_routes": [
-    "/v1/x402",
-    "/arb/v1/x402",
-    "/base/v1/x402"
-  ],
-  "payment_networks": [
-    "eip155:8453",
-    "eip155:137",
-    "eip155:143"
-  ],
-  "prepaid_passes": {
-    "pass-100": "0.35 USDC (100 calls)",
-    "pass-500": "1.50 USDC (500 calls)",
-    "header": "X-X402-Pass"
-  },
-  "x402_tools_count": 49,
-  "bestsellers": [
-    "web-extract",
-    "dex-quote",
-    "llm-infer",
-    "aml-screen"
-  ],
-  "high_margin_endpoints": [
-    "x402-auditor",
-    "cross-chain-arb",
-    "due-diligence",
-    "webhook-30d"
-  ],
-  "sdk_x402_routes": {
-    "/v1/x402": "0.004 USDC",
-    "/arb/v1/x402": "0.004 USDC",
-    "/base/v1/x402": "0.004 USDC",
-    "/op/v1/x402": "0.004 USDC",
-    "/pol/v1/x402": "0.004 USDC",
-    "/v1/chat/completions": "0.025 USDC",
-    "/mev/v1/x402": "0.150 USDC",
-    "/simulate/v1/x402": "0.120 USDC",
-    "/audit/v1/x402": "0.350 USDC",
-    "/aml/v1/x402": "0.035 USDC",
-    "/oracle/v1/x402": "0.008 USDC"
-  },
-  "remote_mcp": {
-    "url": "https://ferreralfredo.com",
-    "transport": "streamable-http",
-    "sse": true,
-    "auth": "x402-v2-usdc",
-    "tools": [
-      "eth_rpc",
-      "arb_rpc",
-      "base_rpc",
-      "op_rpc",
-      "pol_rpc",
-      "ai_chat_zero_logs",
-      "send_private_mev_tx",
-      "simulate_tx_sentinel",
-      "audit_smart_contract",
-      "screen_aml_ofac",
-      "get_spot_oracle_price",
-      "decode_tx_or_calldata"
-    ]
-  },
   "protocolVersion": "2025-03-26",
+  "serverInfo": {
+    "name": "ferrer-rpc-cloud-mcp",
+    "version": "2.0.0"
+  },
   "tools": [
     {
       "name": "x402_evm_rpc",
@@ -1517,25 +1439,24 @@
       "description": "Verify an EIP-3009 Base USDC PAYMENT-SIGNATURE payload via ecrecover and issue a signed secp256k1 EU zero-logs settlement receipt for third-party APIs. Cost: 0.005 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
-          "chain": {
+          "paymentHeader": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Base64 EIP-3009 PAYMENT-SIGNATURE payload"
+          },
+          "expectedPayTo": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "minUnits": {
+            "type": "integer",
+            "default": 0
           }
-        }
+        },
+        "required": [
+          "paymentHeader"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1563,25 +1484,46 @@
       "description": "Create, inspect, or release an agent-to-agent conditional escrow with SHA-256 deliverable verification and secp256k1 oracle proof. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
-          "chain": {
+          "action": {
             "type": "string",
             "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
+              "create",
+              "release",
+              "status"
             ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "status"
+          },
+          "escrowId": {
+            "type": "string",
+            "default": ""
+          },
+          "buyer": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "seller": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "amountUsdc": {
+            "type": "number",
+            "default": 0
+          },
+          "expectedHash": {
+            "type": "string",
+            "default": ""
+          },
+          "proofPayload": {
+            "type": "string",
+            "default": ""
           }
-        }
+        },
+        "required": [
+          "action"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1606,10 +1548,9 @@
     },
     {
       "name": "x402_institutional_desk",
-      "description": "Generate an institutional TWAP multi-DEX liquidity routing quote and slippage proof across Ethereum, Arbitrum, and Base. Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Generate an institutional TWAP multi-DEX liquidity routing quote and slippage proof across Ethereum, Arbitrum, and Base. Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
           "chain": {
             "type": "string",
@@ -1621,13 +1562,24 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "tokenIn": {
+            "type": "string",
+            "default": "USDC"
+          },
+          "tokenOut": {
+            "type": "string",
+            "default": "WETH"
+          },
+          "amountIn": {
+            "type": "number",
+            "default": 100000
           }
-        }
+        },
+        "required": [
+          "amountIn"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1652,10 +1604,9 @@
     },
     {
       "name": "x402_whale_dark_exec",
-      "description": "Execute a large order privately via bare-metal P2P routing without public mempool exposure to prevent MEV frontrunning. Cost: 0.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Execute a large order privately via bare-metal P2P routing without public mempool exposure to prevent MEV frontrunning. Cost: 6.50 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
           "chain": {
             "type": "string",
@@ -1667,13 +1618,20 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "rawTx": {
+            "type": "string",
+            "description": "Signed raw tx hex (0x...)"
+          },
+          "slices": {
+            "type": "integer",
+            "default": 3
           }
-        }
+        },
+        "required": [
+          "rawTx"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1698,28 +1656,19 @@
     },
     {
       "name": "x402_otc_desk_pass",
-      "description": "Mint a 30-day institutional OTC desk pass with 300 RPS priority routing across EU bare-metal nodes. Cost: 49.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Mint a 30-day institutional OTC desk pass with 300 RPS priority routing across EU bare-metal nodes. Cost: 550.00 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
-          "chain": {
+          "wallet": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
           }
-        }
+        },
+        "required": [
+          "wallet"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1744,10 +1693,9 @@
     },
     {
       "name": "x402_tax_valuation_proof",
-      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 4.50 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
           "chain": {
             "type": "string",
@@ -1759,13 +1707,29 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "blockNumber": {
+            "type": "string",
+            "default": "latest"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR",
+              "USD"
+            ],
+            "default": "EUR"
           }
-        }
+        },
+        "required": [
+          "address"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1790,10 +1754,9 @@
     },
     {
       "name": "x402_protocol_health_cert",
-      "description": "Issue a real-time protocol solvency and smart contract risk certificate signed by our secp256k1 oracle. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Issue a real-time protocol solvency and smart contract risk certificate signed by our secp256k1 oracle. Cost: 6.50 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": false,
         "properties": {
           "chain": {
             "type": "string",
@@ -1805,13 +1768,17 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "protocolAddress": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
           }
-        }
+        },
+        "required": [
+          "protocolAddress"
+        ]
       },
       "outputSchema": {
         "type": "object",

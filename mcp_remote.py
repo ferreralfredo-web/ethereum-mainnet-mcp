@@ -13,14 +13,18 @@ RAW = [
  ("screen_aml_ofac","aml-screen","ethereum","OFAC & KYT address screening (0.035 USDC)"),
  ("get_spot_oracle_price","price-feed","ethereum","Uniswap V3 on-chain spot oracle (0.008 USDC)"),
  ("decode_tx_or_calldata","decode","ethereum","Decode EVM TX or ABI calldata (0.006 USDC)"),
+    ("address_profile", "address-profile", "ethereum", "Unified Address Profile: EOA/Contract + Native & ERC20 Balances + Nonce + AML (0.025 USDC)"),
+    ("build_swap_tx", "build-swap-tx", "base", "Non-Custodial Uniswap V3 Calldata & Slippage Builder ready to sign (0.025 USDC)"),
+    ("verify_settlement", "verify-settlement", "base", "Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (0.0666 USDC)"),
+    ("guard_tx", "guard-tx", "base", "Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (0.025 USDC)"),
 ]
-MCP_TOOLS = [{"name":n,"svc":s,"net":c,"description":d,"inputSchema":SCH} for n,s,c,d in RAW]
+MCP_TOOLS = [{**x402_gateway.build_mcp_tool(s), "svc": s, "net": "ethereum"} for s in x402_gateway.SERVICES]
 TOOL_MAP = {t["name"]:t for t in MCP_TOOLS}
 def handle_rpc(body, headers, exec_fn):
     rid, method, params = body.get("id"), body.get("method",""), body.get("params") or {}
-    if method == "initialize": return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"ferrer-rpc-cloud-mcp","version":"2.0.0"}}}
+    if method == "initialize": return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"ferrer-rpc-cloud-mcp","version":"2.0.0"}}}
     if method in ("notifications/initialized","ping"): return 200, {"jsonrpc":"2.0","id":rid,"result":{}}
-    if method == "tools/list": return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{"name":t["name"],"description":t["description"],"inputSchema":t["inputSchema"]} for t in MCP_TOOLS]}}
+    if method == "tools/list": return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{k:v for k,v in t.items() if k not in ("svc","net")} for t in MCP_TOOLS]}}
     if method != "tools/call": return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":f"Method not found: {method}"}}
     tname, args = params.get("name",""), params.get("arguments") or {}
     if tname not in TOOL_MAP: return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":f"Unknown tool: {tname}"}}
