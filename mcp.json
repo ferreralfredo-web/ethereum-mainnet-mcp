@@ -1787,6 +1787,55 @@
       }
     },
     {
+      "name": "x402_ai_compute_lab",
+      "description": "Execute deterministic Python 3.11 code with injected JSON data inside an air-gapped ephemeral container (--network=none, read-only, zero logs) and return stdout plus a secp256k1 verifiable compute attestation. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Python 3.11 code to execute (pre-loaded variable DATA contains injectData)"
+          },
+          "injectData": {
+            "type": "object",
+            "default": {},
+            "description": "Optional JSON object injected as DATA and /tmp/input.json"
+          },
+          "timeoutSec": {
+            "type": "integer",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 8,
+            "description": "Max execution time in seconds (1-8)"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Ai Compute Lab",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_tx_finality_proof",
       "description": "Verify whether a transaction has reached irreversible Casper FFG / rollup finality and issue a secp256k1-signed settlement receipt with GDPR-minimized masking by default or full details upon EIP-191 owner signature. Cost: 1.00 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {

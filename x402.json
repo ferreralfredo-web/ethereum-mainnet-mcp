@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 54,
+  "count": 55,
   "services": {
     "evm-rpc": {
       "price_usdc": "0.004",
@@ -151,6 +151,11 @@
       "price_usdc": "4.50",
       "units": 4500000,
       "desc": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle"
+    },
+    "ai-compute-lab": {
+      "price_usdc": "0.12",
+      "units": 120000,
+      "desc": "Ephemeral Air-Gapped Python 3.11 Compute Sandbox (--network=none, Read-Only, JSON Data Injection & secp256k1 Verifiable Compute Receipt)"
     },
     "tx-finality-proof": {
       "price_usdc": "1.00",

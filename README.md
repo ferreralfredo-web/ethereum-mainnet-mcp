@@ -76,7 +76,7 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - **Machine-Readable Specs:** [`llms.txt`](https://ferreralfredo.com) · [`SKILL.md`](https://ferreralfredo.com) · [`x402.json`](https://ferreralfredo.com)
 - **Operator:** Estrategias y Desarrollos de Mercados SL
 
-### Expanded x402 Tool Catalog (54 Endpoints Live)
+### Expanded x402 Tool Catalog (55 Endpoints Live)
 - `/x402/gas-oracle` (**0.01 USDC** on Base): Live block baseFeeGwei & p25/p50/p90 priority fee percentiles — `https://ferreralfredo.com/x402/gas-oracle`
 - `/x402/pool-spot` (**0.02 USDC** on Base): Direct on-chain Uniswap V3 pool sqrtPriceX96 & tick reader — `https://ferreralfredo.com/x402/pool-spot`
 - `/x402/mempool-watch` (**0.04 USDC** on Base): Real-time pending mempool transaction count & txpool inspector — `https://ferreralfredo.com/x402/mempool-watch`
@@ -86,7 +86,7 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - **x402scan Verified v2 Explorer:** [https://://x402scan.com/merchant/ferreralfredo.com](https://://x402scan.com/merchant/ferreralfredo.com)
 - **POST /x402/ai-explain-tx (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer.
 
-## x402 v2 Pay-Per-Request Catalog (54 Endpoints · Base, Polygon & Monad USDC (EIP-3009))
+## x402 v2 Pay-Per-Request Catalog (55 Endpoints · Base, Polygon & Monad USDC (EIP-3009))
 - **Discovery (OpenAPI 3.1):** `https://ferreralfredo.com/openapi.json`
 - **Discovery (x402 v2):** `https://ferreralfredo.com/.well-known/x402.json`
 - **Payment Network & Token:** Base Mainnet (`eip155:8453`) · USDC (`0x833589fcd6edb6e08f4c7c32d4f71b54bda02913`)
@@ -126,6 +126,6 @@ Pay-per-request JSON-RPC across **Ethereum, Base, Arbitrum, Optimism & Polygon**
 - **Multi-Chain USDC:** Settle on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)**.
 - **MCP Fan-Out Tool:** `batch_onchain_check` (single-call balance, nonce, gas & bytecode check).
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
-- **Bestseller x402 Endpoints (54 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
-- **High-Margin Enterprise x402 Endpoints (54 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
+- **Bestseller x402 Endpoints (55 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
+- **High-Margin Enterprise x402 Endpoints (55 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
 - **Institutional & Escrow x402 Endpoints (7 New):** `POST /x402/facilitate` (`0.005 USDC`), `POST /x402/escrow` (`0.10 USDC`), `POST /x402/institutional-desk` (`1.50 USDC`), `POST /x402/tax-valuation-proof` (`4.50 USDC`), `POST /x402/whale-dark-exec` (`6.50 USDC`), `POST /x402/protocol-health-cert` (`6.50 USDC`), `POST /x402/otc-desk-pass` (`550.00 USDC`).
