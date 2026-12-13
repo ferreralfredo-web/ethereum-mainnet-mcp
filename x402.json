@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 55,
+  "count": 57,
   "services": {
     "evm-rpc": {
       "price_usdc": "0.004",
@@ -151,6 +151,16 @@
       "price_usdc": "4.50",
       "units": 4500000,
       "desc": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle"
+    },
+    "ai-compute-lab-ultra": {
+      "price_usdc": "0.55",
+      "units": 550000,
+      "desc": "Ultra Python 3.11 Quant Lab (Up to 18s, 2.0 CPUs, 1GB RAM, 1MB Data, Optional 24h Attestation)"
+    },
+    "ai-compute-lab-pro": {
+      "price_usdc": "0.28",
+      "units": 280000,
+      "desc": "Pro Python 3.11 Quant Lab (Up to 12s, 1.5 CPUs, 768MB RAM, 512KB Data, Optional 24h Attestation)"
     },
     "ai-compute-lab": {
       "price_usdc": "0.12",

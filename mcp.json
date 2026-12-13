@@ -1787,6 +1787,106 @@
       }
     },
     {
+      "name": "x402_ai_compute_lab_ultra",
+      "description": "Ultra tier (up to 18s, 2 CPUs, 1GB RAM, 1MB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.55 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "injectData": {
+            "type": "object",
+            "default": {}
+          },
+          "timeoutSec": {
+            "type": "integer",
+            "default": 18,
+            "minimum": 1,
+            "maximum": 18
+          },
+          "persistReceipt": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Ai Compute Lab Ultra",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "x402_ai_compute_lab_pro",
+      "description": "Pro tier (up to 12s, 1.5 CPUs, 768MB RAM, 512KB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.28 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "injectData": {
+            "type": "object",
+            "default": {}
+          },
+          "timeoutSec": {
+            "type": "integer",
+            "default": 12,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "persistReceipt": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Ai Compute Lab Pro",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_ai_compute_lab",
       "description": "Execute deterministic Python 3.11 code with injected JSON data inside an air-gapped ephemeral container (--network=none, read-only, zero logs) and return stdout plus a secp256k1 verifiable compute attestation. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
@@ -1804,10 +1904,10 @@
           },
           "timeoutSec": {
             "type": "integer",
-            "default": 5,
+            "default": 6,
             "minimum": 1,
-            "maximum": 8,
-            "description": "Max execution time in seconds (1-8)"
+            "maximum": 6,
+            "description": "Max execution time in seconds (1-6)"
           }
         },
         "required": [
