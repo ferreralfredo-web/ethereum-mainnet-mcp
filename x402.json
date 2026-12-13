@@ -1,1 +1,271 @@
-{"x402Version": 2, "provider": "Ferrer RPC Cloud Bare-Metal", "accepts": [{"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "4000", "resource": "https://ferreralfredo.com/x402/evm-rpc", "description": "Unified Multi-Chain JSON-RPC Gateway (Ethereum, Base, Arbitrum, Optimism, Polygon)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.004 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "8000", "resource": "https://ferreralfredo.com/x402/price-feed", "description": "Real-Time Bare-Metal DEX Price Oracle (ETH/USDC, WBTC/USDC, ARB/USDC via Uniswap V3)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.008 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "10000", "resource": "https://ferreralfredo.com/x402/gas-oracle", "description": "Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.010 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "12000", "resource": "https://ferreralfredo.com/x402/ens", "description": "On-Chain ENS Name Resolver & Counterparty Risk Profile", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.012 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "15000", "resource": "https://ferreralfredo.com/x402/decode", "description": "EVM Calldata Decoder & AI Intent Risk Classifier", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.015 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "20000", "resource": "https://ferreralfredo.com/x402/tx-receipt", "description": "Certified On-Chain TX Receipt & Block Finality Verifier", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.020 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "20000", "resource": "https://ferreralfredo.com/x402/pool-spot", "description": "Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.020 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "20000", "resource": "https://ferreralfredo.com/x402/tx-nonce-sim", "description": "Pre-Sign Nonce (Latest vs Pending), Gas Balance & Fee Estimator", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.020 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "25000", "resource": "https://ferreralfredo.com/x402/erc20-balances", "description": "Multi-Token Wallet Portfolio Reader (ETH + USDC/USDT/WETH/DAI)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.025 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "25000", "resource": "https://ferreralfredo.com/x402/guard-tx", "description": "Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (ETH/ARB/Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.025 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "28000", "resource": "https://ferreralfredo.com/x402/simulate", "description": "Multi-chain TX simulation (Ethereum, Arbitrum, Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.028 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "30000", "resource": "https://ferreralfredo.com/x402/abi-fetch", "description": "Contract Proxy (EIP-1967/1167) & Bytecode Selector Extractor", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.030 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "30000", "resource": "https://ferreralfredo.com/x402/contract-storage", "description": "Direct EVM Storage Slot & EIP-1967 Proxy Implementation Reader", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.030 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "35000", "resource": "https://ferreralfredo.com/x402/allowance", "description": "ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.035 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "40000", "resource": "https://ferreralfredo.com/x402/mempool-watch", "description": "Live Bare-Metal Pending Block & Mempool Congestion Telemetry", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.040 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "45000", "resource": "https://ferreralfredo.com/x402/mev", "description": "Real-time Gas, MEV Priority Percentiles & Sandwich Risk Oracle", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.045 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "45000", "resource": "https://ferreralfredo.com/x402/event-logs", "description": "Fast Bare-Metal Contract Event Logs Scanner (eth_getLogs)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.045 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "50000", "resource": "https://ferreralfredo.com/x402/whale-watch", "description": "Real-Time Whale & Smart Money Wallet Flow Tracker", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.050 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "65000", "resource": "https://ferreralfredo.com/x402/intel", "description": "On-Chain Address & Contract Risk Intelligence (EOA/Bytecode/Balance)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.065 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "80000", "resource": "https://ferreralfredo.com/x402/token-launch", "description": "ERC-20 Token Launchpad & Liquidity Pool Risk Scanner", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.080 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "85000", "resource": "https://ferreralfredo.com/x402/trace", "description": "Deep EVM Call Tracer & Pre-Execution Balance Diff (Anti-Drainer)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.085 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "120000", "resource": "https://ferreralfredo.com/x402/sentinel", "description": "All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.12 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "150000", "resource": "https://ferreralfredo.com/x402/private-tx", "description": "Direct Bare-Metal P2P Raw Transaction Broadcaster (Strict Zero-Logs)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.150 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "150000", "resource": "https://ferreralfredo.com/x402/ai-explain-tx", "description": "Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.150 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "5000", "resource": "https://ferreralfredo.com/x402/facilitate", "description": "EU Zero-Logs x402 B2B Facilitator: EIP-3009 Verification & secp256k1 Receipt", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.005 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "100000", "resource": "https://ferreralfredo.com/x402/escrow", "description": "Agent-to-Agent Conditional Escrow & Clearinghouse: Lock, Verify & Release with secp256k1 Proof", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.10 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "1500000", "resource": "https://ferreralfredo.com/x402/institutional-desk", "description": "Institutional OTC & Dark-Pool Liquidity Desk: Multi-DEX Routing, TWAP Split & Slippage Proof", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "1.50 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "6500000", "resource": "https://ferreralfredo.com/x402/whale-dark-exec", "description": "Whale Dark Execution Engine: Private Anti-MEV Split Order & Pre-Trade Impact Simulation", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "6.50 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "550000000", "resource": "https://ferreralfredo.com/x402/otc-desk-pass", "description": "Institutional OTC Desk 30-Day Pass (Unlimited Desk Routing + Priority EU Bare-Metal Execution)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "550.00 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "4500000", "resource": "https://ferreralfredo.com/x402/tax-valuation-proof", "description": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "4.50 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "6500000", "resource": "https://ferreralfredo.com/x402/protocol-health-cert", "description": "Real-Time Protocol Solvency, TVL & Smart Contract Risk Certificate signed by secp256k1 Oracle", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "6.50 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "66600", "resource": "https://ferreralfredo.com/x402/verify-settlement", "description": "Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (ETH/ARB/Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.0666 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "300000", "resource": "https://ferreralfredo.com/x402/verify-payment", "description": "Merchant Crypto Checkout & On-Chain Receipt Verifier (ETH & USDC across ETH/ARB/Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.30 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "350000", "resource": "https://ferreralfredo.com/x402/audit", "description": "AI Smart Contract security audit on bare-metal GPU", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.35 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "350000", "resource": "https://ferreralfredo.com/x402/pass-100", "description": "Prepaid x402 Pass \u00b7 100 RPC calls (0.40 USDC value \u00b7 30d)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.35 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "1500000", "resource": "https://ferreralfredo.com/x402/pass-500", "description": "Prepaid x402 Pass \u00b7 500 RPC calls (2.00 USDC value \u00b7 30d)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "1.50 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "3500000", "resource": "https://ferreralfredo.com/x402/pack", "description": "24h Unified Multi-Chain API Key (ETH + ARB + BASE)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "3.50 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "15000000", "resource": "https://ferreralfredo.com/x402/credits", "description": "High-Frequency AI Bot Pass (30 Days Dedicated Key \u00b7 100 RPS)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "15.00 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "8000", "resource": "https://ferreralfredo.com/x402/web-extract", "description": "Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF \u00b7 Zero-Logs)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.008 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "25000", "resource": "https://ferreralfredo.com/x402/build-swap-tx", "description": "Non-Custodial Uniswap V3 Calldata & Slippage Builder (Ready-to-Sign TX for ETH/ARB/Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.025 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "20000", "resource": "https://ferreralfredo.com/x402/dex-quote", "description": "On-Chain Uniswap V3 Exact Swap Quote & Price Impact Calculator (ETH/ARB/Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.020 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "25000", "resource": "https://ferreralfredo.com/x402/llm-infer", "description": "Private Zero-Logs LLM Inference on Bare-Metal Intel Arc GPU (Qwen3-8B)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.025 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "25000", "resource": "https://ferreralfredo.com/x402/address-profile", "description": "Unified Address Profile (EOA/Contract + Native & ERC20 Balances + Nonce + AML)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.025 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "35000", "resource": "https://ferreralfredo.com/x402/aml-screen", "description": "Real-Time Wallet AML/KYT Sanctions & Risk Screening (OFAC + On-Chain Heuristics)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.035 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "150000", "resource": "https://ferreralfredo.com/x402/x402-auditor", "description": "Certify Any External x402 Endpoint (HTTP 402 Probe, v2 Schema & TLS Security)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.15 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "350000", "resource": "https://ferreralfredo.com/x402/cross-chain-arb", "description": "Real-Time Multi-Chain DEX Spread & Arbitrage Scanner (Ethereum vs Arbitrum vs Base)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.35 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "950000", "resource": "https://ferreralfredo.com/x402/due-diligence", "description": "Deep Multi-Source Token & Protocol Due Diligence Report (On-Chain + OFAC + Intel Arc AI)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "0.95 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "25000000", "resource": "https://ferreralfredo.com/x402/webhook-30d", "description": "Autonomous 30-Day Real-Time On-Chain Webhook Subscription (5 Wallets + HMAC + AI)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "25.00 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}, {"scheme": "exact", "network": "base", "chainId": 8453, "maxAmountRequired": "99000000", "resource": "https://ferreralfredo.com/x402/agent-cluster", "description": "30-Day Dedicated Autonomous AI Agent Cluster (300 RPS \u00b7 Priority Routing)", "mimeType": "application/json", "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "outputSchema": {"input": {"type": "http", "method": "GET", "discoverable": true}}, "maxTimeoutSeconds": 300, "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "extra": {"name": "USD Coin", "version": "2", "decimals": 6, "priceDisplay": "99.00 USDC", "supportedChains": ["ethereum", "arbitrum", "base", "optimism", "polygon"]}}], "stats": {"total_usdc": 124.0, "count": 2, "events": [{"ts": 1797017509, "service": "agent-cluster", "chain": "base", "usdc": 99.0, "payer": "0x1111111111111111111111111111111111111111", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000026", "scheme": "eip3009", "signature": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab", "auth": {"from": "0x1111111111111111111111111111111111111111", "to": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "value": "99000000", "validAfter": "0", "validBefore": "1797017809", "nonce": "0x0000000000000000000000000000000000000000000000000000000000000026"}}, {"ts": 1797017509, "service": "webhook-30d", "chain": "base", "usdc": 25.0, "payer": "0x1111111111111111111111111111111111111111", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000025", "scheme": "eip3009", "signature": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab", "auth": {"from": "0x1111111111111111111111111111111111111111", "to": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84", "value": "25000000", "validAfter": "0", "validBefore": "1797017809", "nonce": "0x0000000000000000000000000000000000000000000000000000000000000025"}}], "wallet": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84"}}
+{
+  "version": 2,
+  "count": 53,
+  "services": {
+    "evm-rpc": {
+      "price_usdc": "0.004",
+      "units": 4000,
+      "desc": "Unified Multi-Chain JSON-RPC Gateway (Ethereum, Base, Arbitrum, Optimism, Polygon)"
+    },
+    "price-feed": {
+      "price_usdc": "0.008",
+      "units": 8000,
+      "desc": "Real-Time Bare-Metal DEX Price Oracle (ETH/USDC, WBTC/USDC, ARB/USDC via Uniswap V3)"
+    },
+    "gas-oracle": {
+      "price_usdc": "0.010",
+      "units": 10000,
+      "desc": "Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle"
+    },
+    "ens": {
+      "price_usdc": "0.012",
+      "units": 12000,
+      "desc": "On-Chain ENS Name Resolver & Counterparty Risk Profile"
+    },
+    "decode": {
+      "price_usdc": "0.015",
+      "units": 15000,
+      "desc": "EVM Calldata Decoder & AI Intent Risk Classifier"
+    },
+    "tx-receipt": {
+      "price_usdc": "0.020",
+      "units": 20000,
+      "desc": "Certified On-Chain TX Receipt & Block Finality Verifier"
+    },
+    "pool-spot": {
+      "price_usdc": "0.020",
+      "units": 20000,
+      "desc": "Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader"
+    },
+    "tx-nonce-sim": {
+      "price_usdc": "0.020",
+      "units": 20000,
+      "desc": "Pre-Sign Nonce (Latest vs Pending), Gas Balance & Fee Estimator"
+    },
+    "erc20-balances": {
+      "price_usdc": "0.025",
+      "units": 25000,
+      "desc": "Multi-Token Wallet Portfolio Reader (ETH + USDC/USDT/WETH/DAI)"
+    },
+    "guard-tx": {
+      "price_usdc": "0.025",
+      "units": 25000,
+      "desc": "Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (ETH/ARB/Base)"
+    },
+    "simulate": {
+      "price_usdc": "0.028",
+      "units": 28000,
+      "desc": "Multi-chain TX simulation (Ethereum, Arbitrum, Base)"
+    },
+    "abi-fetch": {
+      "price_usdc": "0.030",
+      "units": 30000,
+      "desc": "Contract Proxy (EIP-1967/1167) & Bytecode Selector Extractor"
+    },
+    "contract-storage": {
+      "price_usdc": "0.030",
+      "units": 30000,
+      "desc": "Direct EVM Storage Slot & EIP-1967 Proxy Implementation Reader"
+    },
+    "allowance": {
+      "price_usdc": "0.035",
+      "units": 35000,
+      "desc": "ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI)"
+    },
+    "mempool-watch": {
+      "price_usdc": "0.040",
+      "units": 40000,
+      "desc": "Live Bare-Metal Pending Block & Mempool Congestion Telemetry"
+    },
+    "mev": {
+      "price_usdc": "0.045",
+      "units": 45000,
+      "desc": "Real-time Gas, MEV Priority Percentiles & Sandwich Risk Oracle"
+    },
+    "event-logs": {
+      "price_usdc": "0.045",
+      "units": 45000,
+      "desc": "Fast Bare-Metal Contract Event Logs Scanner (eth_getLogs)"
+    },
+    "whale-watch": {
+      "price_usdc": "0.050",
+      "units": 50000,
+      "desc": "Real-Time Whale & Smart Money Wallet Flow Tracker"
+    },
+    "intel": {
+      "price_usdc": "0.065",
+      "units": 65000,
+      "desc": "On-Chain Address & Contract Risk Intelligence (EOA/Bytecode/Balance)"
+    },
+    "token-launch": {
+      "price_usdc": "0.080",
+      "units": 80000,
+      "desc": "ERC-20 Token Launchpad & Liquidity Pool Risk Scanner"
+    },
+    "trace": {
+      "price_usdc": "0.085",
+      "units": 85000,
+      "desc": "Deep EVM Call Tracer & Pre-Execution Balance Diff (Anti-Drainer)"
+    },
+    "sentinel": {
+      "price_usdc": "0.12",
+      "units": 120000,
+      "desc": "All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict)"
+    },
+    "private-tx": {
+      "price_usdc": "0.150",
+      "units": 150000,
+      "desc": "Direct Bare-Metal P2P Raw Transaction Broadcaster (Strict Zero-Logs)"
+    },
+    "ai-explain-tx": {
+      "price_usdc": "0.150",
+      "units": 150000,
+      "desc": "Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer"
+    },
+    "facilitate": {
+      "price_usdc": "0.005",
+      "units": 5000,
+      "desc": "EU Zero-Logs x402 B2B Facilitator: EIP-3009 Verification & secp256k1 Receipt"
+    },
+    "escrow": {
+      "price_usdc": "0.10",
+      "units": 100000,
+      "desc": "Agent-to-Agent Conditional Escrow & Clearinghouse: Lock, Verify & Release with secp256k1 Proof"
+    },
+    "institutional-desk": {
+      "price_usdc": "1.50",
+      "units": 1500000,
+      "desc": "Institutional OTC & Dark-Pool Liquidity Desk: Multi-DEX Routing, TWAP Split & Slippage Proof"
+    },
+    "whale-dark-exec": {
+      "price_usdc": "6.50",
+      "units": 6500000,
+      "desc": "Whale Dark Execution Engine: Private Anti-MEV Split Order & Pre-Trade Impact Simulation"
+    },
+    "otc-desk-pass": {
+      "price_usdc": "550.00",
+      "units": 550000000,
+      "desc": "Institutional OTC Desk 30-Day Pass (Unlimited Desk Routing + Priority EU Bare-Metal Execution)"
+    },
+    "tax-valuation-proof": {
+      "price_usdc": "4.50",
+      "units": 4500000,
+      "desc": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle"
+    },
+    "tx-graph-trace": {
+      "price_usdc": "1.80",
+      "units": 1800000,
+      "desc": "Zero-Log On-Chain Transaction & ERC-20 Hop Graph Trace (Sender, Receiver, Token Transfers & Counterparties)"
+    },
+    "privacy-exposure-audit": {
+      "price_usdc": "2.00",
+      "units": 2000000,
+      "desc": "Zero-Log On-Chain Privacy & OPSEC Exposure Audit (Address Reuse, Nonce Footprint, Balance Visibility & Clustering Vectors)"
+    },
+    "wallet-risk-report": {
+      "price_usdc": "1.50",
+      "units": 1500000,
+      "desc": "Signed KYT Wallet Risk Report (OFAC Screening + EOA/Contract + Tx Nonce + Multi-Token Balances + secp256k1 Oracle Seal)"
+    },
+    "reserve-proof": {
+      "price_usdc": "2.50",
+      "units": 2500000,
+      "desc": "Real-Time On-Chain Token Supply vs. Vault Reserve Ratio Proof signed by secp256k1 Oracle"
+    },
+    "protocol-health-cert": {
+      "price_usdc": "6.50",
+      "units": 6500000,
+      "desc": "Real-Time Protocol Solvency, TVL & Smart Contract Risk Certificate signed by secp256k1 Oracle"
+    },
+    "verify-settlement": {
+      "price_usdc": "0.0666",
+      "units": 66600,
+      "desc": "Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (ETH/ARB/Base)"
+    },
+    "verify-payment": {
+      "price_usdc": "0.30",
+      "units": 300000,
+      "desc": "Merchant Crypto Checkout & On-Chain Receipt Verifier (ETH & USDC across ETH/ARB/Base)"
+    },
+    "audit": {
+      "price_usdc": "0.35",
+      "units": 350000,
+      "desc": "AI Smart Contract security audit on bare-metal GPU"
+    },
+    "pass-100": {
+      "price_usdc": "0.35",
+      "units": 350000,
+      "desc": "Prepaid x402 Pass \u00b7 100 RPC calls (0.40 USDC value \u00b7 30d)"
+    },
+    "pass-500": {
+      "price_usdc": "1.50",
+      "units": 1500000,
+      "desc": "Prepaid x402 Pass \u00b7 500 RPC calls (2.00 USDC value \u00b7 30d)"
+    },
+    "pack": {
+      "price_usdc": "3.50",
+      "units": 3500000,
+      "desc": "24h Unified Multi-Chain API Key (ETH + ARB + BASE)"
+    },
+    "credits": {
+      "price_usdc": "15.00",
+      "units": 15000000,
+      "desc": "High-Frequency AI Bot Pass (30 Days Dedicated Key \u00b7 100 RPS)"
+    },
+    "web-extract": {
+      "price_usdc": "0.008",
+      "units": 8000,
+      "desc": "Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF \u00b7 Zero-Logs)"
+    },
+    "build-swap-tx": {
+      "price_usdc": "0.025",
+      "units": 25000,
+      "desc": "Non-Custodial Uniswap V3 Calldata & Slippage Builder (Ready-to-Sign TX for ETH/ARB/Base)"
+    },
+    "dex-quote": {
+      "price_usdc": "0.020",
+      "units": 20000,
+      "desc": "On-Chain Uniswap V3 Exact Swap Quote & Price Impact Calculator (ETH/ARB/Base)"
+    },
+    "llm-infer": {
+      "price_usdc": "0.025",
+      "units": 25000,
+      "desc": "Private Zero-Logs LLM Inference on Bare-Metal Intel Arc GPU (Qwen3-8B)"
+    },
+    "address-profile": {
+      "price_usdc": "0.025",
+      "units": 25000,
+      "desc": "Unified Address Profile (EOA/Contract + Native & ERC20 Balances + Nonce + AML)"
+    },
+    "aml-screen": {
+      "price_usdc": "0.035",
+      "units": 35000,
+      "desc": "Real-Time Wallet AML/KYT Sanctions & Risk Screening (OFAC + On-Chain Heuristics)"
+    },
+    "x402-auditor": {
+      "price_usdc": "0.15",
+      "units": 150000,
+      "desc": "Certify Any External x402 Endpoint (HTTP 402 Probe, v2 Schema & TLS Security)"
+    },
+    "cross-chain-arb": {
+      "price_usdc": "0.35",
+      "units": 350000,
+      "desc": "Real-Time Multi-Chain DEX Spread & Arbitrage Scanner (Ethereum vs Arbitrum vs Base)"
+    },
+    "due-diligence": {
+      "price_usdc": "0.95",
+      "units": 950000,
+      "desc": "Deep Multi-Source Token & Protocol Due Diligence Report (On-Chain + OFAC + Intel Arc AI)"
+    },
+    "webhook-30d": {
+      "price_usdc": "25.00",
+      "units": 25000000,
+      "desc": "Autonomous 30-Day Real-Time On-Chain Webhook Subscription (5 Wallets + HMAC + AI)"
+    },
+    "agent-cluster": {
+      "price_usdc": "99.00",
+      "units": 99000000,
+      "desc": "30-Day Dedicated Autonomous AI Agent Cluster (300 RPS \u00b7 Priority Routing)"
+    }
+  }
+}
