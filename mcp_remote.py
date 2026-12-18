@@ -22,7 +22,7 @@ MCP_TOOLS = [{**x402_gateway.build_mcp_tool(s), "svc": s, "net": "ethereum"} for
 TOOL_MAP = {t["name"]:t for t in MCP_TOOLS}
 def handle_rpc(body, headers, exec_fn):
     rid, method, params = body.get("id"), body.get("method",""), body.get("params") or {}
-    if method == "initialize": return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"ferrer-rpc-cloud-mcp","version":"2.0.0"}}}
+    if method == "initialize": return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"ferrer-rpc-cloud-mcp","version":"2.8.0"}}}
     if method in ("notifications/initialized","ping"): return 200, {"jsonrpc":"2.0","id":rid,"result":{}}
     if method == "tools/list": return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{k:v for k,v in t.items() if k not in ("svc","net")} for t in MCP_TOOLS]}}
     if method != "tools/call": return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":f"Method not found: {method}"}}

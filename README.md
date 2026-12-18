@@ -83,7 +83,7 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 
 ### Verified x402 v2 Merchant Directory
 - **Official x402 Merchant Storefront:** [https://tryponcho.com/m/ferreralfredo.com](https://tryponcho.com/m/ferreralfredo.com)
-- **x402scan Verified v2 Explorer:** [https://://x402scan.com/merchant/ferreralfredo.com](https://://x402scan.com/merchant/ferreralfredo.com)
+- **x402scan Verified v2 Explorer:** [https://x402scan.com/merchant/ferreralfredo.com](https://x402scan.com/merchant/ferreralfredo.com)
 - **POST /x402/ai-explain-tx (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer.
 
 ## x402 v2 Pay-Per-Request Catalog (57 Endpoints · Base, Polygon & Monad USDC (EIP-3009))
@@ -102,7 +102,7 @@ This server implements **JSON-RPC 2.0 over HTTP POST** (`initialize`, `tools/lis
 - **POST `/x402/allowance` (`0.035 USDC`):** ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI)
 - **POST `/x402/ens` (`0.012 USDC`):** On-Chain ENS Name Resolver & Counterparty Risk Profile
 - **POST `/x402/sentinel` (`0.12 USDC`):** All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict)
-- **POST `/x402/credits` (`15.00 USDC`):** High-Frequency AI Bot Pass (38 Days Dedicated Key · 100 RPS)
+- **POST `/x402/credits` (`15.00 USDC`):** High-Frequency AI Bot Pass (30 Days Dedicated Key · 100 RPS)
 - **POST `/x402/token-launch` (`0.080 USDC`):** ERC-20 Token Launchpad & Liquidity Pool Risk Scanner
 - **POST `/x402/whale-watch` (`0.050 USDC`):** Real-Time Whale & Smart Money Wallet Flow Tracker
 - **POST `/x402/agent-cluster` (`99.00 USDC`):** 30-Day Dedicated Autonomous AI Agent Cluster (300 RPS · Priority Routing)

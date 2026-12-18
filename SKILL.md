@@ -1,7 +1,7 @@
 ---
 name: ferrer-rpc-cloud-x402
 description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 57 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
-version: 2.1.0
+version: 2.8.0
 homepage: https://ferreralfredo.com
 metadata:
   openclaw:
@@ -48,7 +48,7 @@ metadata:
 
 ## Drop-In SDK x402 Endpoints (Zero API Key, HTTP 402 USDC)
 - **EVM Multi-Chain RPC (`0.004 USDC`/call or batch 1–25):** `POST /v1/x402` (Ethereum), `/arb/v1/x402` (Arbitrum), `/base/v1/x402` (Base), `/op/v1/x402` (Optimism), `/pol/v1/x402` (Polygon)
-- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (Intel Arc GPU Qwen2.5-Coder, Zero-Logs)
+- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (Intel Arc GPU Qwen3-8B, Zero-Logs)
 - **Anti-MEV Private TX (`0.150 USDC`):** `POST /mev/v1/x402`
 - **Pre-Sign Sentinel Simulation (`0.120 USDC`):** `POST /simulate/v1/x402`
 - **Smart Contract GPU Audit (`0.350 USDC`):** `POST /audit/v1/x402`
