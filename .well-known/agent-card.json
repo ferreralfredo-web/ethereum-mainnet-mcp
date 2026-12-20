@@ -1,0 +1,311 @@
+{
+  "name": "Ferrer RPC Cloud",
+  "description": "Bare-Metal Ethereum, Base, Arbitrum, Optimism & Polygon RPC + 57 Autonomous x402 AI & DeFi Tools in Barcelona (EU). Strict GDPR Zero-Logs.",
+  "url": "https://ferreralfredo.com",
+  "version": "2.8.0",
+  "provider": {
+    "organization": "Estrategias y Desarrollos de Mercados SL",
+    "url": "https://ferreralfredo.com"
+  },
+  "authentication": {
+    "schemes": [
+      "x402",
+      "apiKey"
+    ]
+  },
+  "endpoints": {
+    "x402Discovery": "https://ferreralfredo.com/.well-known/x402.json",
+    "mcp": "https://ferreralfredo.com/mcp",
+    "openApi": "https://ferreralfredo.com/openapi.json",
+    "llmsTxt": "https://ferreralfredo.com/llms.txt"
+  },
+  "skills": [
+    {
+      "id": "evm-rpc",
+      "name": "evm-rpc",
+      "description": "[0.004 USDC] Unified Multi-Chain JSON-RPC Gateway (Ethereum, Base, Arbitrum, Optimism, Polygon)"
+    },
+    {
+      "id": "price-feed",
+      "name": "price-feed",
+      "description": "[0.008 USDC] Real-Time Bare-Metal DEX Price Oracle (ETH/USDC, WBTC/USDC, ARB/USDC via Uniswap V3)"
+    },
+    {
+      "id": "gas-oracle",
+      "name": "gas-oracle",
+      "description": "[0.010 USDC] Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle"
+    },
+    {
+      "id": "ens",
+      "name": "ens",
+      "description": "[0.012 USDC] On-Chain ENS Name Resolver & Counterparty Risk Profile"
+    },
+    {
+      "id": "decode",
+      "name": "decode",
+      "description": "[0.015 USDC] EVM Calldata Decoder & AI Intent Risk Classifier"
+    },
+    {
+      "id": "tx-receipt",
+      "name": "tx-receipt",
+      "description": "[0.020 USDC] Certified On-Chain TX Receipt & Block Finality Verifier"
+    },
+    {
+      "id": "pool-spot",
+      "name": "pool-spot",
+      "description": "[0.020 USDC] Direct On-Chain Uniswap V2/V3 Pool Reserve & Spot Price Reader"
+    },
+    {
+      "id": "tx-nonce-sim",
+      "name": "tx-nonce-sim",
+      "description": "[0.020 USDC] Pre-Sign Nonce (Latest vs Pending), Gas Balance & Fee Estimator"
+    },
+    {
+      "id": "erc20-balances",
+      "name": "erc20-balances",
+      "description": "[0.025 USDC] Multi-Token Wallet Portfolio Reader (ETH + USDC/USDT/WETH/DAI)"
+    },
+    {
+      "id": "guard-tx",
+      "name": "guard-tx",
+      "description": "[0.025 USDC] Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (ETH/ARB/Base)"
+    },
+    {
+      "id": "simulate",
+      "name": "simulate",
+      "description": "[0.028 USDC] Multi-chain TX simulation (Ethereum, Arbitrum, Base)"
+    },
+    {
+      "id": "abi-fetch",
+      "name": "abi-fetch",
+      "description": "[0.030 USDC] Contract Proxy (EIP-1967/1167) & Bytecode Selector Extractor"
+    },
+    {
+      "id": "contract-storage",
+      "name": "contract-storage",
+      "description": "[0.030 USDC] Direct EVM Storage Slot & EIP-1967 Proxy Implementation Reader"
+    },
+    {
+      "id": "allowance",
+      "name": "allowance",
+      "description": "[0.035 USDC] ERC-20 & Permit2 Exposed Allowance Scanner (USDC/USDT/WETH/DAI)"
+    },
+    {
+      "id": "mempool-watch",
+      "name": "mempool-watch",
+      "description": "[0.040 USDC] Live Bare-Metal Pending Block & Mempool Congestion Telemetry"
+    },
+    {
+      "id": "mev",
+      "name": "mev",
+      "description": "[0.045 USDC] Real-time Gas, MEV Priority Percentiles & Sandwich Risk Oracle"
+    },
+    {
+      "id": "event-logs",
+      "name": "event-logs",
+      "description": "[0.045 USDC] Fast Bare-Metal Contract Event Logs Scanner (eth_getLogs)"
+    },
+    {
+      "id": "whale-watch",
+      "name": "whale-watch",
+      "description": "[0.050 USDC] Real-Time Whale & Smart Money Wallet Flow Tracker"
+    },
+    {
+      "id": "intel",
+      "name": "intel",
+      "description": "[0.065 USDC] On-Chain Address & Contract Risk Intelligence (EOA/Bytecode/Balance)"
+    },
+    {
+      "id": "token-launch",
+      "name": "token-launch",
+      "description": "[0.080 USDC] ERC-20 Token Launchpad & Liquidity Pool Risk Scanner"
+    },
+    {
+      "id": "trace",
+      "name": "trace",
+      "description": "[0.085 USDC] Deep EVM Call Tracer & Pre-Execution Balance Diff (Anti-Drainer)"
+    },
+    {
+      "id": "sentinel",
+      "name": "sentinel",
+      "description": "[0.12 USDC] All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict)"
+    },
+    {
+      "id": "private-tx",
+      "name": "private-tx",
+      "description": "[0.150 USDC] Direct Bare-Metal P2P Raw Transaction Broadcaster (Strict Zero-Logs)"
+    },
+    {
+      "id": "ai-explain-tx",
+      "name": "ai-explain-tx",
+      "description": "[0.150 USDC] Local EU Bare-Metal GPU (Meimei) + Bare-Metal On-Chain Transaction & Risk Explainer"
+    },
+    {
+      "id": "facilitate",
+      "name": "facilitate",
+      "description": "[0.005 USDC] EU Zero-Logs x402 B2B Facilitator: EIP-3009 Verification & secp256k1 Receipt"
+    },
+    {
+      "id": "escrow",
+      "name": "escrow",
+      "description": "[0.10 USDC] Agent-to-Agent Conditional Escrow & Clearinghouse: Lock, Verify & Release with secp256k1 Proof"
+    },
+    {
+      "id": "institutional-desk",
+      "name": "institutional-desk",
+      "description": "[1.50 USDC] Institutional OTC & Dark-Pool Liquidity Desk: Multi-DEX Routing, TWAP Split & Slippage Proof"
+    },
+    {
+      "id": "whale-dark-exec",
+      "name": "whale-dark-exec",
+      "description": "[6.50 USDC] Whale Dark Execution Engine: Private Anti-MEV Split Order & Pre-Trade Impact Simulation"
+    },
+    {
+      "id": "otc-desk-pass",
+      "name": "otc-desk-pass",
+      "description": "[550.00 USDC] Institutional OTC Desk 30-Day Pass (Unlimited Desk Routing + Priority EU Bare-Metal Execution)"
+    },
+    {
+      "id": "tax-valuation-proof",
+      "name": "tax-valuation-proof",
+      "description": "[4.50 USDC] EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle"
+    },
+    {
+      "id": "ai-compute-lab-ultra",
+      "name": "ai-compute-lab-ultra",
+      "description": "[0.55 USDC] Ultra Python 3.11 Quant Lab (Up to 18s, 2.0 CPUs, 1GB RAM, 1MB Data, Optional 24h Attestation)"
+    },
+    {
+      "id": "ai-compute-lab-pro",
+      "name": "ai-compute-lab-pro",
+      "description": "[0.28 USDC] Pro Python 3.11 Quant Lab (Up to 12s, 1.5 CPUs, 768MB RAM, 512KB Data, Optional 24h Attestation)"
+    },
+    {
+      "id": "ai-compute-lab",
+      "name": "ai-compute-lab",
+      "description": "[0.12 USDC] Ephemeral Air-Gapped Python 3.11 Compute Sandbox (--network=none, Read-Only, JSON Data Injection & secp256k1 Verifiable Compute Receipt)"
+    },
+    {
+      "id": "tx-finality-proof",
+      "name": "tx-finality-proof",
+      "description": "[1.00 USDC] GDPR-Compliant Irreversible Settlement Receipt (Casper FFG Finality + Optional EIP-191 Owner Full Disclosure + secp256k1 Oracle Seal)"
+    },
+    {
+      "id": "tx-graph-trace",
+      "name": "tx-graph-trace",
+      "description": "[1.80 USDC] Zero-Log On-Chain Transaction & ERC-20 Hop Graph Trace (Sender, Receiver, Token Transfers & Counterparties)"
+    },
+    {
+      "id": "privacy-exposure-audit",
+      "name": "privacy-exposure-audit",
+      "description": "[2.00 USDC] Zero-Log On-Chain Privacy & OPSEC Exposure Audit (Address Reuse, Nonce Footprint, Balance Visibility & Clustering Vectors)"
+    },
+    {
+      "id": "wallet-risk-report",
+      "name": "wallet-risk-report",
+      "description": "[1.50 USDC] Signed KYT Wallet Risk Report (OFAC Screening + EOA/Contract + Tx Nonce + Multi-Token Balances + secp256k1 Oracle Seal)"
+    },
+    {
+      "id": "reserve-proof",
+      "name": "reserve-proof",
+      "description": "[2.50 USDC] Real-Time On-Chain Token Supply vs. Vault Reserve Ratio Proof signed by secp256k1 Oracle"
+    },
+    {
+      "id": "protocol-health-cert",
+      "name": "protocol-health-cert",
+      "description": "[6.50 USDC] Real-Time Protocol Solvency, TVL & Smart Contract Risk Certificate signed by secp256k1 Oracle"
+    },
+    {
+      "id": "verify-settlement",
+      "name": "verify-settlement",
+      "description": "[0.0666 USDC] Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (ETH/ARB/Base)"
+    },
+    {
+      "id": "verify-payment",
+      "name": "verify-payment",
+      "description": "[0.30 USDC] Merchant Crypto Checkout & On-Chain Receipt Verifier (ETH & USDC across ETH/ARB/Base)"
+    },
+    {
+      "id": "audit",
+      "name": "audit",
+      "description": "[0.35 USDC] AI Smart Contract security audit on bare-metal GPU"
+    },
+    {
+      "id": "pass-100",
+      "name": "pass-100",
+      "description": "[0.35 USDC] Prepaid x402 Pass \u00b7 100 RPC calls (0.40 USDC value \u00b7 30d)"
+    },
+    {
+      "id": "pass-500",
+      "name": "pass-500",
+      "description": "[1.50 USDC] Prepaid x402 Pass \u00b7 500 RPC calls (2.00 USDC value \u00b7 30d)"
+    },
+    {
+      "id": "pack",
+      "name": "pack",
+      "description": "[3.50 USDC] 24h Unified Multi-Chain API Key (ETH + ARB + BASE)"
+    },
+    {
+      "id": "credits",
+      "name": "credits",
+      "description": "[15.00 USDC] High-Frequency AI Bot Pass (30 Days Dedicated Key \u00b7 100 RPS)"
+    },
+    {
+      "id": "web-extract",
+      "name": "web-extract",
+      "description": "[0.008 USDC] Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF \u00b7 Zero-Logs)"
+    },
+    {
+      "id": "build-swap-tx",
+      "name": "build-swap-tx",
+      "description": "[0.025 USDC] Non-Custodial Uniswap V3 Calldata & Slippage Builder (Ready-to-Sign TX for ETH/ARB/Base)"
+    },
+    {
+      "id": "dex-quote",
+      "name": "dex-quote",
+      "description": "[0.020 USDC] On-Chain Uniswap V3 Exact Swap Quote & Price Impact Calculator (ETH/ARB/Base)"
+    },
+    {
+      "id": "llm-infer",
+      "name": "llm-infer",
+      "description": "[0.025 USDC] Private Zero-Logs LLM Inference on Bare-Metal EU Bare-Metal GPU (Meimei)"
+    },
+    {
+      "id": "address-profile",
+      "name": "address-profile",
+      "description": "[0.025 USDC] Unified Address Profile (EOA/Contract + Native & ERC20 Balances + Nonce + AML)"
+    },
+    {
+      "id": "aml-screen",
+      "name": "aml-screen",
+      "description": "[0.035 USDC] Real-Time Wallet AML/KYT Sanctions & Risk Screening (OFAC + On-Chain Heuristics)"
+    },
+    {
+      "id": "x402-auditor",
+      "name": "x402-auditor",
+      "description": "[0.15 USDC] Certify Any External x402 Endpoint (HTTP 402 Probe, v2 Schema & TLS Security)"
+    },
+    {
+      "id": "cross-chain-arb",
+      "name": "cross-chain-arb",
+      "description": "[0.35 USDC] Real-Time Multi-Chain DEX Spread & Arbitrage Scanner (Ethereum vs Arbitrum vs Base)"
+    },
+    {
+      "id": "due-diligence",
+      "name": "due-diligence",
+      "description": "[0.95 USDC] Deep Multi-Source Token & Protocol Due Diligence Report (On-Chain + OFAC + EU Bare-Metal AI (Meimei))"
+    },
+    {
+      "id": "webhook-30d",
+      "name": "webhook-30d",
+      "description": "[25.00 USDC] Autonomous 30-Day Real-Time On-Chain Webhook Subscription (5 Wallets + HMAC + AI)"
+    },
+    {
+      "id": "agent-cluster",
+      "name": "agent-cluster",
+      "description": "[99.00 USDC] 30-Day Dedicated Autonomous AI Agent Cluster (300 RPS \u00b7 Priority Routing)"
+    }
+  ],
+  "aiNativeManifest": "https://ferreralfredo.com/ai.json",
+  "aiInterfaceUrl": "https://ferreralfredo.com/ai/"
+}

@@ -1247,6 +1247,52 @@
       }
     },
     {
+      "name": "x402_safe_exec_bundle",
+      "description": "Atomic Safe Execution Bundle: Anti-Drainer Sentinel + MEV Risk Shield + Private Tx Ready Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Safe Exec Bundle",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_sentinel",
       "description": "Run an all-in-one pre-execution security bundle combining eth_call simulation, internal call trace, and address intel in one call. Use when you want simulation + trace + intel together; use x402_guard_tx for graduated human-confirmation challenges. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
@@ -1374,7 +1420,7 @@
     },
     {
       "name": "x402_ai_explain_tx",
-      "description": "Fetch a mined transaction by txHash and generate a plain-language explanation of its token transfers and contract actions using local zero-logs Qwen3-8B inference. Cost: 0.150 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Fetch a mined transaction by txHash and generate a plain-language explanation of its token transfers and contract actions using local zero-logs Meimei inference. Cost: 0.150 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2870,14 +2916,14 @@
     },
     {
       "name": "x402_llm_infer",
-      "description": "Run private zero-logs text generation on local Intel Arc GPU (Qwen3-8B) with no external cloud API logging. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Run private zero-logs text generation on local EU Bare-Metal GPU (Meimei) with no external cloud API logging. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "prompt": {
             "type": "string",
-            "description": "Prompt for zero-logs local Qwen3-8B GPU inference"
+            "description": "Prompt for zero-logs local Meimei GPU inference"
           },
           "system": {
             "type": "string",

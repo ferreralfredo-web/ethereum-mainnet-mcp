@@ -42,7 +42,7 @@
 - **GET/POST `/x402/trace` (`0.085 USDC`):** Deep EVM Call Tracer & Pre-Execution Balance Diff (Anti-Drainer)
 - **GET/POST `/x402/sentinel` (`0.12 USDC`):** All-in-One Pre-Sign AI Guardrail (Sim + Decode + Target Intel + MEV Veredict)
 - **GET/POST `/x402/private-tx` (`0.150 USDC`):** Direct Bare-Metal P2P Raw Transaction Broadcaster (Strict Zero-Logs)
-- **GET/POST `/x402/ai-explain-tx` (`0.150 USDC`):** Local Intel Arc GPU (Qwen3-8B) + Bare-Metal On-Chain Transaction & Risk Explainer
+- **GET/POST `/x402/ai-explain-tx` (`0.150 USDC`):** Local EU Bare-Metal GPU (Meimei) + Bare-Metal On-Chain Transaction & Risk Explainer
 - **GET/POST `/x402/address-profile` (`0.025 USDC`):** Unified Address Profile (EOA/Contract + Native & ERC20 Balances + Nonce + AML)
 - **GET/POST `/x402/build-swap-tx` (`0.025 USDC`):** Non-Custodial Uniswap V3 Calldata & Slippage Builder (Ready-to-Sign TX for ETH/ARB/Base)
 - **GET/POST `/x402/verify-settlement` (`0.0666 USDC`):** Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (ETH/ARB/Base · Signer: `/.well-known/oracle-signer.json`)
@@ -70,7 +70,7 @@
 
 ## Drop-In SDK x402 Endpoints (Zero API Key, HTTP 402 USDC)
 - **EVM Multi-Chain RPC (`0.004 USDC`/call or batch 1–25):** `POST /v1/x402` (Ethereum), `/arb/v1/x402` (Arbitrum), `/base/v1/x402` (Base), `/op/v1/x402` (Optimism), `/pol/v1/x402` (Polygon)
-- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (Intel Arc GPU Qwen3-8B, Zero-Logs)
+- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (EU Bare-Metal GPU Meimei, Zero-Logs)
 - **Anti-MEV Private TX (`0.150 USDC`):** `POST /mev/v1/x402`
 - **Pre-Sign Sentinel Simulation (`0.120 USDC`):** `POST /simulate/v1/x402`
 - **Smart Contract GPU Audit (`0.350 USDC`):** `POST /audit/v1/x402`
@@ -108,3 +108,8 @@
 - **POST `/x402/reserve-proof` (`2.50 USDC`):** Real-Time On-Chain Token Supply vs. Vault Reserve Ratio Proof (`collateralRatioPct`) signed by `secp256k1` Oracle.
 - **POST `/x402/wallet-risk-report` (`1.50 USDC`):** Signed KYT Wallet Risk Report (OFAC Screening + EOA/Contract + Tx Nonce + Multi-Token Balances + `secp256k1` Oracle Seal).
 - **POST `/x402/protocol-health-cert` (`6.50 USDC`):** Institutional 5-chain Smart Contract Integrity Certificate (Bytecode Keccak-256 + EIP-1967 Proxy + Control Flags + OFAC + `secp256k1` seal).
+
+## ERC-8004 Verified Agent Identity & VIP -20% Discount
+- **Official Registry (`eip155:1`):** `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` (`agentId: 57752`)
+- **Automatic -20% VIP Discount:** Send `X-ERC8004-Agent-Id: <your_id>` (and optional `X-ERC8004-Chain: ethereum|base`) on any `/x402/*` request to unlock an instant 20% discount verified on-chain.
+- **High-Margin Atomic Bundle (`POST /x402/safe-exec-bundle`):** `$0.35 USDC` (`$0.28 USDC` with ERC-8004 VIP) combining Anti-Drainer Sentinel + MEV Shield in one signed call.

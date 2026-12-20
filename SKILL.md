@@ -49,7 +49,7 @@ metadata:
 
 ## Drop-In SDK x402 Endpoints (Zero API Key, HTTP 402 USDC)
 - **EVM Multi-Chain RPC (`0.004 USDC`/call or batch 1–25):** `POST /v1/x402` (Ethereum), `/arb/v1/x402` (Arbitrum), `/base/v1/x402` (Base), `/op/v1/x402` (Optimism), `/pol/v1/x402` (Polygon)
-- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (Intel Arc GPU Qwen3-8B, Zero-Logs)
+- **OpenAI SDK Compatible (`0.025 USDC`/completion):** `POST /v1/chat/completions` (EU Bare-Metal GPU Meimei, Zero-Logs)
 - **Anti-MEV Private TX (`0.150 USDC`):** `POST /mev/v1/x402`
 - **Pre-Sign Sentinel Simulation (`0.120 USDC`):** `POST /simulate/v1/x402`
 - **Smart Contract GPU Audit (`0.350 USDC`):** `POST /audit/v1/x402`
@@ -109,3 +109,8 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **POST `/x402/reserve-proof` (`2.50 USDC`):** Real-Time On-Chain Token Supply vs. Vault Reserve Ratio Proof (`collateralRatioPct`) signed by `secp256k1` Oracle.
 - **POST `/x402/wallet-risk-report` (`1.50 USDC`):** Signed KYT Wallet Risk Report (OFAC Screening + EOA/Contract + Tx Nonce + Multi-Token Balances + `secp256k1` Oracle Seal).
 - **POST `/x402/protocol-health-cert` (`6.50 USDC`):** Institutional 5-chain Smart Contract Integrity Certificate (Bytecode Keccak-256 + EIP-1967 Proxy + Control Flags + OFAC + `secp256k1` seal).
+
+## ERC-8004 Verified Agent Identity & VIP -20% Discount
+- **Official Registry (`eip155:1`):** `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` (`agentId: 57752`)
+- **Automatic -20% VIP Discount:** Send `X-ERC8004-Agent-Id: <your_id>` (and optional `X-ERC8004-Chain: ethereum|base`) on any `/x402/*` request to unlock an instant 20% discount verified on-chain.
+- **High-Margin Atomic Bundle (`POST /x402/safe-exec-bundle`):** `$0.35 USDC` (`$0.28 USDC` with ERC-8004 VIP) combining Anti-Drainer Sentinel + MEV Shield in one signed call.
