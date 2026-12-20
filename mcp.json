@@ -1247,6 +1247,52 @@
       }
     },
     {
+      "name": "x402_pqc_smart_sla",
+      "description": "EU Bare-Metal Zero-Logs GDPR Service Level Agreement (SLA) attested with NIST FIPS 205 SLH-DSA & ETH block anchor Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Pqc Smart Sla",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_pqc_cosign",
       "description": "Multi-agent AI-to-AI escrow & compliance co-signature attested with NIST FIPS 205 SLH-DSA & Base/ETH block anchor Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {

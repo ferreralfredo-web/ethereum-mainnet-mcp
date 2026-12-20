@@ -678,6 +678,38 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
+      "maxAmountRequired": "250000",
+      "resource": "https://ferreralfredo.com/x402/pqc-smart-sla",
+      "description": "EU Bare-Metal Zero-Logs GDPR Service Level Agreement (SLA) attested with NIST FIPS 205 SLH-DSA & ETH block anchor",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.25 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
       "maxAmountRequired": "150000",
       "resource": "https://ferreralfredo.com/x402/pqc-cosign",
       "description": "Multi-agent AI-to-AI escrow & compliance co-signature attested with NIST FIPS 205 SLH-DSA & Base/ETH block anchor",
