@@ -322,11 +322,21 @@
   "postQuantumSecurity": {
     "algorithm": "NIST-FIPS-205-SLH-DSA-SHA2-128s",
     "publicKeyEndpoint": "https://ferreralfredo.com/pqc/pubkey",
-    "verifyEndpoint": "https://ferreralfredo.com/pqc/verify"
+    "verifyEndpoint": "https://ferreralfredo.com/pqc/verify",
+    "endpoints": [
+      "/pqc/pubkey",
+      "/pqc/verify",
+      "/pqc/anchor",
+      "/x402/pqc-notarize",
+      "/x402/pqc-rpc-proof",
+      "/x402/pqc-cosign",
+      "/x402/pqc-smart-sla"
+    ]
   },
   "capabilities": {
     "autonomousEip3009Checkout": true,
     "liveOnchainInspection": true,
-    "postQuantumSignatures": true
+    "postQuantumSignatures": true,
+    "mcpToolsCount": 64
   }
 }
