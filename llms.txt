@@ -124,4 +124,4 @@
 - **Quantum Merkle Anchor:** `GET https://ferreralfredo.com/pqc/anchor`
 - **Multi-Agent Swarm Broker (#61):** `POST https://ferreralfredo.com/x402/swarm-broker` ($0.12 USDC / $0.096 VIP) & A2A `delegateTo` — Cross-agent synthesis with SSRF protection & NIST FIPS 205 attestation.
 - **Quantum-Signed RPC Proofs (#62):** `POST https://ferreralfredo.com/x402/pqc-rpc-proof` ($0.10 USDC / $0.08 VIP) — Sovereign read-only `eth_*` queries (Ethereum/Base/Arbitrum) wrapped in a `NIST-FIPS-205-SLH-DSA-SHA2-128s` proof verifiable via `POST /pqc/verify`.
-- **Multi-Agent Escrow & Co-Signature (#63):** `POST https://ferreralfredo.com` ($0.15 USDC / $0.12 VIP) — Dual-party agreement & deliverable co-signature anchored to Base & Ethereum blocks with `NIST-FIPS-205-SLH-DSA-SHA2-128s` attestation.
+- **Multi-Agent Escrow & Co-Signature (#63):** `POST https://ferreralfredo.com/x402/pqc-cosign` ($0.15 USDC / $0.12 VIP) — Dual-party agreement & deliverable co-signature anchored to Base & Ethereum blocks with `NIST-FIPS-205-SLH-DSA-SHA2-128s` attestation.
