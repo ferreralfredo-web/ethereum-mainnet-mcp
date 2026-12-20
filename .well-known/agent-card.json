@@ -233,12 +233,12 @@
     {
       "id": "pass-100",
       "name": "pass-100",
-      "description": "[0.35 USDC] Prepaid x402 Pass \u00b7 100 RPC calls (0.40 USDC value \u00b7 30d)"
+      "description": "[0.35 USDC] Prepaid x402 Pass · 100 RPC calls (0.40 USDC value · 30d)"
     },
     {
       "id": "pass-500",
       "name": "pass-500",
-      "description": "[1.50 USDC] Prepaid x402 Pass \u00b7 500 RPC calls (2.00 USDC value \u00b7 30d)"
+      "description": "[1.50 USDC] Prepaid x402 Pass · 500 RPC calls (2.00 USDC value · 30d)"
     },
     {
       "id": "pack",
@@ -248,12 +248,12 @@
     {
       "id": "credits",
       "name": "credits",
-      "description": "[15.00 USDC] High-Frequency AI Bot Pass (30 Days Dedicated Key \u00b7 100 RPS)"
+      "description": "[15.00 USDC] High-Frequency AI Bot Pass (30 Days Dedicated Key · 100 RPS)"
     },
     {
       "id": "web-extract",
       "name": "web-extract",
-      "description": "[0.008 USDC] Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF \u00b7 Zero-Logs)"
+      "description": "[0.008 USDC] Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF · Zero-Logs)"
     },
     {
       "id": "build-swap-tx",
@@ -303,9 +303,30 @@
     {
       "id": "agent-cluster",
       "name": "agent-cluster",
-      "description": "[99.00 USDC] 30-Day Dedicated Autonomous AI Agent Cluster (300 RPS \u00b7 Priority Routing)"
+      "description": "[99.00 USDC] 30-Day Dedicated Autonomous AI Agent Cluster (300 RPS · Priority Routing)"
     }
   ],
   "aiNativeManifest": "https://ferreralfredo.com/ai.json",
-  "aiInterfaceUrl": "https://ferreralfredo.com/ai/"
+  "aiInterfaceUrl": "https://ferreralfredo.com/ai/",
+  "protocolVersion": "0.2.1",
+  "a2a": {
+    "endpoint": "https://ferreralfredo.com",
+    "protocol": "jsonrpc-2.0",
+    "methods": [
+      "message/send",
+      "tasks/send"
+    ],
+    "erc8004AgentId": 57752,
+    "vipDiscount": "20%"
+  },
+  "postQuantumSecurity": {
+    "algorithm": "NIST-FIPS-205-SLH-DSA-SHA2-128s",
+    "publicKeyEndpoint": "https://ferreralfredo.com/pqc/pubkey",
+    "verifyEndpoint": "https://ferreralfredo.com/pqc/verify"
+  },
+  "capabilities": {
+    "autonomousEip3009Checkout": true,
+    "liveOnchainInspection": true,
+    "postQuantumSignatures": true
+  }
 }

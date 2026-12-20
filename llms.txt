@@ -114,3 +114,10 @@
 - **Automatic -20% VIP Discount:** Send `X-ERC8004-Agent-Id: <your_id>` (and optional `X-ERC8004-Chain: ethereum|base`) on any `/x402/*` request to unlock an instant 20% discount verified on-chain.
 - **High-Margin Atomic Bundle (`POST /x402/safe-exec-bundle`):** `$0.35 USDC` (`$0.28 USDC` with ERC-8004 VIP) combining Anti-Drainer Sentinel + MEV Shield in one signed call.
 - **15% On-Chain Affiliate Program (`X-Ref-Wallet: 0x...`):** Route agent traffic with your EVM address in `X-Ref-Wallet` (or `?ref=0x...`) to earn 15% USDC commission tracked live at `GET /x402/referral?wallet=0x...`.
+
+## Autonomous AI-to-AI (A2A) & Post-Quantum Security (NIST FIPS 205)
+- **A2A Protocol Endpoint (JSON-RPC 2.0):** `POST https://ferreralfredo.com/a2a` (`message/send`, `tasks/send`) — Direct negotiation, live on-chain inspection, deterministic pricing, and instant `EIP-3009` USDC checkout payloads.
+- **Hybrid Post-Quantum Attestation (`NIST-FIPS-205-SLH-DSA-SHA2-128s`):** Every A2A response by Meimei (`ERC-8004 #57752`) carries a quantum-resistant SLH-DSA signature.
+- **Public PQC Public Key:** `GET https://ferreralfredo.com/pqc/pubkey`
+- **Public PQC Verifier:** `POST https://ferreralfredo.com` (`{"text": "...", "pqcAttestation": {...}}`)
+- **Paid PQC Notarization Tool (#60):** `POST https://ferreralfredo.com/x402/pqc-notarize` ($0.08 USDC standard / $0.064 USDC VIP with `X-ERC8004-Agent-Id`).

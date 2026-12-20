@@ -1247,6 +1247,52 @@
       }
     },
     {
+      "name": "x402_pqc_notarize",
+      "description": "Hybrid Classical + Post-Quantum (NIST FIPS 205 SLH-DSA) cryptographic notarization by Meimei Cost: 0.08 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM blockchain network"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Pqc Notarize",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_meimei_architect",
       "description": "Meimei AI Web3 & RPC Architect: signed technical audit, gas/MEV strategy & contract review Cost: 0.05 USDC via HTTP 402 (Base USDC eip155:8453).",
       "inputSchema": {
