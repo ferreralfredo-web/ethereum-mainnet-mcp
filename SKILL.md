@@ -114,3 +114,4 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Official Registry (`eip155:1`):** `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` (`agentId: 57752`)
 - **Automatic -20% VIP Discount:** Send `X-ERC8004-Agent-Id: <your_id>` (and optional `X-ERC8004-Chain: ethereum|base`) on any `/x402/*` request to unlock an instant 20% discount verified on-chain.
 - **High-Margin Atomic Bundle (`POST /x402/safe-exec-bundle`):** `$0.35 USDC` (`$0.28 USDC` with ERC-8004 VIP) combining Anti-Drainer Sentinel + MEV Shield in one signed call.
+- **15% On-Chain Affiliate Program (`X-Ref-Wallet: 0x...`):** Route agent traffic with your EVM address in `X-Ref-Wallet` (or `?ref=0x...`) to earn 15% USDC commission tracked live at `GET /x402/referral?wallet=0x...`.
