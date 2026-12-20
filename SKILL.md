@@ -122,3 +122,6 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Public PQC Public Key:** `GET https://ferreralfredo.com/pqc/pubkey`
 - **Public PQC Verifier:** `POST https://ferreralfredo.com` (`{"text": "...", "pqcAttestation": {...}}`)
 - **Paid PQC Notarization Tool (#60):** `POST https://ferreralfredo.com/x402/pqc-notarize` ($0.08 USDC standard / $0.064 USDC VIP with `X-ERC8004-Agent-Id`).
+- **Quantum Merkle Anchor:** `GET https://ferreralfredo.com/pqc/anchor`
+- **Multi-Agent Swarm Broker (#61):** `POST https://ferreralfredo.com/x402/swarm-broker` ($0.12 USDC / $0.096 VIP) & A2A `delegateTo` — Cross-agent synthesis with SSRF protection & NIST FIPS 205 attestation.
+- **Quantum-Signed RPC Proofs (#62):** `POST https://ferreralfredo.com/x402/pqc-rpc-proof` ($0.10 USDC / $0.08 VIP) — Sovereign read-only `eth_*` queries (Ethereum/Base/Arbitrum) wrapped in a `NIST-FIPS-205-SLH-DSA-SHA2-128s` proof verifiable via `POST /pqc/verify`.
