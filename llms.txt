@@ -1,4 +1,4 @@
-# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 58 Autonomous x402 AI Tools (EU / Barcelona)
+# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 64 Autonomous x402 AI Tools (EU / Barcelona)
 > Operator: Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Location: Barcelona, Catalunya, EU · Global Worldwide Service
 > Website: https://ferreralfredo.com
 > OpenAPI 3.1 Spec: https://ferreralfredo.com/openapi.json
@@ -16,7 +16,7 @@
 - PayTo Recipient: `0x7afc67828b64021f4cfcd2f64e14d828c6659d84`
 - Settlement: Send GET/POST to endpoint -> receive HTTP 402 invoice -> pay USDC on Base -> pass tx hash in `X-Payment` header.
 
-### Complete x402 v2 Catalog (57 Endpoints · Exact Live Pricing)
+### Complete x402 v2 Catalog (64 Endpoints · Exact Live Pricing)
 - **POST `/x402/evm-rpc` (`0.004 USDC`):** Unified Multi-Chain JSON-RPC Gateway (`ethereum`, `base`, `arbitrum`, `optimism`, `polygon`) — send `{"network":"ethereum","method":"eth_blockNumber","params":[]}` with `PAYMENT-SIGNATURE` or `X-Payment` header, zero API key required.
 - **GET/POST `/x402/price-feed` (`0.008 USDC`):** Real-Time Bare-Metal DEX Price Oracle (ETH/USDC, WBTC/USDC, ARB/USDC via Uniswap V3)
 - **GET/POST `/x402/gas-oracle` (`0.010 USDC`):** Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle
@@ -63,8 +63,8 @@
 - **Multi-Chain x402 Settlement:** Pay USDC on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)** (send `X-Payment-Network: polygon|monad|base` for on-chain tx hashes).
 - **MCP Fan-Out Tool (`batch_onchain_check`):** Single-call ETH balance, nonce, gas price & contract detection on `/mcp/v1/YOUR_API_KEY`.
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
-- **Bestseller x402 Endpoints (57 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
-- **High-Margin Enterprise x402 Endpoints (57 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
+- **Bestseller x402 Endpoints (64 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
+- **High-Margin Enterprise x402 Endpoints (64 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
 
 - **High-Margin SDK Drop-Ins (Zero API Key):** `POST /v1/chat/completions` (`0.025 USDC` OpenAI SDK), `/mev/v1/x402` (`0.150 USDC` Flashbots Anti-MEV), `/simulate/v1/x402` (`0.120 USDC` Pre-Sign Sentinel), `/audit/v1/x402` (`0.350 USDC` GPU Audit), `/aml/v1/x402` (`0.035 USDC` OFAC/KYT), `/oracle/v1/x402` (`0.008 USDC` Uniswap V3 Spot).
 
@@ -88,9 +88,9 @@
 - **TypeScript (`@x402/fetch`):** `const res = await fetch402("https://ferreralfredo.com/v1/x402", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({jsonrpc:"2.0",method:"eth_blockNumber",params:Array(0),id:1}) });`
 - **Free HTTP 402 Probe:** `curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"`
 
-- **MCP 2025-03-26 & Glama TDQS 5/5:** All 58 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS 5/5:** All 64 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
 
-- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 58 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 64 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
 
 ## Institutional Whale & Broker Execution Desk (x402 v2 / EIP-3009 · MiCA Best-Execution)
 - **POST `/x402/institutional-desk` (`1.50 USDC`):** Tier-1 Smart Order Router — Live Uniswap V3 liquidity split (ETH/ARB/Base) + pending mempool sandwich radar + ready-to-sign SwapRouter02 calldata + MiCA `secp256k1` proof.
@@ -119,7 +119,7 @@
 - **A2A Protocol Endpoint (JSON-RPC 2.0):** `POST https://ferreralfredo.com/a2a` (`message/send`, `tasks/send`) — Direct negotiation, live on-chain inspection, deterministic pricing, and instant `EIP-3009` USDC checkout payloads.
 - **Hybrid Post-Quantum Attestation (`NIST-FIPS-205-SLH-DSA-SHA2-128s`):** Every A2A response by Meimei (`ERC-8004 #57752`) carries a quantum-resistant SLH-DSA signature.
 - **Public PQC Public Key:** `GET https://ferreralfredo.com/pqc/pubkey`
-- **Public PQC Verifier:** `POST https://ferreralfredo.com` (`{"text": "...", "pqcAttestation": {...}}`)
+- **Public PQC Verifier:** `POST https://ferreralfredo.com/pqc/verify` (`{"text": "...", "pqcAttestation": {...}}`)
 - **Paid PQC Notarization Tool (#60):** `POST https://ferreralfredo.com/x402/pqc-notarize` ($0.08 USDC standard / $0.064 USDC VIP with `X-ERC8004-Agent-Id`).
 - **Quantum Merkle Anchor:** `GET https://ferreralfredo.com/pqc/anchor`
 - **Multi-Agent Swarm Broker (#61):** `POST https://ferreralfredo.com/x402/swarm-broker` ($0.12 USDC / $0.096 VIP) & A2A `delegateTo` — Cross-agent synthesis with SSRF protection & NIST FIPS 205 attestation.
