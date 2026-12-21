@@ -2317,6 +2317,59 @@
       }
     },
     {
+      "name": "x402_pqc_wrap",
+      "description": "Universal Post-Quantum HTTP/x402 Notary Proxy: fetches external HTTPS endpoint (Anti-SSRF) and seals response with NIST FIPS 205 SLH-DSA + Ethereum block anchor Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-wrap.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "targetUrl": {
+            "type": "string",
+            "examples": [
+              "https://example.com"
+            ],
+            "description": "Public HTTPS URL to fetch and notarize"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST"
+            ],
+            "default": "GET",
+            "description": "Parameter 'method' for pqc-wrap execution (optional if default is set)."
+          },
+          "payload": {
+            "type": "object",
+            "description": "Optional JSON body for POST requests"
+          }
+        },
+        "required": [
+          "targetUrl"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "object",
+            "description": "Verified x402 payment receipt"
+          },
+          "result": {
+            "type": "object",
+            "description": "Deterministic tool output payload"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Pqc Wrap",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "x402_tx_finality_proof",
       "description": "Verify whether a transaction has reached irreversible Casper FFG / rollup finality and issue a secp256k1-signed settlement receipt with GDPR-minimized masking by default or full details upon EIP-191 owner signature. Cost: 1.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via tx-finality-proof.",
       "inputSchema": {
