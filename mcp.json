@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "x402_evm_rpc",
-      "description": "Execute any raw Ethereum JSON-RPC method (eth_blockNumber, eth_call, eth_getLogs) on ethereum, arbitrum, base, optimism, or polygon. Use for low-level RPC calls not covered by specialized tools. Cost: 0.004 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Execute any raw Ethereum JSON-RPC method (eth_blockNumber, eth_call, eth_getLogs) on ethereum, arbitrum, base, optimism, or polygon. Use for low-level RPC calls not covered by specialized tools. Cost: 0.004 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via evm-rpc.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -70,7 +70,7 @@
     },
     {
       "name": "x402_price_feed",
-      "description": "Fetch real-time on-chain DEX spot prices (e.g., ETH/USDC, WBTC/USDC) from Uniswap V3 pools. Use for current price lookup; use x402_dex_quote when you need exact swap output with slippage. Cost: 0.008 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Fetch real-time on-chain DEX spot prices (e.g., ETH/USDC, WBTC/USDC) from Uniswap V3 pools. Use for current price lookup; use x402_dex_quote when you need exact swap output with slippage. Cost: 0.008 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via price-feed.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -128,7 +128,7 @@
     },
     {
       "name": "x402_gas_oracle",
-      "description": "Retrieve current EIP-1559 base fee, priority fee, and gas price tiers in Gwei. Use before setting transaction fee parameters. Cost: 0.010 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Retrieve current EIP-1559 base fee, priority fee, and gas price tiers in Gwei. Use before setting transaction fee parameters. Cost: 0.010 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via gas-oracle.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -174,7 +174,7 @@
     },
     {
       "name": "x402_ens",
-      "description": "Resolve an ENS domain (e.g., vitalik.eth) to its 0x address or reverse-resolve an address to its primary ENS name on Ethereum. Cost: 0.012 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Resolve an ENS domain (e.g., vitalik.eth) to its 0x address or reverse-resolve an address to its primary ENS name on Ethereum. Cost: 0.012 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ens.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -214,7 +214,7 @@
     },
     {
       "name": "x402_decode",
-      "description": "Decode hex-encoded EVM transaction calldata (0x...) into function signature and typed arguments. Use for raw hex calldata; use x402_ai_explain_tx for a mined txHash. Cost: 0.015 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Decode hex-encoded EVM transaction calldata (0x...) into function signature and typed arguments. Use for raw hex calldata; use x402_ai_explain_tx for a mined txHash. Cost: 0.015 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via decode.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -270,7 +270,7 @@
     },
     {
       "name": "x402_tx_receipt",
-      "description": "Fetch the mined transaction receipt, status (success/reverted), gas used, and event logs for a 66-char txHash. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Fetch the mined transaction receipt, status (success/reverted), gas used, and event logs for a 66-char txHash. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via tx-receipt.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -327,7 +327,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "Query current sqrtPriceX96, tick, and liquidity reserves directly from a Uniswap V3 pool contract address. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Query current sqrtPriceX96, tick, and liquidity reserves directly from a Uniswap V3 pool contract address. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pool-spot.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -384,7 +384,7 @@
     },
     {
       "name": "x402_tx_nonce_sim",
-      "description": "Check the current account nonce and estimate safe gas limit for a pending transaction from an address. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Check the current account nonce and estimate safe gas limit for a pending transaction from an address. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via tx-nonce-sim.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -446,7 +446,7 @@
     },
     {
       "name": "x402_erc20_balances",
-      "description": "List native ETH and major ERC-20 token balances for an address. Use for balances only; use x402_address_profile for combined balances, nonce, contract type, and AML risk. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "List native ETH and major ERC-20 token balances for an address. Use for balances only; use x402_address_profile for combined balances, nonce, contract type, and AML risk. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via erc20-balances.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -503,7 +503,7 @@
     },
     {
       "name": "x402_guard_tx",
-      "description": "Evaluate transaction safety before signing via eth_call dry-run, bytecode inspection, OFAC check, and slippage rules, returning SAFE/WARN/CRITICAL plus a secp256k1 challenge code. Use as a pre-sign firewall; use x402_simulate for raw dry-run output only. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Evaluate transaction safety before signing via eth_call dry-run, bytecode inspection, OFAC check, and slippage rules, returning SAFE/WARN/CRITICAL plus a secp256k1 challenge code. Use as a pre-sign firewall; use x402_simulate for raw dry-run output only. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via guard-tx.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -588,7 +588,7 @@
     },
     {
       "name": "x402_simulate",
-      "description": "Dry-run an unsigned transaction via eth_call without broadcasting to verify willSucceed, gasUsed, and revertReason. Use for pure execution check; use x402_guard_tx for risk warnings or x402_trace for internal call frames. Cost: 0.028 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Dry-run an unsigned transaction via eth_call without broadcasting to verify willSucceed, gasUsed, and revertReason. Use for pure execution check; use x402_guard_tx for risk warnings or x402_trace for internal call frames. Cost: 0.028 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via simulate.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -663,7 +663,7 @@
     },
     {
       "name": "x402_abi_fetch",
-      "description": "Retrieve the verified contract ABI JSON for a smart contract address. Cost: 0.030 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Retrieve the verified contract ABI JSON for a smart contract address. Cost: 0.030 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via abi-fetch.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -720,7 +720,7 @@
     },
     {
       "name": "x402_contract_storage",
-      "description": "Read the raw 32-byte value stored at a specific storage slot index of a smart contract. Cost: 0.030 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Read the raw 32-byte value stored at a specific storage slot index of a smart contract. Cost: 0.030 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via contract-storage.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -782,7 +782,7 @@
     },
     {
       "name": "x402_allowance",
-      "description": "Audit active ERC-20 token spending approvals granted by an owner address to DEX routers and contracts to detect unlimited allowances. Cost: 0.035 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Audit active ERC-20 token spending approvals granted by an owner address to DEX routers and contracts to detect unlimited allowances. Cost: 0.035 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via allowance.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -839,7 +839,7 @@
     },
     {
       "name": "x402_mempool_watch",
-      "description": "Inspect pending mempool congestion, base fee pressure, and queued transaction counts. Use for network congestion; use x402_mev for sandwich/arbitrage risk. Cost: 0.040 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Inspect pending mempool congestion, base fee pressure, and queued transaction counts. Use for network congestion; use x402_mev for sandwich/arbitrage risk. Cost: 0.040 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via mempool-watch.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -885,7 +885,7 @@
     },
     {
       "name": "x402_mev",
-      "description": "Analyze current block MEV activity, priority fee spikes, and sandwich risk before submitting DEX swaps. Cost: 0.045 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Analyze current block MEV activity, priority fee spikes, and sandwich risk before submitting DEX swaps. Cost: 0.045 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via mev.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -931,7 +931,7 @@
     },
     {
       "name": "x402_event_logs",
-      "description": "Query historical EVM event logs (up to 100 entries) by contract address, optional 32-byte keccak256 event signature topic0, and lookback window (1-2000 blocks). Use for multi-block event history; use x402_tx_receipt for logs of a single txHash. Cost: 0.045 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Query historical EVM event logs (up to 100 entries) by contract address, optional 32-byte keccak256 event signature topic0, and lookback window (1-2000 blocks). Use for multi-block event history; use x402_tx_receipt for logs of a single txHash. Cost: 0.045 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via event-logs.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -999,7 +999,7 @@
     },
     {
       "name": "x402_whale_watch",
-      "description": "Register a real-time HTTPS webhook alert for large transfers on a target address. Non-idempotent: each call charges 0.050 USDC and creates a new watch subscription. Cost: 0.050 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Register a real-time HTTPS webhook alert for large transfers on a target address. Non-idempotent: each call charges 0.050 USDC and creates a new watch subscription. Cost: 0.050 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via whale-watch.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1061,7 +1061,7 @@
     },
     {
       "name": "x402_intel",
-      "description": "Classify an address as EOA or SMART_CONTRACT, returning bytecode size, transaction count, and deployment metadata. Use for contract metadata; use x402_address_profile for full portfolio + AML. Cost: 0.065 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Classify an address as EOA or SMART_CONTRACT, returning bytecode size, transaction count, and deployment metadata. Use for contract metadata; use x402_address_profile for full portfolio + AML. Cost: 0.065 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via intel.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1118,7 +1118,7 @@
     },
     {
       "name": "x402_token_launch",
-      "description": "Analyze an ERC-20 token contract for mint permissions, owner privileges, liquidity lock signals, and honeypot indicators. Use specifically for ERC-20 tokens; use x402_due_diligence for general address risk. Cost: 0.080 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Analyze an ERC-20 token contract for mint permissions, owner privileges, liquidity lock signals, and honeypot indicators. Use specifically for ERC-20 tokens; use x402_due_diligence for general address risk. Cost: 0.080 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via token-launch.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1214,11 +1214,13 @@
           },
           "data": {
             "type": "string",
-            "default": "0x"
+            "default": "0x",
+            "description": "Parameter 'data' for trace execution (optional if default is set)."
           },
           "value": {
             "type": "string",
-            "default": "0x0"
+            "default": "0x0",
+            "description": "Parameter 'value' for trace execution (optional if default is set)."
           }
         },
         "required": [
@@ -1248,28 +1250,39 @@
     },
     {
       "name": "x402_pqc_smart_sla",
-      "description": "EU Bare-Metal Zero-Logs GDPR Service Level Agreement (SLA) attested with NIST FIPS 205 SLH-DSA & ETH block anchor Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "EU Bare-Metal Zero-Logs GDPR Service Level Agreement (SLA) attested with NIST FIPS 205 SLH-DSA & ETH block anchor Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-smart-sla.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "subscriberId": {
+            "type": "string",
+            "examples": [
+              "erc8004:90124"
+            ],
+            "description": "Subscriber agent or organization ID"
+          },
+          "tier": {
             "type": "string",
             "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
+              "standard",
+              "pro",
+              "enterprise"
             ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "pro",
+            "description": "EU Bare-Metal SLA tier"
+          },
+          "days": {
+            "type": "integer",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 365,
+            "description": "SLA duration in days"
           }
-        }
+        },
+        "required": [
+          "subscriberId"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1294,28 +1307,45 @@
     },
     {
       "name": "x402_pqc_cosign",
-      "description": "Multi-agent AI-to-AI escrow & compliance co-signature attested with NIST FIPS 205 SLH-DSA & Base/ETH block anchor Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Multi-agent AI-to-AI escrow & compliance co-signature attested with NIST FIPS 205 SLH-DSA & Base/ETH block anchor Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cosign.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "partyA": {
+            "type": "string",
+            "examples": [
+              "erc8004:57752"
+            ],
+            "description": "First party identifier"
+          },
+          "partyB": {
+            "type": "string",
+            "examples": [
+              "erc8004:90124"
+            ],
+            "description": "Second party identifier"
+          },
+          "agreementHash": {
+            "type": "string",
+            "description": "64-char SHA-256 hex digest of agreement"
+          },
+          "deliverableHash": {
+            "type": "string",
+            "description": "64-char SHA-256 hex digest of deliverable"
+          },
           "chain": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "base",
+            "description": "Settlement chain"
           }
-        }
+        },
+        "required": [
+          "partyA",
+          "partyB",
+          "agreementHash",
+          "deliverableHash"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1340,7 +1370,7 @@
     },
     {
       "name": "x402_pqc_rpc_proof",
-      "description": "Quantum-signed on-chain RPC read proof (Ethereum/Base/Arbitrum) attested with NIST FIPS 205 SLH-DSA Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Quantum-signed on-chain RPC read proof (Ethereum/Base/Arbitrum) attested with NIST FIPS 205 SLH-DSA Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-rpc-proof.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1349,19 +1379,30 @@
             "type": "string",
             "enum": [
               "ethereum",
-              "arbitrum",
               "base",
-              "optimism",
-              "polygon"
+              "arbitrum"
             ],
             "default": "ethereum",
+            "description": "Target EVM chain"
+          },
+          "method": {
+            "type": "string",
+            "default": "eth_blockNumber",
             "examples": [
-              "ethereum",
-              "base"
+              "eth_getBalance",
+              "eth_call"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Read-only eth_* JSON-RPC method"
+          },
+          "params": {
+            "type": "array",
+            "default": [],
+            "description": "JSON-RPC positional parameters"
           }
-        }
+        },
+        "required": [
+          "method"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1386,28 +1427,29 @@
     },
     {
       "name": "x402_swarm_broker",
-      "description": "Autonomous AI-to-AI multi-agent delegation, synthesis & NIST FIPS 205 PQC certification Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Autonomous AI-to-AI multi-agent delegation, synthesis & NIST FIPS 205 PQC certification Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via swarm-broker.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "task": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
             "examples": [
-              "ethereum",
-              "base"
+              "Synthesize gas and MEV safety across Ethereum and Base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Task prompt for multi-agent synthesis"
+          },
+          "delegateTo": {
+            "type": "string",
+            "examples": [
+              "https://example.com"
+            ],
+            "description": "Optional external HTTPS A2A agent URL"
           }
-        }
+        },
+        "required": [
+          "task"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1432,28 +1474,22 @@
     },
     {
       "name": "x402_pqc_notarize",
-      "description": "Hybrid Classical + Post-Quantum (NIST FIPS 205 SLH-DSA) cryptographic notarization by Meimei Cost: 0.08 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Hybrid Classical + Post-Quantum (NIST FIPS 205 SLH-DSA) cryptographic notarization by Meimei Cost: 0.08 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-notarize.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "payload": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
             "examples": [
-              "ethereum",
-              "base"
+              "Audit hash 0x9f86d081884c7d659a2feaa0c55ad015"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Data or SHA-256 digest to notarize with NIST FIPS 205 SLH-DSA"
           }
-        }
+        },
+        "required": [
+          "payload"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1478,7 +1514,7 @@
     },
     {
       "name": "x402_meimei_architect",
-      "description": "Meimei AI Web3 & RPC Architect: signed technical audit, gas/MEV strategy & contract review Cost: 0.05 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Meimei AI Web3 & RPC Architect: signed technical audit, gas/MEV strategy & contract review Cost: 0.05 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via meimei-architect.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1524,7 +1560,7 @@
     },
     {
       "name": "x402_safe_exec_bundle",
-      "description": "Atomic Safe Execution Bundle: Anti-Drainer Sentinel + MEV Risk Shield + Private Tx Ready Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Atomic Safe Execution Bundle: Anti-Drainer Sentinel + MEV Risk Shield + Private Tx Ready Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via safe-exec-bundle.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1609,11 +1645,13 @@
           },
           "data": {
             "type": "string",
-            "default": "0x"
+            "default": "0x",
+            "description": "Parameter 'data' for sentinel execution (optional if default is set)."
           },
           "value": {
             "type": "string",
-            "default": "0x0"
+            "default": "0x0",
+            "description": "Parameter 'value' for sentinel execution (optional if default is set)."
           }
         },
         "required": [
@@ -1643,7 +1681,7 @@
     },
     {
       "name": "x402_private_tx",
-      "description": "Broadcast a signed raw RLP transaction (0x...) directly to block builders bypassing public mempools to prevent MEV frontrunning. Non-idempotent: each call charges 0.150 USDC and broadcasts the transaction. Cost: 0.150 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Broadcast a signed raw RLP transaction (0x...) directly to block builders bypassing public mempools to prevent MEV frontrunning. Non-idempotent: each call charges 0.150 USDC and broadcasts the transaction. Cost: 0.150 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via private-tx.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1696,7 +1734,7 @@
     },
     {
       "name": "x402_ai_explain_tx",
-      "description": "Fetch a mined transaction by txHash and generate a plain-language explanation of its token transfers and contract actions using local zero-logs Meimei inference. Cost: 0.150 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Fetch a mined transaction by txHash and generate a plain-language explanation of its token transfers and contract actions using local zero-logs Meimei inference. Cost: 0.150 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ai-explain-tx.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1753,7 +1791,7 @@
     },
     {
       "name": "x402_facilitate",
-      "description": "Verify an EIP-3009 Base USDC PAYMENT-SIGNATURE payload via ecrecover and issue a signed secp256k1 EU zero-logs settlement receipt for third-party APIs. Cost: 0.005 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Verify an EIP-3009 Base USDC PAYMENT-SIGNATURE payload via ecrecover and issue a signed secp256k1 EU zero-logs settlement receipt for third-party APIs. Cost: 0.005 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via facilitate.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1772,7 +1810,8 @@
           },
           "minUnits": {
             "type": "integer",
-            "default": 0
+            "default": 0,
+            "description": "Parameter 'minUnits' for facilitate execution (optional if default is set)."
           }
         },
         "required": [
@@ -1802,7 +1841,7 @@
     },
     {
       "name": "x402_escrow",
-      "description": "Create, inspect, or release an agent-to-agent conditional escrow with SHA-256 deliverable verification and secp256k1 oracle proof. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Create, inspect, or release an agent-to-agent conditional escrow with SHA-256 deliverable verification and secp256k1 oracle proof. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via escrow.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1814,11 +1853,13 @@
               "release",
               "status"
             ],
-            "default": "status"
+            "default": "status",
+            "description": "Parameter 'action' for escrow execution (optional if default is set)."
           },
           "escrowId": {
             "type": "string",
-            "default": ""
+            "default": "",
+            "description": "Parameter 'escrowId' for escrow execution (optional if default is set)."
           },
           "buyer": {
             "type": "string",
@@ -1838,19 +1879,23 @@
           },
           "amountUsdc": {
             "type": "number",
-            "default": 0
+            "default": 0,
+            "description": "Parameter 'amountUsdc' for escrow execution (optional if default is set)."
           },
           "conditionType": {
             "type": "string",
-            "default": "sha256_deliverable"
+            "default": "sha256_deliverable",
+            "description": "Parameter 'conditionType' for escrow execution (optional if default is set)."
           },
           "expectedHash": {
             "type": "string",
-            "default": ""
+            "default": "",
+            "description": "Parameter 'expectedHash' for escrow execution (optional if default is set)."
           },
           "proofPayload": {
             "type": "string",
-            "default": ""
+            "default": "",
+            "description": "Parameter 'proofPayload' for escrow execution (optional if default is set)."
           }
         },
         "required": [
@@ -1880,7 +1925,7 @@
     },
     {
       "name": "x402_institutional_desk",
-      "description": "Generate an institutional TWAP multi-DEX liquidity routing quote and slippage proof across Ethereum, Arbitrum, and Base. Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Generate an institutional TWAP multi-DEX liquidity routing quote and slippage proof across Ethereum, Arbitrum, and Base. Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via institutional-desk.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1903,15 +1948,18 @@
           },
           "tokenIn": {
             "type": "string",
-            "default": "USDC"
+            "default": "USDC",
+            "description": "Parameter 'tokenIn' for institutional-desk execution (optional if default is set)."
           },
           "tokenOut": {
             "type": "string",
-            "default": "WETH"
+            "default": "WETH",
+            "description": "Parameter 'tokenOut' for institutional-desk execution (optional if default is set)."
           },
           "amountIn": {
             "type": "number",
-            "default": 100000
+            "default": 100000,
+            "description": "Parameter 'amountIn' for institutional-desk execution (optional if default is set)."
           }
         },
         "required": [
@@ -1941,7 +1989,7 @@
     },
     {
       "name": "x402_whale_dark_exec",
-      "description": "Execute a large order privately via bare-metal P2P routing without public mempool exposure to prevent MEV frontrunning. Cost: 6.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Execute a large order privately via bare-metal P2P routing without public mempool exposure to prevent MEV frontrunning. Cost: 6.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via whale-dark-exec.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1970,7 +2018,8 @@
             "type": "integer",
             "default": 3,
             "minimum": 1,
-            "maximum": 10
+            "maximum": 10,
+            "description": "Parameter 'slices' for whale-dark-exec execution (optional if default is set)."
           }
         },
         "required": [
@@ -2000,7 +2049,7 @@
     },
     {
       "name": "x402_otc_desk_pass",
-      "description": "Mint a 30-day institutional OTC desk pass with 300 RPS priority routing across EU bare-metal nodes. Cost: 550.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Mint a 30-day institutional OTC desk pass with 300 RPS priority routing across EU bare-metal nodes. Cost: 550.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via otc-desk-pass.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2041,7 +2090,7 @@
     },
     {
       "name": "x402_tax_valuation_proof",
-      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 4.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 4.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via tax-valuation-proof.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2072,7 +2121,8 @@
           },
           "blockNumber": {
             "type": "string",
-            "default": "latest"
+            "default": "latest",
+            "description": "Parameter 'blockNumber' for tax-valuation-proof execution (optional if default is set)."
           },
           "currency": {
             "type": "string",
@@ -2080,7 +2130,8 @@
               "EUR",
               "USD"
             ],
-            "default": "EUR"
+            "default": "EUR",
+            "description": "Parameter 'currency' for tax-valuation-proof execution (optional if default is set)."
           }
         },
         "required": [
@@ -2110,27 +2161,31 @@
     },
     {
       "name": "x402_ai_compute_lab_ultra",
-      "description": "Ultra tier (up to 18s, 2 CPUs, 1GB RAM, 1MB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.55 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Ultra tier (up to 18s, 2 CPUs, 1GB RAM, 1MB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.55 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ai-compute-lab-ultra.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Parameter 'code' for ai-compute-lab-ultra execution (optional if default is set)."
           },
           "injectData": {
             "type": "object",
-            "default": {}
+            "default": {},
+            "description": "Parameter 'injectData' for ai-compute-lab-ultra execution (optional if default is set)."
           },
           "timeoutSec": {
             "type": "integer",
             "default": 18,
             "minimum": 1,
-            "maximum": 18
+            "maximum": 18,
+            "description": "Parameter 'timeoutSec' for ai-compute-lab-ultra execution (optional if default is set)."
           },
           "persistReceipt": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "Parameter 'persistReceipt' for ai-compute-lab-ultra execution (optional if default is set)."
           }
         },
         "required": [
@@ -2160,27 +2215,31 @@
     },
     {
       "name": "x402_ai_compute_lab_pro",
-      "description": "Pro tier (up to 12s, 1.5 CPUs, 768MB RAM, 512KB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.28 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Pro tier (up to 12s, 1.5 CPUs, 768MB RAM, 512KB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.28 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ai-compute-lab-pro.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Parameter 'code' for ai-compute-lab-pro execution (optional if default is set)."
           },
           "injectData": {
             "type": "object",
-            "default": {}
+            "default": {},
+            "description": "Parameter 'injectData' for ai-compute-lab-pro execution (optional if default is set)."
           },
           "timeoutSec": {
             "type": "integer",
             "default": 12,
             "minimum": 1,
-            "maximum": 12
+            "maximum": 12,
+            "description": "Parameter 'timeoutSec' for ai-compute-lab-pro execution (optional if default is set)."
           },
           "persistReceipt": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "Parameter 'persistReceipt' for ai-compute-lab-pro execution (optional if default is set)."
           }
         },
         "required": [
@@ -2210,7 +2269,7 @@
     },
     {
       "name": "x402_ai_compute_lab",
-      "description": "Execute deterministic Python 3.11 code with injected JSON data inside an air-gapped ephemeral container (--network=none, read-only, zero logs) and return stdout plus a secp256k1 verifiable compute attestation. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Execute deterministic Python 3.11 code with injected JSON data inside an air-gapped ephemeral container (--network=none, read-only, zero logs) and return stdout plus a secp256k1 verifiable compute attestation. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ai-compute-lab.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2259,7 +2318,7 @@
     },
     {
       "name": "x402_tx_finality_proof",
-      "description": "Verify whether a transaction has reached irreversible Casper FFG / rollup finality and issue a secp256k1-signed settlement receipt with GDPR-minimized masking by default or full details upon EIP-191 owner signature. Cost: 1.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Verify whether a transaction has reached irreversible Casper FFG / rollup finality and issue a secp256k1-signed settlement receipt with GDPR-minimized masking by default or full details upon EIP-191 owner signature. Cost: 1.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via tx-finality-proof.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2317,7 +2376,7 @@
     },
     {
       "name": "x402_tx_graph_trace",
-      "description": "Trace on-chain native and ERC-20 Transfer hops from a transaction hash or inspect address graph activity with zero logs retained. Cost: 1.80 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Trace on-chain native and ERC-20 Transfer hops from a transaction hash or inspect address graph activity with zero logs retained. Cost: 1.80 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via tx-graph-trace.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2340,11 +2399,13 @@
           },
           "txHash": {
             "type": "string",
-            "default": ""
+            "default": "",
+            "description": "Parameter 'txHash' for tx-graph-trace execution (optional if default is set)."
           },
           "address": {
             "type": "string",
-            "default": ""
+            "default": "",
+            "description": "Parameter 'address' for tx-graph-trace execution (optional if default is set)."
           },
           "ownerSignature": {
             "type": "string",
@@ -2376,7 +2437,7 @@
     },
     {
       "name": "x402_privacy_exposure_audit",
-      "description": "Perform a zero-log on-chain OPSEC and privacy exposure audit for any address, scoring address reuse, public balance visibility, and direct EOA graph linkage. Cost: 2.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Perform a zero-log on-chain OPSEC and privacy exposure audit for any address, scoring address reuse, public balance visibility, and direct EOA graph linkage. Cost: 2.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via privacy-exposure-audit.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2433,7 +2494,7 @@
     },
     {
       "name": "x402_wallet_risk_report",
-      "description": "Generate a secp256k1-signed KYT wallet risk dossier combining OFAC sanctions screening, EOA/contract classification, tx nonce, and native/ERC-20 balances. Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Generate a secp256k1-signed KYT wallet risk dossier combining OFAC sanctions screening, EOA/contract classification, tx nonce, and native/ERC-20 balances. Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via wallet-risk-report.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2464,7 +2525,8 @@
           },
           "referenceId": {
             "type": "string",
-            "default": ""
+            "default": "",
+            "description": "Parameter 'referenceId' for wallet-risk-report execution (optional if default is set)."
           }
         },
         "required": [
@@ -2494,7 +2556,7 @@
     },
     {
       "name": "x402_reserve_proof",
-      "description": "Query on-chain circulating token supply versus verified reserve balances across up to 10 vaults at the current block, returning collateralRatioPct and a secp256k1 oracle signature. Cost: 2.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Query on-chain circulating token supply versus verified reserve balances across up to 10 vaults at the current block, returning collateralRatioPct and a secp256k1 oracle signature. Cost: 2.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via reserve-proof.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2534,11 +2596,13 @@
               "description": "0x-prefixed 42-character EVM address"
             },
             "minItems": 1,
-            "maxItems": 10
+            "maxItems": 10,
+            "description": "Parameter 'vaultAddresses' for reserve-proof execution (optional if default is set)."
           },
           "reserveAsset": {
             "type": "string",
-            "default": "native"
+            "default": "native",
+            "description": "Parameter 'reserveAsset' for reserve-proof execution (optional if default is set)."
           }
         },
         "required": [
@@ -2569,7 +2633,7 @@
     },
     {
       "name": "x402_protocol_health_cert",
-      "description": "Issue a real-time protocol solvency and smart contract risk certificate signed by our secp256k1 oracle. Cost: 6.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Issue a real-time protocol solvency and smart contract risk certificate signed by our secp256k1 oracle. Cost: 6.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via protocol-health-cert.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2674,7 +2738,8 @@
               "USDC",
               "ETH"
             ],
-            "default": "USDC"
+            "default": "USDC",
+            "description": "Parameter 'asset' for verify-settlement execution (optional if default is set)."
           },
           "dealId": {
             "type": "string",
@@ -2708,7 +2773,7 @@
     },
     {
       "name": "x402_verify_payment",
-      "description": "Confirm whether a mined txHash transferred at least minAmount of asset (USDC/ETH) to recipient, returning verified=true if matched or false if below minAmount/wrong recipient. Use for simple payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover signature. Cost: 0.30 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Confirm whether a mined txHash transferred at least minAmount of asset (USDC/ETH) to recipient, returning verified=true if matched or false if below minAmount/wrong recipient. Use for simple payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover signature. Cost: 0.30 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via verify-payment.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2747,7 +2812,8 @@
           },
           "minAmount": {
             "type": "number",
-            "default": 0
+            "default": 0,
+            "description": "Parameter 'minAmount' for verify-payment execution (optional if default is set)."
           },
           "asset": {
             "type": "string",
@@ -2755,7 +2821,8 @@
               "USDC",
               "ETH"
             ],
-            "default": "USDC"
+            "default": "USDC",
+            "description": "Parameter 'asset' for verify-payment execution (optional if default is set)."
           }
         },
         "required": [
@@ -2785,7 +2852,7 @@
     },
     {
       "name": "x402_audit",
-      "description": "Scan contract bytecode or calldata hex for dangerous opcodes (SELFDESTRUCT, DELEGATECALL), unlimited approvals, and known exploit patterns. Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Scan contract bytecode or calldata hex for dangerous opcodes (SELFDESTRUCT, DELEGATECALL), unlimited approvals, and known exploit patterns. Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via audit.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2838,7 +2905,7 @@
     },
     {
       "name": "x402_pass_100",
-      "description": "Issue a prepaid API key with 100 RPC/x402 credits for high-frequency calls without per-request signing. Non-idempotent: each call charges 0.35 USDC and mints a new 100-credit key (smallest tier; see x402_pass_500 for 500 credits). Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Issue a prepaid API key with 100 RPC/x402 credits for high-frequency calls without per-request signing. Non-idempotent: each call charges 0.35 USDC and mints a new 100-credit key (smallest tier; see x402_pass_500 for 500 credits). Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pass-100.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2884,7 +2951,7 @@
     },
     {
       "name": "x402_pass_500",
-      "description": "Issue a prepaid API key with 500 RPC/x402 credits for sustained agent workloads. Non-idempotent: each call charges 1.50 USDC and mints a new 500-credit key (5x volume over x402_pass_100). Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Issue a prepaid API key with 500 RPC/x402 credits for sustained agent workloads. Non-idempotent: each call charges 1.50 USDC and mints a new 500-credit key (5x volume over x402_pass_100). Cost: 1.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pass-500.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2930,7 +2997,7 @@
     },
     {
       "name": "x402_pack",
-      "description": "Provision a multi-service developer starter bundle combining RPC quota and x402 tool credits. Non-idempotent: each call charges 3.50 USDC and creates a new bundle key. Cost: 3.50 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Provision a multi-service developer starter bundle combining RPC quota and x402 tool credits. Non-idempotent: each call charges 3.50 USDC and creates a new bundle key. Cost: 3.50 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pack.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2976,7 +3043,7 @@
     },
     {
       "name": "x402_credits",
-      "description": "Mint a flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via X-402-Pass header. Non-idempotent: each call charges 15.00 USDC and issues a new credit token. Cost: 15.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Mint a flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via X-402-Pass header. Non-idempotent: each call charges 15.00 USDC and issues a new credit token. Cost: 15.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via credits.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3022,7 +3089,7 @@
     },
     {
       "name": "x402_web_extract",
-      "description": "Fetch a public HTTPS URL and extract clean readable text and Markdown stripped of HTML boilerplate. Cost: 0.008 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Fetch a public HTTPS URL and extract clean readable text and Markdown stripped of HTML boilerplate. Cost: 0.008 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via web-extract.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3063,7 +3130,7 @@
     },
     {
       "name": "x402_build_swap_tx",
-      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata with minAmountOut calculated from slippageBps, ready for wallet signing. Use to build swap calldata; use x402_dex_quote for price quote only. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata with minAmountOut calculated from slippageBps, ready for wallet signing. Use to build swap calldata; use x402_dex_quote for price quote only. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via build-swap-tx.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3086,7 +3153,8 @@
           },
           "pair": {
             "type": "string",
-            "default": "ETH/USDC"
+            "default": "ETH/USDC",
+            "description": "Parameter 'pair' for build-swap-tx execution (optional if default is set)."
           },
           "amountIn": {
             "type": "number",
@@ -3134,7 +3202,7 @@
     },
     {
       "name": "x402_dex_quote",
-      "description": "Calculate expected output amount and price impact for swapping amountIn of a token pair on Uniswap V3. Use for read-only quoting; use x402_build_swap_tx to generate executable calldata. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Calculate expected output amount and price impact for swapping amountIn of a token pair on Uniswap V3. Use for read-only quoting; use x402_build_swap_tx to generate executable calldata. Cost: 0.020 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via dex-quote.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3157,7 +3225,8 @@
           },
           "pair": {
             "type": "string",
-            "default": "ETH/USDC"
+            "default": "ETH/USDC",
+            "description": "Parameter 'pair' for dex-quote execution (optional if default is set)."
           },
           "amountIn": {
             "type": "number",
@@ -3192,7 +3261,7 @@
     },
     {
       "name": "x402_llm_infer",
-      "description": "Run private zero-logs text generation on local EU Bare-Metal GPU (Meimei) with no external cloud API logging. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Run private zero-logs text generation on local EU Bare-Metal GPU (Meimei) with no external cloud API logging. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via llm-infer.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3233,7 +3302,7 @@
     },
     {
       "name": "x402_address_profile",
-      "description": "Aggregate EOA/contract classification, native + ERC-20 balances, nonce, and AML risk score in one call. Use for complete account overview; use individual tools if you only need balances or nonce. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Aggregate EOA/contract classification, native + ERC-20 balances, nonce, and AML risk score in one call. Use for complete account overview; use individual tools if you only need balances or nonce. Cost: 0.025 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via address-profile.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3290,7 +3359,7 @@
     },
     {
       "name": "x402_aml_screen",
-      "description": "Screen an address against OFAC sanctions and exploit blacklists, returning sanctioned boolean and risk score. Use for compliance check; use x402_due_diligence for full behavioral audit. Cost: 0.035 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Screen an address against OFAC sanctions and exploit blacklists, returning sanctioned boolean and risk score. Use for compliance check; use x402_due_diligence for full behavioral audit. Cost: 0.035 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via aml-screen.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3347,7 +3416,7 @@
     },
     {
       "name": "x402_x402_auditor",
-      "description": "Probe an external x402 HTTP 402 URL to validate its PAYMENT-REQUIRED header, EIP-3009 Base USDC domain, and response latency. Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Probe an external x402 HTTP 402 URL to validate its PAYMENT-REQUIRED header, EIP-3009 Base USDC domain, and response latency. Cost: 0.15 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via x402-auditor.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3385,7 +3454,7 @@
     },
     {
       "name": "x402_cross_chain_arb",
-      "description": "Compare spot DEX prices for a token pair simultaneously across Ethereum, Arbitrum, and Base to detect cross-chain arbitrage spreads. Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Compare spot DEX prices for a token pair simultaneously across Ethereum, Arbitrum, and Base to detect cross-chain arbitrage spreads. Cost: 0.35 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via cross-chain-arb.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3420,7 +3489,7 @@
     },
     {
       "name": "x402_due_diligence",
-      "description": "Run an aggregated counterparty audit combining OFAC AML screening, bytecode risk scan, contract age, and tx history (returns partial data if a sub-check times out). Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Run an aggregated counterparty audit combining OFAC AML screening, bytecode risk scan, contract age, and tx history (returns partial data if a sub-check times out). Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via due-diligence.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3477,7 +3546,7 @@
     },
     {
       "name": "x402_webhook_30d",
-      "description": "Activate a 30-day managed HTTPS webhook monitor delivering HMAC-SHA256 signed JSON alerts for address activity. Non-idempotent: each call charges 25.00 USDC and registers a new 30-day subscription. Cost: 25.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Activate a 30-day managed HTTPS webhook monitor delivering HMAC-SHA256 signed JSON alerts for address activity. Non-idempotent: each call charges 25.00 USDC and registers a new 30-day subscription. Cost: 25.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via webhook-30d.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3529,7 +3598,7 @@
     },
     {
       "name": "x402_agent_cluster",
-      "description": "Provision a dedicated 30-day high-throughput enterprise cluster pass (10,000 calls) for multi-agent swarms. Non-idempotent: each call charges 99.00 USDC and creates a new 30-day cluster key. Cost: 99.00 USDC via HTTP 402 (Base USDC eip155:8453).",
+      "description": "Provision a dedicated 30-day high-throughput enterprise cluster pass (10,000 calls) for multi-agent swarms. Non-idempotent: each call charges 99.00 USDC and creates a new 30-day cluster key. Cost: 99.00 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via agent-cluster.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
