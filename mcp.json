@@ -73,7 +73,7 @@
             },
             {
                 "name": "x402_ens",
-                "description": "Resolve an ENS domain (e.g., vitalik.eth) to its 0x address or reverse-resolve an address to its primary ENS name on Ethereum. Cost: 0.012 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ens.",
+                "description": "Resolve a forward ENS domain (e.g., vitalik.eth) to its 0x Ethereum address or reverse-resolve a 0x address to its primary ENS name, returning resolver metadata and expiry status. Use for ENS lookups; do not use for token balances. Cost: 0.012 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via ens.",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,
@@ -290,7 +290,7 @@
             },
             {
                 "name": "x402_pqc_smart_sla",
-                "description": "EU Bare-Metal Zero-Logs GDPR Service Level Agreement (SLA) attested with NIST FIPS 205 SLH-DSA & ETH block anchor Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-smart-sla.",
+                "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 0.25 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-smart-sla.",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,
@@ -339,15 +339,15 @@
                 },
                 "annotations": {
                     "title": "Pqc Smart Sla",
-                    "readOnlyHint": true,
+                    "readOnlyHint": false,
                     "destructiveHint": false,
-                    "idempotentHint": true,
+                    "idempotentHint": false,
                     "openWorldHint": false
                 }
             },
             {
                 "name": "x402_pqc_rpc_proof",
-                "description": "Quantum-signed on-chain RPC read proof (Ethereum/Base/Arbitrum) attested with NIST FIPS 205 SLH-DSA Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-rpc-proof.",
+                "description": "Execute a read-only JSON-RPC state query and wrap the block number and result in a NIST FIPS 205 SLH-DSA cryptographic signature. Use when verifiable state provenance is required. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453).",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,
@@ -404,7 +404,7 @@
             },
             {
                 "name": "x402_swarm_broker",
-                "description": "Autonomous AI-to-AI multi-agent delegation, synthesis & NIST FIPS 205 PQC certification Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via swarm-broker.",
+                "description": "Route a sub-task request to a vetted external x402 or HTTPS worker endpoint with SSRF validation and return the normalized response payload. Use for multi-agent delegation. Cost: 0.12 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via swarm-broker.",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,
@@ -446,12 +446,12 @@
                     "readOnlyHint": true,
                     "destructiveHint": false,
                     "idempotentHint": true,
-                    "openWorldHint": false
+                    "openWorldHint": true
                 }
             },
             {
                 "name": "x402_pqc_notarize",
-                "description": "Hybrid Classical + Post-Quantum (NIST FIPS 205 SLH-DSA) cryptographic notarization by Meimei Cost: 0.08 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-notarize.",
+                "description": "Compute a SHA-256 digest of a submitted payload or document hash and sign a timestamped attestation using NIST FIPS 205 SLH-DSA anchored to Ethereum. Use for tamper-evident data notarization. Cost: 0.08 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-notarize.",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,
@@ -483,9 +483,9 @@
                 },
                 "annotations": {
                     "title": "Pqc Notarize",
-                    "readOnlyHint": true,
+                    "readOnlyHint": false,
                     "destructiveHint": false,
-                    "idempotentHint": true,
+                    "idempotentHint": false,
                     "openWorldHint": false
                 }
             },
@@ -671,7 +671,7 @@
             },
             {
                 "name": "x402_pqc_wrap",
-                "description": "Universal Post-Quantum HTTP/x402 Notary Proxy: fetches external HTTPS endpoint (Anti-SSRF) and seals response with NIST FIPS 205 SLH-DSA + Ethereum block anchor Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-wrap.",
+                "description": "Fetch an external public HTTPS endpoint (with private-IP SSRF filtering) and return its HTTP status, SHA-256 body digest, and a NIST FIPS 205 SLH-DSA signature anchored to Ethereum. Use to notarize external HTTP responses. Cost: 0.10 USDC via HTTP 402 (Base USDC eip155:8453). Use when an autonomous agent requires verified EU bare-metal execution via pqc-wrap.",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,
@@ -719,7 +719,7 @@
                     "readOnlyHint": true,
                     "destructiveHint": false,
                     "idempotentHint": true,
-                    "openWorldHint": false
+                    "openWorldHint": true
                 }
             },
             {
