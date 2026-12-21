@@ -443,9 +443,9 @@
                 },
                 "annotations": {
                     "title": "Swarm Broker",
-                    "readOnlyHint": true,
+                    "readOnlyHint": false,
                     "destructiveHint": false,
-                    "idempotentHint": true,
+                    "idempotentHint": false,
                     "openWorldHint": true
                 }
             },
@@ -543,9 +543,9 @@
                 },
                 "annotations": {
                     "title": "Whale Dark Exec",
-                    "readOnlyHint": true,
+                    "readOnlyHint": false,
                     "destructiveHint": false,
-                    "idempotentHint": true,
+                    "idempotentHint": false,
                     "openWorldHint": false
                 }
             },
