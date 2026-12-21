@@ -98,3 +98,69 @@ No account, signup, or API key required. Send a `GET` or `POST` request to any e
 ---
 
 Operated by **Estrategias y Desarrollos de Mercados SL** (Barcelona, Spain, EU) · Strict GDPR Zero-Logs Infrastructure.
+
+```bash
+curl -X POST https://ferreralfredo.com \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-03-26",
+      "capabilities": {},
+      "clientInfo": { "name": "mcp-client", "version": "1.0.0" }
+    }
+  }'
+```
+
+---
+
+## Autonomous AI Pay-Per-Request Endpoints (`HTTP 402 · x402 v2 · 65 Tools`)
+
+No account, signup, or API key required. Send a `GET` or `POST` request to any endpoint below to receive the `HTTP 402 Payment Required` quote (including `PAYMENT-REQUIRED` header and `meteredUpTo` streaming options up to `5.00 USDC`), settle in **USDC** on **Base (`8453`)**, **Polygon (`137`)**, or **Monad (`143`)** to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84`, and retry with `X-PAYMENT`:
+
+| Endpoint | Price (USDC) | Description |
+| :--- | :--- | :--- |
+| `GET/POST /x402/evm-rpc` | `0.004` | Ultra-low-latency bare-metal EVM JSON-RPC without Compute Units |
+| `POST /x402/pqc-wrap` | `0.100` | Universal Post-Quantum HTTP/x402 Notary Proxy (Anti-SSRF + NIST FIPS 205 + ETH anchor) |
+| `POST /x402/pqc-rpc-proof` | `0.080` | Cryptographically attested EVM RPC state proof signed with `SLH-DSA` |
+| `POST /x402/pqc-notarize` | `0.080` | Post-quantum document/payload notarization anchored to Ethereum Mainnet |
+| `GET /x402/ens` | `0.012` | On-chain ENS `.eth` resolver & counterparty security profile |
+| `GET /x402/decode` | `0.015` | EVM calldata decoder & unlimited ERC-20 approval detector |
+| `GET /x402/tx-receipt` | `0.020` | Certified on-chain TX receipt & block finality verifier |
+| `GET /x402/simulate` | `0.028` | Multi-chain `eth_estimateGas` & `eth_call` revert simulation |
+| `GET /x402/abi-fetch` | `0.030` | Contract proxy (`EIP-1967`/`EIP-1167`) & bytecode selector extractor |
+| `GET /x402/allowance` | `0.035` | ERC-20 & `Permit2` exposed allowance scanner (`USDC`, `USDT`, `WETH`, `DAI`) |
+| `GET /x402/mev` | `0.045` | Real-time `baseFee`, `priorityFee` percentiles (`p25`/`p50`/`p90`) & sandwich risk oracle |
+| `POST /x402/ai-compute-lab` | `0.120` | Air-gapped Python 3.11 compute sandbox (`--network=none`) with verifiable receipt |
+| `POST /x402/tax-valuation-proof` | `4.500` | EU MiCA / IFRS crypto tax & historical block valuation proof |
+| `POST /x402/whale-dark-exec` | `6.500` | Private anti-MEV split order & pre-trade impact simulation |
+| `GET /x402/pass-100` / `pass-500` | Volume | High-frequency prepaid session passes (`X-X402-Pass`) |
+
+*(Full machine-readable schemas for all 65 tools are available in `mcp.json`, `x402.json`, `SKILL.md`, and `llms.txt`).*
+
+---
+
+## Built-In On-Chain Affiliate Program (`15% USDC`)
+
+* Include your EVM address in the **`X-Ref-Wallet: 0xYourAddress`** header on any MCP or x402 request.
+* Automatically earn **15% commission in USDC** on every paid request or pass routed through your wallet.
+* Track live referral stats at `https://ferreralfredo.com`.
+
+---
+
+## Discovery Manifests & Standards
+
+* **MCP Endpoint:** `https://ferreralfredo.com`
+* **x402 v2 Manifest:** `https://ferreralfredo.com`
+* **A2A Agent Card:** `https://ferreralfredo.com`
+* **ERC-8004 Registration (`#57752`):** `https://ferreralfredo.com`
+* **Glama MCP Manifest:** `https://ferreralfredo.com`
+* **OpenAPI 3.1 Spec:** `https://ferreralfredo.com`
+* **LLM Guides:** `https://ferreralfredo.com` · `https://ferreralfredo.com`
+* **Post-Quantum Public Key:** `https://ferreralfredo.com`
+
+---
+
+Operated by **Estrategias y Desarrollos de Mercados SL** (Barcelona, Spain, EU) · Strict GDPR Zero-Logs Infrastructure.
