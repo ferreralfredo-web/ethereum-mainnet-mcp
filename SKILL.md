@@ -132,3 +132,7 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Post-Quantum TLS 1.3 Transport (NIST FIPS 203):** All endpoints negotiate hybrid `X25519MLKEM768` key exchange (`X-PQC-Transport: NIST-FIPS-203-X25519MLKEM768`) for quantum-safe transport.
 - **Post-Quantum Payment Receipts (`X-PQC-Receipt-Sig`):** Every paid x402 v2 response includes a Base64-encoded `SLH-DSA` signature header alongside `PAYMENT-RESPONSE` for institutional auditability.
 - **x402 v2 Metered Streaming (`up-to`):** Supports continuous agent sessions (`meteredUpTo`, ceiling up to `5.00 USDC`) in addition to per-call `exact` payments and prepaid passes (`pass-100`, `pass-500`).
+
+- **Public Post-Quantum Cryptographic Verifier (NIST FIPS 205):** `POST https://ferreralfredo.com` (Free, 100% Zero-Logs) — Publicly verifies any `SLH-DSA-SHA2-128s` receipt (`X-PQC-Receipt-Sig`) or attestation against Ferrer RPC Cloud Merkle root (`Agent #57752`).
+- **Real-Time Metered `up-to` Streaming Sessions (`X-X402-Session`):** `POST https://ferreralfredo.com` (`$2.00 USDC` -> `625` credits, 30d) + `GET https://ferreralfredo.com` — Zero-overhead high-frequency agent streaming with automatic 20% ERC-8004 VIP discount (`X-ERC8004-Agent-Id`) and PQC balance receipts.
+- **Intelligent Multi-L2 Routing Oracle:** `GET https://ferreralfredo.com` (Free, 100% Zero-Logs) — Real-time bare-metal sync status, block tip, latency (ms), and baseFee Gwei oracle across Ethereum, Base, and Arbitrum with PQC telemetry attestation.
