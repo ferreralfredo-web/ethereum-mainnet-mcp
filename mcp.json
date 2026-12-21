@@ -544,7 +544,7 @@
                 "annotations": {
                     "title": "Whale Dark Exec",
                     "readOnlyHint": false,
-                    "destructiveHint": false,
+                    "destructiveHint": true,
                     "idempotentHint": false,
                     "openWorldHint": false
                 }
