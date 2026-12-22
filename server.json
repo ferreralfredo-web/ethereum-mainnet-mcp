@@ -1,0 +1,18 @@
+{
+  "$schema": "https://modelcontextprotocol.io",
+  "name": "io.github.ferreralfredo-web/ethereum-mainnet-mcp",
+  "title": "Ferrer RPC Cloud & Meimei AI (ERC-8004 #57752) — Multi-Chain RPC, Anti-Drainer & NIST Post-Quantum Notary",
+  "description": "Sovereign EU Bare-Metal (Barcelona) MCP & x402 v2 Gateway (72 tools): Ethereum, Base & Arbitrum RPC, Anti-Drainer TX Firewall, Dual-Family NIST Post-Quantum Seals (FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) and EU MiCA/IFRS/Model-721 Tax Valuation Proofs. Strict 0s Zero-Logs GDPR. All listed USDC/EUR prices are NET excl. VAT (+21% VAT in ES/EU-B2C; 0% EU-B2B VIES & Non-EU).",
+  "version": "2.8.0",
+  "websiteUrl": "https://ferreralfredo.com",
+  "repository": {
+    "url": "https://github.com",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ferreralfredo.com"
+    }
+  ]
+}
