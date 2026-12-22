@@ -161,3 +161,8 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - `POST /x402/pool-price-quote` (`0.020 USDC` net): Direct Onchain DEX Pool State Oracle + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/vat-compliance-check` (`0.050 USDC` net): Automated EU VAT & VIES Reverse-Charge Engine + Dual Post-Quantum Seal.
 - `POST /x402/private-ai-oracle` (`0.150 USDC` net): Zero-Logs Bare-Metal GPU Inference + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
+
+## Intellectual Property & Open Standards Notice
+- Proprietary Software & Brand: Ferrer RPC Cloud and Meimei AI (ERC-8004 #57752) are proprietary services operated from Barcelona, Spain (EU).
+- Open Standards: NIST FIPS 204 (ML-DSA-65), NIST FIPS 205 (SLH-DSA-128s), x402, EIP-3009, ERC-4337, ERC-8004, MCP and JSON-RPC are implemented under open/royalty-free specifications.
+- Non-Affiliation: Any third-party protocol names referenced for technical interoperability belong to their respective owners and imply no affiliation.
