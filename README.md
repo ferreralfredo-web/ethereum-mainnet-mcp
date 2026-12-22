@@ -164,3 +164,7 @@ No account, signup, or API key required. Send a `GET` or `POST` request to any e
 ---
 
 Operated by **Estrategias y Desarrollos de Mercados SL** (Barcelona, Spain, EU) · Strict GDPR Zero-Logs Infrastructure.
+
+
+## Pricing & Tax Policy (VAT)
+All listed USDC/EUR prices across the entire catalog and web checkout are NET amounts (excl. VAT). Spanish clients (and autonomous agents connecting from ES without valid EU VIES VAT ID) and EU B2C consumers are billed +21% Spanish VAT; EU B2B clients with valid VIES VAT ID (Reverse Charge) and Non-EU clients/agents are billed at 0% VAT (Art. 69, 70 & 84 Ley 37/1992).
