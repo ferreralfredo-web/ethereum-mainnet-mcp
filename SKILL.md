@@ -1,6 +1,6 @@
 ---
 name: ferrer-rpc-cloud-x402
-description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 57 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
+description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 83 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
 version: 2.8.0
 homepage: https://ferreralfredo.com
 metadata:
@@ -9,7 +9,7 @@ metadata:
     primaryEnv: "X402_PRIVATE_KEY"
 ---
 
-# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 64 x402 AI Tools
+# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 83 x402 v2 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
@@ -167,4 +167,19 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - Open Standards: NIST FIPS 204 (ML-DSA-65), NIST FIPS 205 (SLH-DSA-128s), x402, EIP-3009, ERC-4337, ERC-8004, MCP and JSON-RPC are implemented under open/royalty-free specifications.
 - Non-Affiliation: Any third-party protocol names referenced for technical interoperability belong to their respective owners and imply no affiliation.
 
-- `POST /x402/pqc-a4-certificate` (`195.00 USDC` net): Printable DIN A4 Post-Quantum Integrity & Timestamp Certificate (NIST FIPS 204 + 205 + RFC 3161 TSA) with 0s Zero-Logs. Portal: https://ferreralfredo.com
+- `POST /x402/pqc-a4-certificate` (`195.00 USDC` net): Printable DIN A4 Post-Quantum Integrity & Timestamp Certificate (NIST FIPS 204 + 205 + RFC 3161 TSA) with 0s Zero-Logs.
+## Newest x402 v2 Tools (#74-#83 · Base USDC eip155:8453)
+- `POST /x402/build-swap-tx` (`0.025 USDC` net): Non-custodial Uniswap/DEX swap transaction builder with calldata & slippage protection.
+- `POST /x402/dex-quote` (`0.020 USDC` net): Real-time on-chain DEX spot price & output estimation.
+- `POST /x402/llm-infer` (`0.025 USDC` net): Sovereign Zero-Logs bare-metal LLM inference (`qwen3:8b`).
+- `POST /x402/address-profile` (`0.025 USDC` net): Complete EVM address profiling (EOA/Contract, ETH & ERC-20 balances, nonce).
+- `POST /x402/aml-screen` (`0.035 USDC` net): Real-time OFAC SDN sanctions & wallet risk scoring.
+- `POST /x402/x402-auditor` (`0.150 USDC` net): Automated x402 v2 endpoint & PAYMENT-REQUIRED compliance auditor.
+- `POST /x402/cross-chain-arb` (`0.350 USDC` net): Multi-chain DEX spread & arbitrage scanner.
+- `POST /x402/due-diligence` (`0.950 USDC` net): Institutional token & contract due diligence report.
+- `POST /x402/webhook-30d` (`25.00 USDC` net): 30-day dedicated on-chain event webhook subscription.
+- `POST /x402/agent-cluster` (`99.00 USDC` net): Multi-agent autonomous execution cluster quota.
+
+## PQC Certification Portal & Revolut USDC Verification
+- Portal URL (11 Languages: es, en, ca, de, fr, pt, ru, sv, ja, ko, th): https://ferreralfredo.com
+- Revolut App / Base USDC Direct Verification: `POST /ai/verify-revolut-a4` (Treasury `0x7aFC67828b64021F4cfCd2f64e14d828c6659d84`, Base ChainID `8453`).
