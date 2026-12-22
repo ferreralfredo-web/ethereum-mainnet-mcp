@@ -678,7 +678,39 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "250000",
+      "maxAmountRequired": "50000",
+      "resource": "https://ferreralfredo.com/x402/pqc-dual-seal",
+      "description": "pqc-dual-seal",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.05 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "180000000",
       "resource": "https://ferreralfredo.com/x402/pqc-smart-sla",
       "description": "EU Bare-Metal Zero-Logs GDPR Service Level Agreement (SLA) attested with NIST FIPS 205 SLH-DSA & ETH block anchor",
       "mimeType": "application/json",
@@ -696,7 +728,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.25 USDC",
+        "priceDisplay": "180.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -710,7 +742,7 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "150000",
+      "maxAmountRequired": "120000000",
       "resource": "https://ferreralfredo.com/x402/pqc-cosign",
       "description": "Multi-agent AI-to-AI escrow & compliance co-signature attested with NIST FIPS 205 SLH-DSA & Base/ETH block anchor",
       "mimeType": "application/json",
@@ -728,7 +760,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.15 USDC",
+        "priceDisplay": "120.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -742,7 +774,7 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "100000",
+      "maxAmountRequired": "75000000",
       "resource": "https://ferreralfredo.com/x402/pqc-rpc-proof",
       "description": "Quantum-signed on-chain RPC read proof (Ethereum/Base/Arbitrum) attested with NIST FIPS 205 SLH-DSA",
       "mimeType": "application/json",
@@ -760,7 +792,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.10 USDC",
+        "priceDisplay": "75.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -806,7 +838,7 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "80000",
+      "maxAmountRequired": "60000000",
       "resource": "https://ferreralfredo.com/x402/pqc-notarize",
       "description": "Hybrid Classical + Post-Quantum (NIST FIPS 205 SLH-DSA) cryptographic notarization by Meimei",
       "mimeType": "application/json",
@@ -824,7 +856,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.08 USDC",
+        "priceDisplay": "60.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1126,7 +1158,7 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "550000000",
+      "maxAmountRequired": "1500000000",
       "resource": "https://ferreralfredo.com/x402/otc-desk-pass",
       "description": "Institutional OTC Desk 30-Day Pass (Unlimited Desk Routing + Priority EU Bare-Metal Execution)",
       "mimeType": "application/json",
@@ -1144,7 +1176,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "550.00 USDC",
+        "priceDisplay": "1500.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1158,7 +1190,7 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "4500000",
+      "maxAmountRequired": "350000000",
       "resource": "https://ferreralfredo.com/x402/tax-valuation-proof",
       "description": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle",
       "mimeType": "application/json",
@@ -1176,7 +1208,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "4.50 USDC",
+        "priceDisplay": "350.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",
