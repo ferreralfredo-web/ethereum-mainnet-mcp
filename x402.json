@@ -678,7 +678,7 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
-      "maxAmountRequired": "50000",
+      "maxAmountRequired": "250000000",
       "resource": "https://ferreralfredo.com/x402/pqc-dual-seal",
       "description": "pqc-dual-seal",
       "mimeType": "application/json",
@@ -696,7 +696,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.05 USDC",
+        "priceDisplay": "250.00 USDC",
         "supportedChains": [
           "ethereum",
           "arbitrum",

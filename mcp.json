@@ -287,7 +287,7 @@
     },
     {
       "name": "x402_pqc_dual_seal",
-      "description": "Issue an institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s) with eIDAS/GDPR zero-retention notice. Cost: 250.00 USDC via HTTP 402. Cost: 0.01 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-dual-seal.",
+      "description": "Issue an institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s) with eIDAS/GDPR zero-retention notice. Cost: 250.00 USDC via HTTP 402. Cost: 250.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-dual-seal.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
