@@ -263,6 +263,38 @@
       "network": "base",
       "chainId": 8453,
       "maxAmountRequired": "25000",
+      "resource": "https://ferreralfredo.com/x402/wallet-profiler",
+      "description": "Nansen-Style Instant EVM Wallet Profiler (EOA vs Smart Contract detection, native balance, nonce activity & Sybil/fresh-wallet risk scoring) with 0s Zero-Logs",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.025 USDC (excl. VAT; +21% VAT in ES)",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "25000",
       "resource": "https://ferreralfredo.com/x402/decoded-tx-explain",
       "description": "QuickNode Enriched Data API: Human & AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Event Count) with 0s Zero-Logs",
       "mimeType": "application/json",
