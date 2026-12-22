@@ -24,7 +24,7 @@ def handle_rpc(body, headers, exec_fn):
     rid, method, params = body.get("id"), body.get("method",""), body.get("params") or {}
     if method == "initialize": return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"ferrer-rpc-cloud-mcp","version":"2.8.0"}}}
     if method in ("notifications/initialized","ping"): return 200, {"jsonrpc":"2.0","id":rid,"result":{}}
-    if method == "tools/list": return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{k:v for k,v in t.items() if k not in ("svc","net")} for t in MCP_TOOLS if t["svc"] in ("evm-rpc", "simulate", "wallet-risk-report", "verify-settlement", "ens", "decode", "mev", "ai-compute-lab", "pqc-wrap", "pqc-rpc-proof", "pqc-notarize", "pqc-smart-sla", "tax-valuation-proof", "whale-dark-exec", "swarm-broker", "pass-100")]}}
+    if method == "tools/list": return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{k:v for k,v in t.items() if k not in ("svc","net")} for t in MCP_TOOLS if t["svc"] in ("evm-rpc", "simulate", "wallet-risk-report", "verify-settlement", "ens", "decode", "mev", "ai-compute-lab", "pqc-wrap", "pqc-rpc-proof", "pqc-notarize", "pqc-dual-seal", "pqc-smart-sla", "tax-valuation-proof", "whale-dark-exec", "swarm-broker", "pass-100")]}}
     if method != "tools/call": return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":f"Method not found: {method}"}}
     tname, args = params.get("name",""), params.get("arguments") or {}
     if tname not in TOOL_MAP: return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":f"Unknown tool: {tname}"}}
