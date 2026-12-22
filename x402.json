@@ -262,6 +262,38 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
+      "maxAmountRequired": "150000",
+      "resource": "https://ferreralfredo.com/x402/private-ai-oracle",
+      "description": "Venice-Style Zero-Data-Retention Private LLM Inference on EU Bare-Metal GPU signed with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.150 USDC (excl. VAT; +21% VAT in ES)",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
       "maxAmountRequired": "50000",
       "resource": "https://ferreralfredo.com/x402/vat-compliance-check",
       "description": "OneSource-Style EU Indirect Tax & VAT Compliance Engine (ES +21% VAT vs EU-B2B VIES Reverse-Charge 0% vs Non-EU 0%) signed with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) & 0s Zero-Logs",
