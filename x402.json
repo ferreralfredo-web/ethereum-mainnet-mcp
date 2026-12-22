@@ -24,7 +24,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.004 USDC",
+        "priceDisplay": "0.004 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -56,7 +56,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.008 USDC",
+        "priceDisplay": "0.008 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -88,7 +88,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.010 USDC",
+        "priceDisplay": "0.010 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -120,7 +120,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.012 USDC",
+        "priceDisplay": "0.012 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -152,7 +152,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.015 USDC",
+        "priceDisplay": "0.015 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -184,7 +184,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.020 USDC",
+        "priceDisplay": "0.020 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -216,7 +216,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.020 USDC",
+        "priceDisplay": "0.020 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -248,7 +248,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.020 USDC",
+        "priceDisplay": "0.020 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -280,7 +280,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.025 USDC",
+        "priceDisplay": "0.025 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -312,7 +312,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.025 USDC",
+        "priceDisplay": "0.025 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -344,7 +344,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.028 USDC",
+        "priceDisplay": "0.028 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -376,7 +376,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.030 USDC",
+        "priceDisplay": "0.030 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -408,7 +408,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.030 USDC",
+        "priceDisplay": "0.030 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -440,7 +440,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.035 USDC",
+        "priceDisplay": "0.035 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -472,7 +472,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.040 USDC",
+        "priceDisplay": "0.040 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -504,7 +504,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.045 USDC",
+        "priceDisplay": "0.045 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -536,7 +536,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.045 USDC",
+        "priceDisplay": "0.045 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -568,7 +568,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.050 USDC",
+        "priceDisplay": "0.050 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -600,7 +600,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.065 USDC",
+        "priceDisplay": "0.065 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -632,7 +632,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.080 USDC",
+        "priceDisplay": "0.080 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -664,7 +664,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.085 USDC",
+        "priceDisplay": "0.085 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -696,7 +696,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "250.00 USDC",
+        "priceDisplay": "250.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -728,7 +728,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "180.00 USDC",
+        "priceDisplay": "180.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -760,7 +760,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "120.00 USDC",
+        "priceDisplay": "120.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -792,7 +792,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "75.00 USDC",
+        "priceDisplay": "75.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -824,7 +824,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.12 USDC",
+        "priceDisplay": "0.12 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -856,7 +856,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "60.00 USDC",
+        "priceDisplay": "60.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -888,7 +888,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.05 USDC",
+        "priceDisplay": "0.05 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -920,7 +920,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.35 USDC",
+        "priceDisplay": "0.35 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -952,7 +952,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.12 USDC",
+        "priceDisplay": "0.12 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -984,7 +984,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.150 USDC",
+        "priceDisplay": "0.150 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1016,7 +1016,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.150 USDC",
+        "priceDisplay": "0.150 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1048,7 +1048,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.005 USDC",
+        "priceDisplay": "0.005 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1080,7 +1080,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.10 USDC",
+        "priceDisplay": "0.10 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1112,7 +1112,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "1.50 USDC",
+        "priceDisplay": "1.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1144,7 +1144,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "6.50 USDC",
+        "priceDisplay": "6.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1176,7 +1176,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "1500.00 USDC",
+        "priceDisplay": "1500.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1208,7 +1208,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "350.00 USDC",
+        "priceDisplay": "350.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1240,7 +1240,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.55 USDC",
+        "priceDisplay": "0.55 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1272,7 +1272,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.28 USDC",
+        "priceDisplay": "0.28 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1304,7 +1304,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.12 USDC",
+        "priceDisplay": "0.12 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1336,7 +1336,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.10 USDC",
+        "priceDisplay": "0.10 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1368,7 +1368,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "1.00 USDC",
+        "priceDisplay": "1.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1400,7 +1400,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "1.80 USDC",
+        "priceDisplay": "1.80 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1432,7 +1432,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "2.00 USDC",
+        "priceDisplay": "2.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1464,7 +1464,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "1.50 USDC",
+        "priceDisplay": "1.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1496,7 +1496,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "2.50 USDC",
+        "priceDisplay": "2.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1528,7 +1528,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "6.50 USDC",
+        "priceDisplay": "6.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1560,7 +1560,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.0666 USDC",
+        "priceDisplay": "0.0666 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1592,7 +1592,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.30 USDC",
+        "priceDisplay": "0.30 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1624,7 +1624,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.35 USDC",
+        "priceDisplay": "0.35 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1656,7 +1656,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.35 USDC",
+        "priceDisplay": "0.35 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1688,7 +1688,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "1.50 USDC",
+        "priceDisplay": "1.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1720,7 +1720,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "2.00 USDC",
+        "priceDisplay": "2.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1752,7 +1752,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.045 USDC",
+        "priceDisplay": "0.045 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1784,7 +1784,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.060 USDC",
+        "priceDisplay": "0.060 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1816,7 +1816,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.50 USDC",
+        "priceDisplay": "0.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1848,7 +1848,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.055 USDC",
+        "priceDisplay": "0.055 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1880,7 +1880,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.035 USDC",
+        "priceDisplay": "0.035 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1912,7 +1912,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "3.50 USDC",
+        "priceDisplay": "3.50 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1944,7 +1944,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "15.00 USDC",
+        "priceDisplay": "15.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -1976,7 +1976,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.008 USDC",
+        "priceDisplay": "0.008 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2008,7 +2008,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.025 USDC",
+        "priceDisplay": "0.025 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2040,7 +2040,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.020 USDC",
+        "priceDisplay": "0.020 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2072,7 +2072,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.025 USDC",
+        "priceDisplay": "0.025 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2104,7 +2104,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.025 USDC",
+        "priceDisplay": "0.025 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2136,7 +2136,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.035 USDC",
+        "priceDisplay": "0.035 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2168,7 +2168,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.15 USDC",
+        "priceDisplay": "0.15 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2200,7 +2200,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.35 USDC",
+        "priceDisplay": "0.35 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2232,7 +2232,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "0.95 USDC",
+        "priceDisplay": "0.95 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2264,7 +2264,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "25.00 USDC",
+        "priceDisplay": "25.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
@@ -2296,7 +2296,7 @@
         "name": "USD Coin",
         "version": "2",
         "decimals": 6,
-        "priceDisplay": "99.00 USDC",
+        "priceDisplay": "99.00 USDC (excl. VAT; +21% VAT in ES)",
         "supportedChains": [
           "ethereum",
           "arbitrum",
