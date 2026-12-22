@@ -150,3 +150,9 @@
 
 ## Pricing & VAT Policy
 - All listed USDC/EUR prices across the entire catalog and web checkout are NET amounts (excl. VAT). Spanish clients (and autonomous agents connecting from ES without valid EU VIES VAT ID) and EU B2C consumers are billed +21% Spanish VAT; EU B2B clients with valid VIES VAT ID (Reverse Charge) and Non-EU clients/agents are billed at 0% VAT (Art. 69, 70 & 84 Ley 37/1992).
+
+## Latest x402 v2 Tools (76 Total Active · Net USDC Prices excl. VAT)
+- `POST /x402/ai-decision-receipt` (`0.25 USDC` net): EU AI Act Art. 12 & 58 Autonomous Agent Decision Receipt with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs.
+- `POST /x402/proof-of-solvency-pqc` (`150.00 USDC` net): Institutional On-Chain Proof of Reserves & Solvency Certificate verified at exact block height with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
+- `POST /x402/asset-transfers` (`0.030 USDC` net): Alchemy-Compatible Asset Transfers History API (ERC-20 incoming/outgoing transfer logs across ETH, Base, Arbitrum, Optimism & Polygon).
+- `POST /x402/erc4337-userop-sim` (`0.035 USDC` net): ERC-4337 Account Abstraction UserOperation Simulator & Paymaster Safety Auditor (EntryPoint v0.6/v0.7 for Smart Wallets & AI Agents).
