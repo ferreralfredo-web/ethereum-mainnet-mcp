@@ -680,7 +680,7 @@
       "chainId": 8453,
       "maxAmountRequired": "250000000",
       "resource": "https://ferreralfredo.com/x402/pqc-dual-seal",
-      "description": "pqc-dual-seal",
+      "description": "Institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s) with ETH block anchor & 0s Zero-Retention",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
