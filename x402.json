@@ -1670,6 +1670,198 @@
       "scheme": "exact",
       "network": "base",
       "chainId": 8453,
+      "maxAmountRequired": "2000000",
+      "resource": "https://ferreralfredo.com/x402/session-open",
+      "description": "Open x402 v2 metered up-to streaming session (625 credits, 30d, X-X402-Session)",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "2.00 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "45000",
+      "resource": "https://ferreralfredo.com/x402/safe-intent",
+      "description": "Pre-sign EVM transaction guardrail with anti-drainer analysis and NIST FIPS 205 SLH-DSA verdict",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.045 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "60000",
+      "resource": "https://ferreralfredo.com/x402/rfq",
+      "description": "Zero-mempool bare-metal DeFi intent RFQ solver with PQC-signed execution quote",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.060 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "500000",
+      "resource": "https://ferreralfredo.com/x402/proof-of-solvency",
+      "description": "MiCA/IFRS multi-asset on-chain treasury proof of solvency with Merkle root and NIST FIPS 205 attestation",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.50 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "55000",
+      "resource": "https://ferreralfredo.com/x402/mev-shield-sim",
+      "description": "Pending-block MEV sandwich risk analyzer and optimal priority fee shield with PQC signature",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.055 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
+      "maxAmountRequired": "35000",
+      "resource": "https://ferreralfredo.com/x402/sig-auditor",
+      "description": "Pre-sign EIP-712 / Permit2 off-chain signature phishing and allowance auditor with PQC verdict",
+      "mimeType": "application/json",
+      "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        }
+      },
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "decimals": 6,
+        "priceDisplay": "0.035 USDC",
+        "supportedChains": [
+          "ethereum",
+          "arbitrum",
+          "base",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "chainId": 8453,
       "maxAmountRequired": "3500000",
       "resource": "https://ferreralfredo.com/x402/pack",
       "description": "24h Unified Multi-Chain API Key (ETH + ARB + BASE)",
