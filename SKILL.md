@@ -181,5 +181,6 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - `POST /x402/agent-cluster` (`99.00 USDC` net): Multi-agent autonomous execution cluster quota.
 
 ## PQC Certification Portal & Revolut USDC Verification
-- Portal URL (11 Languages: es, en, ca, de, fr, pt, ru, sv, ja, ko, th): https://ferreralfredo.com
+- Portal URL (11 Languages: es, en, ca, de, fr, pt, ru, sv, ja, ko, th): https://ferreralfredo.com/ai/certify
+
 - Revolut App / Base USDC Direct Verification: `POST /ai/verify-revolut-a4` (Treasury `0x7aFC67828b64021F4cfCd2f64e14d828c6659d84`, Base ChainID `8453`).
