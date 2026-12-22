@@ -308,7 +308,7 @@
   ],
   "aiNativeManifest": "https://ferreralfredo.com/ai.json",
   "aiInterfaceUrl": "https://ferreralfredo.com/ai/",
-  "protocolVersion": "0.2.1",
+  "protocolVersion": "2.0",
   "a2a": {
     "endpoint": "https://ferreralfredo.com",
     "protocol": "jsonrpc-2.0",
@@ -338,5 +338,24 @@
     "liveOnchainInspection": true,
     "postQuantumSignatures": true,
     "mcpToolsCount": 64
+  },
+  "supportedMethods": [
+    "message/send",
+    "tasks/send",
+    "swarm/handshake"
+  ],
+  "pricingPolicy": "All listed USDC/EUR prices are NET excl. VAT (+21% VAT in ES/EU-B2C; 0% EU-B2B VIES & Non-EU)",
+  "b2bVolumeDiscounts": {
+    "10_to_49_units": "10%",
+    "50_plus_units": "20%",
+    "erc8004_vip_combined_cap": "30%"
+  },
+  "postQuantumVerification": {
+    "algorithms": [
+      "NIST-FIPS-204-ML-DSA-65",
+      "NIST-FIPS-205-SLH-DSA-128s"
+    ],
+    "publicKeysUrl": "https://ferreralfredo.com/ai/status?keys=1",
+    "freeVerifyEndpoint": "https://ferreralfredo.com/ai/ask"
   }
 }
