@@ -96,10 +96,10 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 ## Institutional Whale & Broker Execution Desk (x402 v2 / EIP-3009 · MiCA Best-Execution)
 - **POST `/x402/institutional-desk` (`1.50 USDC`):** Tier-1 Smart Order Router — Live Uniswap V3 liquidity split (ETH/ARB/Base) + pending mempool sandwich radar + ready-to-sign SwapRouter02 calldata + MiCA `secp256k1` proof.
 - **POST `/x402/whale-dark-exec` (`6.50 USDC`):** Tier-2 Whale Dark Execution — Liquidity split + `eth_call` pre-sign simulation + private zero-logs Anti-MEV broadcast + MiCA Art. 78 `secp256k1` certificate.
-- **POST `/x402/otc-desk-pass` (`550.00 USDC`):** Tier-3 Broker & OTC Desk 30-Day Pass — Dedicated 300 RPS tri-chain API key + IP Whitelisting + 500 Desk x402 credits.
+- **POST `/x402/otc-desk-pass` (`1500.00 USDC` net):** Tier-3 Broker & OTC Desk 30-Day Pass — Dedicated 300 RPS tri-chain API key + IP Whitelisting + 500 Desk x402 credits.
 
 ## Institutional EU DAC8/MiCA Compliance & Smart Contract Certification (x402 v2 / EIP-3009)
-- **POST `/x402/tax-valuation-proof` (`4.50 USDC`):** Owner-authorized 5-chain (ETH/ARB/Base/OP/Polygon) DAC8/MiCA & DeFi (Aave V3/Lido/RocketPool) tax audit dossier supporting MetaMask/Ledger (EIP-191), Safe Multisig (EIP-1271) & Exchange/Bank micro-TX proofs + `secp256k1` `ecrecover` seal.
+- **POST `/x402/tax-valuation-proof` (`350.00 USDC` net):** Owner-authorized 5-chain (ETH/ARB/Base/OP/Polygon) DAC8/MiCA & DeFi (Aave V3/Lido/RocketPool) tax audit dossier supporting MetaMask/Ledger (EIP-191), Safe Multisig (EIP-1271) & Exchange/Bank micro-TX proofs + `secp256k1` `ecrecover` seal.
 - **POST `/x402/ai-compute-lab-ultra` (`0.55 USDC`):** Ultra Air-Gapped Python 3.11 Quant Lab (Up to 18s, 2.0 CPUs, 1GB RAM, 1MB Data, Optional 24h Zero-PII Attestation & `secp256k1` Receipt).
 - **POST `/x402/ai-compute-lab-pro` (`0.28 USDC`):** Pro Air-Gapped Python 3.11 Quant Lab (Up to 12s, 1.5 CPUs, 768MB RAM, 512KB Data, Optional 24h Zero-PII Attestation & `secp256k1` Receipt).
 - **POST `/x402/ai-compute-lab` (`0.12 USDC`):** Ephemeral Air-Gapped Python 3.11 Compute Sandbox (`--network=none`, Read-Only, JSON Data Injection & `secp256k1` Verifiable Compute Receipt).
