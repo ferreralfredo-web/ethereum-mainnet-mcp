@@ -151,13 +151,13 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 ## Latest x402 v2 Tools (82 Total Active · Net USDC Prices excl. VAT)
 - `POST /x402/ai-decision-receipt` (`0.25 USDC` net): EU AI Act Art. 12 & 58 Autonomous Agent Decision Receipt with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs.
 - `POST /x402/proof-of-solvency-pqc` (`150.00 USDC` net): Institutional On-Chain Proof of Reserves & Solvency Certificate verified at exact block height with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
-- `POST /x402/asset-transfers` (`0.030 USDC` net): Alchemy-Compatible Asset Transfers History API (ERC-20 incoming/outgoing transfer logs across ETH, Base, Arbitrum, Optimism & Polygon).
+- `POST /x402/asset-transfers` (`0.030 USDC` net): Standard EVM Asset Transfers History API (ERC-20 incoming/outgoing transfer logs across ETH, Base, Arbitrum, Optimism & Polygon).
 - `POST /x402/erc4337-userop-sim` (`0.035 USDC` net): ERC-4337 Account Abstraction UserOperation Simulator & Paymaster Safety Auditor (EntryPoint v0.6/v0.7 for Smart Wallets & AI Agents).
-- `POST /x402/fast-tx-broadcast` (`0.040 USDC` net): Low-Latency Bare-Metal Priority Transaction Broadcast (Chainstack Warp / QuickNode Priority style) with 0s Zero-Logs.
-- `POST /x402/decoded-tx-explain` (`0.025 USDC` net): QuickNode Enriched Data API: AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Events).
+- `POST /x402/fast-tx-broadcast` (`0.040 USDC` net): Low-Latency Bare-Metal Priority Transaction Broadcast (Bare-Metal Direct P2P Priority Routing) with 0s Zero-Logs.
+- `POST /x402/decoded-tx-explain` (`0.025 USDC` net): Enriched EVM Data API: AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Events).
 
 ## Dual-PQC Ecosystem APIs (82 Total Active · Net USDC Prices excl. VAT)
-- `POST /x402/wallet-profiler` (`0.025 USDC` net): Nansen-Style Instant EVM Wallet Profiler + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
-- `POST /x402/pool-price-quote` (`0.020 USDC` net): CoinGecko Onchain DEX Pool State Oracle + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
-- `POST /x402/vat-compliance-check` (`0.050 USDC` net): OneSource-Style EU VAT & VIES Reverse-Charge Engine + Dual Post-Quantum Seal.
-- `POST /x402/private-ai-oracle` (`0.150 USDC` net): Venice-Style Zero-Logs GPU Inference + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
+- `POST /x402/wallet-profiler` (`0.025 USDC` net): Instant Bare-Metal EVM Wallet Profiler + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
+- `POST /x402/pool-price-quote` (`0.020 USDC` net): Direct Onchain DEX Pool State Oracle + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
+- `POST /x402/vat-compliance-check` (`0.050 USDC` net): Automated EU VAT & VIES Reverse-Charge Engine + Dual Post-Quantum Seal.
+- `POST /x402/private-ai-oracle` (`0.150 USDC` net): Zero-Logs Bare-Metal GPU Inference + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).

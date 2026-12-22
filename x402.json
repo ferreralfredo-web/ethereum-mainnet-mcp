@@ -264,7 +264,7 @@
       "chainId": 8453,
       "maxAmountRequired": "150000",
       "resource": "https://ferreralfredo.com/x402/private-ai-oracle",
-      "description": "Venice-Style Zero-Data-Retention Private LLM Inference on EU Bare-Metal GPU signed with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs",
+      "description": "Zero-Data-Retention Private LLM Inference on EU Bare-Metal GPU signed with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -296,7 +296,7 @@
       "chainId": 8453,
       "maxAmountRequired": "50000",
       "resource": "https://ferreralfredo.com/x402/vat-compliance-check",
-      "description": "OneSource-Style EU Indirect Tax & VAT Compliance Engine (ES +21% VAT vs EU-B2B VIES Reverse-Charge 0% vs Non-EU 0%) signed with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) & 0s Zero-Logs",
+      "description": "Automated EU Indirect Tax & VAT Compliance Engine (ES +21% VAT vs EU-B2B VIES Reverse-Charge 0% vs Non-EU 0%) signed with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) & 0s Zero-Logs",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -328,7 +328,7 @@
       "chainId": 8453,
       "maxAmountRequired": "20000",
       "resource": "https://ferreralfredo.com/x402/pool-price-quote",
-      "description": "CoinGecko Onchain DEX Oracle: Direct Bare-Metal Pool State & Price Reader (Uniswap V3 slot0 / V2 getReserves) signed with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) & 0s Zero-Logs",
+      "description": "Direct Onchain DEX Liquidity Oracle: Direct Bare-Metal Pool State & Price Reader (Uniswap V3 slot0 / V2 getReserves) signed with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) & 0s Zero-Logs",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -360,7 +360,7 @@
       "chainId": 8453,
       "maxAmountRequired": "25000",
       "resource": "https://ferreralfredo.com/x402/wallet-profiler",
-      "description": "Nansen-Style Instant EVM Wallet Profiler (EOA vs Smart Contract detection, native balance, nonce activity & Sybil/fresh-wallet risk scoring) with 0s Zero-Logs",
+      "description": "Instant Bare-Metal EVM Wallet Profiler (EOA vs Smart Contract detection, native balance, nonce activity & Sybil/fresh-wallet risk scoring) with 0s Zero-Logs",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -392,7 +392,7 @@
       "chainId": 8453,
       "maxAmountRequired": "25000",
       "resource": "https://ferreralfredo.com/x402/decoded-tx-explain",
-      "description": "QuickNode Enriched Data API: Human & AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Event Count) with 0s Zero-Logs",
+      "description": "Enriched EVM Data API: Human & AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Event Count) with 0s Zero-Logs",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -424,7 +424,7 @@
       "chainId": 8453,
       "maxAmountRequired": "40000",
       "resource": "https://ferreralfredo.com/x402/fast-tx-broadcast",
-      "description": "Low-Latency Bare-Metal Priority Transaction Broadcast (Chainstack Warp / QuickNode Priority style) with pre-flight validation & 0s Zero-Logs across ETH, Base, ARB, OP & Polygon",
+      "description": "Low-Latency Bare-Metal Priority Transaction Broadcast (Bare-Metal Direct P2P Priority Routing) with pre-flight validation & 0s Zero-Logs across ETH, Base, ARB, OP & Polygon",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -488,7 +488,7 @@
       "chainId": 8453,
       "maxAmountRequired": "30000",
       "resource": "https://ferreralfredo.com/x402/asset-transfers",
-      "description": "Alchemy-Compatible Asset Transfers History API (ERC-20 Incoming/Outgoing Transfer Logs Scanner across ETH, Base, Arbitrum, Optimism & Polygon with 0s Zero-Logs)",
+      "description": "Standard EVM Asset Transfers History API (ERC-20 Incoming/Outgoing Transfer Logs Scanner across ETH, Base, Arbitrum, Optimism & Polygon with 0s Zero-Logs)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
