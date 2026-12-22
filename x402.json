@@ -1192,7 +1192,7 @@
       "chainId": 8453,
       "maxAmountRequired": "350000000",
       "resource": "https://ferreralfredo.com/x402/tax-valuation-proof",
-      "description": "EU MiCA / IFRS Crypto Tax & Historical Block Valuation Proof signed by secp256k1 Oracle",
+      "description": "EU MiCA / IFRS / Model-721 Crypto Tax Valuation Proof with Triple Signature (secp256k1 + NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
