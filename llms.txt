@@ -12,6 +12,8 @@
 
 - **Flagship Dual-Family NIST Post-Quantum Seal (`POST /x402/pqc-dual-seal` · `250.00 USDC` net):** NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s, ETH block anchor, 0s Zero-Retention.
 
+- **Flagship Dual-Family NIST Post-Quantum Seal (`POST /x402/pqc-dual-seal` · `250.00 USDC` net):** NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s, ETH block anchor, 0s Zero-Retention.
+
 ## 1. Autonomous Pay-Per-Request Endpoints for AI Agents (HTTP 402 · Base USDC)
 - Payment Network: Base Mainnet (`eip155:8453`)
 - Asset: USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
