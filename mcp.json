@@ -287,7 +287,7 @@
     },
     {
       "name": "x402_pqc_smart_sla",
-      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 0.25 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-smart-sla.",
+      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-smart-sla.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -344,7 +344,7 @@
     },
     {
       "name": "x402_pqc_rpc_proof",
-      "description": "Execute a read-only JSON-RPC state query and wrap the block number and result in a NIST FIPS 205 SLH-DSA cryptographic signature. Use when verifiable state provenance is required. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only JSON-RPC state query and wrap the block number and result in a NIST FIPS 205 SLH-DSA cryptographic signature. Use when verifiable state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -448,7 +448,7 @@
     },
     {
       "name": "x402_pqc_notarize",
-      "description": "Compute a SHA-256 digest of a submitted payload or document hash and sign a timestamped attestation using NIST FIPS 205 SLH-DSA anchored to Ethereum. Use for tamper-evident data notarization. Cost: 0.08 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-notarize.",
+      "description": "Compute a SHA-256 digest of a submitted payload or document hash and sign a timestamped attestation using NIST FIPS 205 SLH-DSA anchored to Ethereum. Use for tamper-evident data notarization. Cost: 60.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-notarize.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -548,7 +548,7 @@
     },
     {
       "name": "x402_tax_valuation_proof",
-      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 4.50 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via tax-valuation-proof.",
+      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 350.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via tax-valuation-proof.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
