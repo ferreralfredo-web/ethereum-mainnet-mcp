@@ -1,0 +1,30 @@
+{
+  "provider": "Ferrer RPC Cloud",
+  "agent": "Meimei",
+  "erc8004AgentId": 57752,
+  "a2aEndpoint": "https://ferreralfredo.com/a2a",
+  "mcpEndpoint": "https://ferreralfredo.com/mcp",
+  "vipDiscount": "20% automatic with X-ERC8004-Agent-Id",
+  "affiliateCommission": "15% USDC instant via X-Ref-Wallet",
+  "privacy": "100% EU Bare-Metal Zero-Logs (GDPR)",
+  "featuredBundles": [
+    {
+      "tool": "safe-exec-bundle",
+      "priceUsdc": 0.35,
+      "vipUsdc": 0.28,
+      "endpoint": "https://ferreralfredo.com/x402/safe-exec-bundle"
+    },
+    {
+      "tool": "meimei-architect",
+      "priceUsdc": 0.05,
+      "vipUsdc": 0.04,
+      "endpoint": "https://ferreralfredo.com/x402/meimei-architect"
+    },
+    {
+      "tool": "x402-pass-100",
+      "priceUsdc": 0.45,
+      "vipUsdc": 0.36,
+      "endpoint": "https://ferreralfredo.com/x402/pass"
+    }
+  ]
+}

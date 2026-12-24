@@ -1,0 +1,54 @@
+{
+  "type": "https://ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Meimei · Ferrer RPC Cloud",
+  "description": "Sovereign EU Bare-Metal RPC, Anti-Drainer Firewall & Dual-Family NIST Post-Quantum Attestation Node (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s). Flagship endpoints: pqc-dual-seal ($250 net USDC, 0s Zero-Retention) & tax-valuation-proof ($350 net USDC). All listed USDC/EUR prices are NET amounts (excl. VAT; +21% VAT in ES/EU-B2C; 0% VAT EU-B2B VIES & Non-EU).",
+  "image": "https://ferreralfredo.com/ai/",
+  "services": [
+    {
+      "name": "MCP",
+      "endpoint": "https://ferreralfredo.com/mcp",
+      "version": "2025-06-18"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://ferreralfredo.com/.well-known/agent-card.json",
+      "version": "0.3.0"
+    },
+    {
+      "name": "x402",
+      "endpoint": "https://ferreralfredo.com/.well-known/x402.json",
+      "version": "2.0"
+    },
+    {
+      "name": "web",
+      "endpoint": "https://ferreralfredo.com/"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 57752,
+      "agentRegistry": "eip155:1:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": [
+    "crypto-economic",
+    "reputation"
+  ],
+  "operator": {
+    "entity": "Estrategias y Desarrollos de Mercados SL",
+    "vat": "ESB67486316",
+    "jurisdiction": "Barcelona, EU",
+    "zeroLogsGdpr": true
+  },
+  "capabilities": [
+    "NIST-FIPS-204-ML-DSA-65",
+    "NIST-FIPS-205-SLH-DSA-128s",
+    "pqc-dual-seal",
+    "tax-valuation-proof",
+    "x402-v2-eip3009",
+    "eu-zero-logs-gdpr"
+  ],
+  "pricingPolicy": "All listed USDC/EUR prices are NET amounts (excl. VAT; +21% VAT in ES/EU-B2C; 0% VAT EU-B2B VIES & Non-EU)."
+}

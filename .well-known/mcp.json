@@ -1,0 +1,918 @@
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "tools": [
+            {
+                "name": "x402_evm_rpc",
+                "description": "Execute any raw Ethereum JSON-RPC method (eth_blockNumber, eth_call, eth_getLogs) on ethereum, arbitrum, base, optimism, or polygon. Use for low-level RPC calls not covered by specialized tools. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via evm-rpc.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "network": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "method": {
+                            "type": "string",
+                            "default": "eth_blockNumber",
+                            "examples": [
+                                "eth_blockNumber",
+                                "eth_getBalance"
+                            ],
+                            "description": "Standard Ethereum JSON-RPC method"
+                        },
+                        "params": {
+                            "type": "array",
+                            "default": [],
+                            "description": "JSON-RPC positional parameters"
+                        },
+                        "id": {
+                            "type": "integer",
+                            "default": 1,
+                            "description": "JSON-RPC request ID"
+                        }
+                    },
+                    "required": [
+                        "method"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Evm Rpc",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_ens",
+                "description": "Resolve a forward ENS domain (e.g., vitalik.eth) to its 0x Ethereum address or reverse-resolve a 0x address to its primary ENS name, returning resolver metadata and expiry status. Use for ENS lookups; do not use for token balances. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via ens.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "name": {
+                            "type": "string",
+                            "examples": [
+                                "vitalik.eth"
+                            ],
+                            "description": "ENS domain name or 0x address"
+                        }
+                    },
+                    "required": [
+                        "name"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Ens",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_decode",
+                "description": "Decode hex-encoded EVM transaction calldata (0x...) into function signature and typed arguments. Use for raw hex calldata; use x402_ai_explain_tx for a mined txHash. Cost: 0.015 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via decode.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "data": {
+                            "type": "string",
+                            "examples": [
+                                "0xa9059cbb000000000000000000000000d8da6bf26964af9d7eed9e03e53415d37aa96045"
+                            ],
+                            "description": "Hex-encoded EVM calldata (0x...)"
+                        }
+                    },
+                    "required": [
+                        "data"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Decode",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_simulate",
+                "description": "Dry-run an unsigned transaction via eth_call without broadcasting to verify willSucceed, gasUsed, and revertReason. Use for pure execution check; use x402_guard_tx for risk warnings or x402_trace for internal call frames. Cost: 0.028 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via simulate.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "from": {
+                            "type": "string",
+                            "pattern": "^0x[a-fA-F0-9]{40}$",
+                            "examples": [
+                                "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                            ],
+                            "description": "0x-prefixed 42-character EVM address"
+                        },
+                        "to": {
+                            "type": "string",
+                            "pattern": "^0x[a-fA-F0-9]{40}$",
+                            "examples": [
+                                "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                            ],
+                            "description": "0x-prefixed 42-character EVM address"
+                        },
+                        "data": {
+                            "type": "string",
+                            "default": "0x",
+                            "description": "Calldata hex"
+                        },
+                        "value": {
+                            "type": "string",
+                            "default": "0x0",
+                            "description": "Value in Wei hex"
+                        }
+                    },
+                    "required": [
+                        "to"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Simulate",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_mev",
+                "description": "Analyze current block MEV activity, priority fee spikes, and sandwich risk before submitting DEX swaps. Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via mev.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        }
+                    }
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Mev",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_pqc_smart_sla",
+                "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 0.25 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-smart-sla.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "subscriberId": {
+                            "type": "string",
+                            "examples": [
+                                "erc8004:90124"
+                            ],
+                            "description": "Subscriber agent or organization ID"
+                        },
+                        "tier": {
+                            "type": "string",
+                            "enum": [
+                                "standard",
+                                "pro",
+                                "enterprise"
+                            ],
+                            "default": "pro",
+                            "description": "EU Bare-Metal SLA tier"
+                        },
+                        "days": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 1,
+                            "maximum": 365,
+                            "description": "SLA duration in days"
+                        }
+                    },
+                    "required": [
+                        "subscriberId"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Pqc Smart Sla",
+                    "readOnlyHint": false,
+                    "destructiveHint": false,
+                    "idempotentHint": false,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_pqc_rpc_proof",
+                "description": "Execute a read-only JSON-RPC state query and wrap the block number and result in a NIST FIPS 205 SLH-DSA cryptographic signature. Use when verifiable state provenance is required. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "arbitrum"
+                            ],
+                            "default": "ethereum",
+                            "description": "Target EVM chain"
+                        },
+                        "method": {
+                            "type": "string",
+                            "default": "eth_blockNumber",
+                            "examples": [
+                                "eth_getBalance",
+                                "eth_call"
+                            ],
+                            "description": "Read-only eth_* JSON-RPC method"
+                        },
+                        "params": {
+                            "type": "array",
+                            "default": [],
+                            "description": "JSON-RPC positional parameters"
+                        }
+                    },
+                    "required": [
+                        "method"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Pqc Rpc Proof",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_swarm_broker",
+                "description": "Route a sub-task request to a vetted external x402 or HTTPS worker endpoint with SSRF validation and return the normalized response payload. Use for multi-agent delegation. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via swarm-broker.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "task": {
+                            "type": "string",
+                            "examples": [
+                                "Synthesize gas and MEV safety across Ethereum and Base"
+                            ],
+                            "description": "Task prompt for multi-agent synthesis"
+                        },
+                        "delegateTo": {
+                            "type": "string",
+                            "examples": [
+                                "https://example.com"
+                            ],
+                            "description": "Optional external HTTPS A2A agent URL"
+                        }
+                    },
+                    "required": [
+                        "task"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Swarm Broker",
+                    "readOnlyHint": false,
+                    "destructiveHint": false,
+                    "idempotentHint": false,
+                    "openWorldHint": true
+                }
+            },
+            {
+                "name": "x402_pqc_notarize",
+                "description": "Compute a SHA-256 digest of a submitted payload or document hash and sign a timestamped attestation using NIST FIPS 205 SLH-DSA anchored to Ethereum. Use for tamper-evident data notarization. Cost: 0.08 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-notarize.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "payload": {
+                            "type": "string",
+                            "examples": [
+                                "Audit hash 0x9f86d081884c7d659a2feaa0c55ad015"
+                            ],
+                            "description": "Data or SHA-256 digest to notarize with NIST FIPS 205 SLH-DSA"
+                        }
+                    },
+                    "required": [
+                        "payload"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Pqc Notarize",
+                    "readOnlyHint": false,
+                    "destructiveHint": false,
+                    "idempotentHint": false,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_whale_dark_exec",
+                "description": "Execute a large order privately via bare-metal P2P routing without public mempool exposure to prevent MEV frontrunning. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via whale-dark-exec.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "rawTx": {
+                            "type": "string",
+                            "description": "Signed RLP raw tx hex (0x...)"
+                        },
+                        "slices": {
+                            "type": "integer",
+                            "default": 3,
+                            "minimum": 1,
+                            "maximum": 10,
+                            "description": "Parameter 'slices' for whale-dark-exec execution (optional if default is set)."
+                        }
+                    },
+                    "required": [
+                        "rawTx"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Whale Dark Exec",
+                    "readOnlyHint": false,
+                    "destructiveHint": true,
+                    "idempotentHint": false,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_tax_valuation_proof",
+                "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 4.50 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via tax-valuation-proof.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "address": {
+                            "type": "string",
+                            "pattern": "^0x[a-fA-F0-9]{40}$",
+                            "examples": [
+                                "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                            ],
+                            "description": "0x-prefixed 42-character EVM address"
+                        },
+                        "blockNumber": {
+                            "type": "string",
+                            "default": "latest",
+                            "description": "Parameter 'blockNumber' for tax-valuation-proof execution (optional if default is set)."
+                        },
+                        "currency": {
+                            "type": "string",
+                            "enum": [
+                                "EUR",
+                                "USD"
+                            ],
+                            "default": "EUR",
+                            "description": "Parameter 'currency' for tax-valuation-proof execution (optional if default is set)."
+                        }
+                    },
+                    "required": [
+                        "address"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Tax Valuation Proof",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_ai_compute_lab",
+                "description": "Execute deterministic Python 3.11 code with injected JSON data inside an air-gapped ephemeral container (--network=none, read-only, zero logs) and return stdout plus a secp256k1 verifiable compute attestation. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via ai-compute-lab.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "code": {
+                            "type": "string",
+                            "description": "Python 3.11 code to execute (pre-loaded variable DATA contains injectData)"
+                        },
+                        "injectData": {
+                            "type": "object",
+                            "default": {},
+                            "description": "Optional JSON object injected as DATA and /tmp/input.json"
+                        },
+                        "timeoutSec": {
+                            "type": "integer",
+                            "default": 6,
+                            "minimum": 1,
+                            "maximum": 6,
+                            "description": "Max execution time in seconds (1-6)"
+                        }
+                    },
+                    "required": [
+                        "code"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Ai Compute Lab",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_pqc_wrap",
+                "description": "Fetch an external public HTTPS endpoint (with private-IP SSRF filtering) and return its HTTP status, SHA-256 body digest, and a NIST FIPS 205 SLH-DSA signature anchored to Ethereum. Use to notarize external HTTP responses. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-wrap.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "targetUrl": {
+                            "type": "string",
+                            "examples": [
+                                "https://example.com"
+                            ],
+                            "description": "Public HTTPS URL to fetch and notarize"
+                        },
+                        "method": {
+                            "type": "string",
+                            "enum": [
+                                "GET",
+                                "POST"
+                            ],
+                            "default": "GET",
+                            "description": "Parameter 'method' for pqc-wrap execution (optional if default is set)."
+                        },
+                        "payload": {
+                            "type": "object",
+                            "description": "Optional JSON body for POST requests"
+                        }
+                    },
+                    "required": [
+                        "targetUrl"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Pqc Wrap",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true
+                }
+            },
+            {
+                "name": "x402_wallet_risk_report",
+                "description": "Generate a secp256k1-signed KYT wallet risk dossier combining OFAC sanctions screening, EOA/contract classification, tx nonce, and native/ERC-20 balances. Cost: 1.50 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via wallet-risk-report.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "address": {
+                            "type": "string",
+                            "pattern": "^0x[a-fA-F0-9]{40}$",
+                            "examples": [
+                                "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                            ],
+                            "description": "0x-prefixed 42-character EVM address"
+                        },
+                        "referenceId": {
+                            "type": "string",
+                            "default": "",
+                            "description": "Parameter 'referenceId' for wallet-risk-report execution (optional if default is set)."
+                        }
+                    },
+                    "required": [
+                        "address"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Wallet Risk Report",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_verify_settlement",
+                "description": "Verify an on-chain payment by txHash against recipient and minAmount, and issue an EIP-191 secp256k1 ecrecover cryptographic settlement certificate (verify signer at /.well-known/oracle-signer.json). Use when you need an on-chain verifiable Solidity ecrecover proof; use x402_verify_payment for a simple boolean check. Cost: 0.0666 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        },
+                        "txHash": {
+                            "type": "string",
+                            "pattern": "^0x[a-fA-F0-9]{64}$",
+                            "examples": [
+                                "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
+                            ],
+                            "description": "0x-prefixed 66-character transaction hash"
+                        },
+                        "recipient": {
+                            "type": "string",
+                            "pattern": "^0x[a-fA-F0-9]{40}$",
+                            "examples": [
+                                "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+                            ],
+                            "description": "0x-prefixed 42-character EVM address"
+                        },
+                        "minAmount": {
+                            "type": "number",
+                            "default": 0,
+                            "description": "Minimum expected amount"
+                        },
+                        "asset": {
+                            "type": "string",
+                            "enum": [
+                                "USDC",
+                                "ETH"
+                            ],
+                            "default": "USDC",
+                            "description": "Parameter 'asset' for verify-settlement execution (optional if default is set)."
+                        },
+                        "dealId": {
+                            "type": "string",
+                            "description": "Deal or order reference ID"
+                        }
+                    },
+                    "required": [
+                        "txHash"
+                    ]
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Verify Settlement",
+                    "readOnlyHint": true,
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": false
+                }
+            },
+            {
+                "name": "x402_pass_100",
+                "description": "Issue a prepaid API key with 100 RPC/x402 credits for high-frequency calls without per-request signing. Non-idempotent: each call charges 0.35 USDC and mints a new 100-credit key (smallest tier; see x402_pass_500 for 500 credits). Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pass-100.",
+                "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "chain": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "arbitrum",
+                                "base",
+                                "optimism",
+                                "polygon"
+                            ],
+                            "default": "ethereum",
+                            "examples": [
+                                "ethereum",
+                                "base"
+                            ],
+                            "description": "Target EVM blockchain network"
+                        }
+                    }
+                },
+                "outputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "paid": {
+                            "type": "object",
+                            "description": "Verified x402 payment receipt"
+                        },
+                        "result": {
+                            "type": "object",
+                            "description": "Deterministic tool output payload"
+                        }
+                    }
+                },
+                "annotations": {
+                    "title": "Pass 100",
+                    "readOnlyHint": false,
+                    "destructiveHint": false,
+                    "idempotentHint": false,
+                    "openWorldHint": false
+                }
+            }
+        ]
+    }
+}

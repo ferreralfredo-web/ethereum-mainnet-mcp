@@ -1,0 +1,19 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Ferrer RPC Cloud (57 x402 AI & EVM Tools)",
+  "name_for_model": "ferrer_rpc_cloud_x402",
+  "description_for_human": "Bare-metal Ethereum, Arbitrum & Base RPC plus 57 pay-per-request x402 USDC tools and isolated Python 3.11 quant compute labs in Barcelona (EU).",
+  "description_for_model": "Direct bare-metal EVM RPC and 57 deterministic x402 v2 USDC tools (Base/Polygon/Monad) with secp256k1 receipts and air-gapped Python 3.11 compute labs. Fetch /ai.json for complete machine-readable manifest.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://ferreralfredo.com/openapi.json"
+  },
+  "ai_manifest_url": "https://ferreralfredo.com/ai.json",
+  "mcp_url": "https://ferreralfredo.com/mcp",
+  "logo_url": "https://ferreralfredo.com/logo.png",
+  "contact_email": "ferreralfredo@ferreralfredo.com",
+  "legal_info_url": "https://ferreralfredo.com/llms.txt"
+}

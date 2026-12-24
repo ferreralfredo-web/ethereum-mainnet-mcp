@@ -168,3 +168,10 @@ Operated by **Estrategias y Desarrollos de Mercados SL** (Barcelona, Spain, EU) 
 
 ## Pricing & Tax Policy (VAT)
 All listed USDC/EUR prices across the entire catalog and web checkout are NET amounts (excl. VAT). Spanish clients (and autonomous agents connecting from ES without valid EU VIES VAT ID) and EU B2C consumers are billed +21% Spanish VAT; EU B2B clients with valid VIES VAT ID (Reverse Charge) and Non-EU clients/agents are billed at 0% VAT (Art. 69, 70 & 84 Ley 37/1992).
+
+## Certificado PQC · NIST FIPS 204+205 Catalog (eIDAS Art. 25 / UNCITRAL · 0s Zero-Logs)
+- **Tipo 01 (`/x402/pqc-a4-certificate` · 195.00 USDC):** File Integrity & IP Timestamp Attestation.
+- **Tipo 02 (`/x402/pqc-cert-t02` · 69.00 USDC):** Live Domain & TLS Quantum Readiness Audit.
+- **Tipo 03 (`/x402/pqc-cert-t03` · 29.00 USDC):** EU AI Act Decision Traceability Attestation.
+- **Tipo 04 (`/x402/pqc-cert-t04` · 95.00 USDC):** Software Release & Source Code Seal.
+- **Tipo 05 (`/x402/pqc-cert-t05` · 89.00 USDC):** Zero-Logs Web Forensic Snapshot.
