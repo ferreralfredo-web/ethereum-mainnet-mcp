@@ -187,3 +187,10 @@
 - Portal URL (11 Languages: es, en, ca, de, fr, pt, ru, sv, ja, ko, th): https://ferreralfredo.com/ai/certify
 
 - Revolut App / Base USDC Direct Verification: `POST /ai/verify-revolut-a4` (Treasury `0x7aFC67828b64021F4cfCd2f64e14d828c6659d84`, Base ChainID `8453`).
+
+## Certificado PQC · NIST FIPS 204+205 Catalog (eIDAS Art. 25 / UNCITRAL · 0s Zero-Logs)
+- **Tipo 01 (`/x402/pqc-a4-certificate` · 195.00 USDC):** File Integrity & IP Timestamp Attestation.
+- **Tipo 02 (`/x402/pqc-cert-t02` · 69.00 USDC):** Live Domain & TLS Quantum Readiness Audit.
+- **Tipo 03 (`/x402/pqc-cert-t03` · 29.00 USDC):** EU AI Act Decision Traceability Attestation.
+- **Tipo 04 (`/x402/pqc-cert-t04` · 95.00 USDC):** Software Release & Source Code Seal.
+- **Tipo 05 (`/x402/pqc-cert-t05` · 89.00 USDC):** Zero-Logs Web Forensic Snapshot.
