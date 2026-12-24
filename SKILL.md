@@ -191,3 +191,5 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Tipo 03 (`/x402/pqc-cert-t03` · 29.00 USDC):** EU AI Act Decision Traceability Attestation.
 - **Tipo 04 (`/x402/pqc-cert-t04` · 95.00 USDC):** Software Release & Source Code Seal.
 - **Tipo 05 (`/x402/pqc-cert-t05` · 89.00 USDC):** Zero-Logs Web Forensic Snapshot.
+
+- **Zero-Logs ML-KEM-768 Browser Vault (`/ai/pqc-vault` · Free Client-Side Encryption + `49.00 / 95.00 / 195.00 USDC` DIN A4 Seal via `/x402/pqc-cert-t06`, `t06m`, `t06l`):** NIST FIPS 203 + AES-256-GCM up to 500 MB with 0s Zero-Logs.

@@ -188,6 +188,21 @@
       "price_usdc": "89.00",
       "endpoint": "/x402/pqc-cert-t05",
       "desc": "Certificado PQC NIST FIPS 204+205 Tipo 05: Zero-Logs Web Forensic Snapshot"
+    },
+    "pqc-cert-t06": {
+      "price_usdc": "49.00",
+      "endpoint": "/x402/pqc-cert-t06",
+      "desc": "Certificado PQC NIST FIPS 203+204+205: ML-KEM-768 Sealed Envelope <=50MB (0s Zero-Logs)"
+    },
+    "pqc-cert-t06m": {
+      "price_usdc": "95.00",
+      "endpoint": "/x402/pqc-cert-t06m",
+      "desc": "Certificado PQC NIST FIPS 203+204+205: ML-KEM-768 Sealed Envelope 50-250MB (0s Zero-Logs)"
+    },
+    "pqc-cert-t06l": {
+      "price_usdc": "195.00",
+      "endpoint": "/x402/pqc-cert-t06l",
+      "desc": "Certificado PQC NIST FIPS 203+204+205: ML-KEM-768 Sealed Envelope 250-500MB (0s Zero-Logs)"
     }
   }
 }
