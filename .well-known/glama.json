@@ -1,4 +1,8 @@
 {
-  "$schema": "https://glama.ai/mcp/schemas/connector.json",
-  "claim": "glama_claim_2UJFNqt2oRwEG82I-ArJNVn09-7BZorC"
+  "$schema": "https://glama.ai",
+  "maintainers": [
+    "ferreralfredo-web"
+  ],
+  "repository": "https://github.com",
+  "homepage": "https://ferreralfredo.com"
 }
