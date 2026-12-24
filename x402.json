@@ -1000,7 +1000,7 @@
       "chainId": 8453,
       "maxAmountRequired": "195000000",
       "resource": "https://ferreralfredo.com/x402/pqc-a4-certificate",
-      "description": "Printable Certificado PQC NIST FIPS 204+205 (Tipos 01-05: Archivos, Auditoria TLS, EU AI Act, Codigo, Evidencia Web) (NIST FIPS 204 + FIPS 205 + RFC 3161 TSA) with 0s Zero-Logs",
+      "description": "Printable DIN A4 Post-Quantum Integrity & Timestamp Certificate (NIST FIPS 204 + FIPS 205 + RFC 3161 TSA) with 0s Zero-Logs",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -2120,7 +2120,7 @@
       "chainId": 8453,
       "maxAmountRequired": "350000",
       "resource": "https://ferreralfredo.com/x402/pass-100",
-      "description": "Prepaid x402 Pass · 100 RPC calls (0.40 USDC value · 30d)",
+      "description": "Prepaid x402 Pass \u00b7 100 RPC calls (0.40 USDC value \u00b7 30d)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -2152,7 +2152,7 @@
       "chainId": 8453,
       "maxAmountRequired": "1500000",
       "resource": "https://ferreralfredo.com/x402/pass-500",
-      "description": "Prepaid x402 Pass · 500 RPC calls (2.00 USDC value · 30d)",
+      "description": "Prepaid x402 Pass \u00b7 500 RPC calls (2.00 USDC value \u00b7 30d)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -2408,7 +2408,7 @@
       "chainId": 8453,
       "maxAmountRequired": "15000000",
       "resource": "https://ferreralfredo.com/x402/credits",
-      "description": "High-Frequency AI Bot Pass (30 Days Dedicated Key · 100 RPS)",
+      "description": "High-Frequency AI Bot Pass (30 Days Dedicated Key \u00b7 100 RPS)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -2440,7 +2440,7 @@
       "chainId": 8453,
       "maxAmountRequired": "8000",
       "resource": "https://ferreralfredo.com/x402/web-extract",
-      "description": "Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF · Zero-Logs)",
+      "description": "Clean Web Page to Markdown/Text Extractor for AI Agents (Anti-SSRF \u00b7 Zero-Logs)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -2760,7 +2760,7 @@
       "chainId": 8453,
       "maxAmountRequired": "99000000",
       "resource": "https://ferreralfredo.com/x402/agent-cluster",
-      "description": "30-Day Dedicated Autonomous AI Agent Cluster (300 RPS · Priority Routing)",
+      "description": "30-Day Dedicated Autonomous AI Agent Cluster (300 RPS \u00b7 Priority Routing)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
@@ -2792,23 +2792,5 @@
     "count": 0,
     "events": [],
     "wallet": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84"
-  },
-  "pqc_catalog_types": {
-    "pqc-cert-t02": {
-      "price_usdc": "69.00",
-      "endpoint": "/x402/pqc-cert-t02"
-    },
-    "pqc-cert-t03": {
-      "price_usdc": "29.00",
-      "endpoint": "/x402/pqc-cert-t03"
-    },
-    "pqc-cert-t04": {
-      "price_usdc": "95.00",
-      "endpoint": "/x402/pqc-cert-t04"
-    },
-    "pqc-cert-t05": {
-      "price_usdc": "89.00",
-      "endpoint": "/x402/pqc-cert-t05"
-    }
   }
 }
