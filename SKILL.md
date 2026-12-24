@@ -1,6 +1,6 @@
 ---
 name: ferrer-rpc-cloud-x402
-description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 83 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
+description: Bare-metal Ethereum, Arbitrum, Base, Optimism & Polygon JSON-RPC, WSS, Beacon API, MCP Server and 87 pay-per-request x402 v2 USDC AI/DeFi tools in Barcelona (EU). Strict GDPR Zero-Logs, no Compute Units.
 version: 2.8.0
 homepage: https://ferreralfredo.com
 metadata:
@@ -9,7 +9,7 @@ metadata:
     primaryEnv: "X402_PRIVATE_KEY"
 ---
 
-# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 83 x402 v2 AI Tools
+# Ferrer RPC Cloud — Bare-Metal Ethereum, Arbitrum & Base + 87 x402 v2 AI Tools
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
@@ -33,7 +33,7 @@ metadata:
 - **Public x402 Discovery MCP:** `https://ferreralfredo.com/mcp`
 
 ## 3. Autonomous Pay-Per-Request API (x402 v2 · Base USDC)
-64 endpoints paid per request via USDC on Base Mainnet (`eip155:8453`) to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84` passing tx hash in `X-Payment` header. See `/llms.txt` or `/openapi.json` for full schema.
+87 endpoints paid per request via USDC on Base Mainnet (`eip155:8453`) to `0x7afc67828b64021f4cfcd2f64e14d828c6659d84` passing tx hash in `X-Payment` header. See `/llms.txt` or `/openapi.json` for full schema.
 
 - **Unified Multi-Chain JSON-RPC (`POST /x402/evm-rpc` · `0.004 USDC`):** Send `{"network":"ethereum","method":"eth_blockNumber","params":[]}` with `PAYMENT-SIGNATURE` header (zero API key required).
 
@@ -42,8 +42,8 @@ metadata:
 - **Multi-Chain x402 Settlement:** Pay USDC on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)** (send `X-Payment-Network: polygon|monad|base` for on-chain tx hashes).
 - **MCP Fan-Out Tool (`batch_onchain_check`):** Single-call ETH balance, nonce, gas price & contract detection on `/mcp/v1/YOUR_API_KEY`.
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
-- **Bestseller x402 Endpoints (64 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
-- **High-Margin Enterprise x402 Endpoints (64 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
+- **Bestseller x402 Endpoints (87 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
+- **High-Margin Enterprise x402 Endpoints (87 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
 
 - **High-Margin SDK Drop-Ins (Zero API Key):** `POST /v1/chat/completions` (`0.025 USDC` OpenAI SDK), `/mev/v1/x402` (`0.150 USDC` Flashbots Anti-MEV), `/simulate/v1/x402` (`0.120 USDC` Pre-Sign Sentinel), `/audit/v1/x402` (`0.350 USDC` GPU Audit), `/aml/v1/x402` (`0.035 USDC` OFAC/KYT), `/oracle/v1/x402` (`0.008 USDC` Uniswap V3 Spot).
 
@@ -89,9 +89,9 @@ console.log(await res.json());
 curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 ```
 
-- **MCP 2025-03-26 & Glama TDQS 5/5:** All 64 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS 5/5:** All 87 x402 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
 
-- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 64 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 87 x402 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
 
 ## Institutional Whale & Broker Execution Desk (x402 v2 / EIP-3009 · MiCA Best-Execution)
 - **POST `/x402/institutional-desk` (`1.50 USDC`):** Tier-1 Smart Order Router — Live Uniswap V3 liquidity split (ETH/ARB/Base) + pending mempool sandwich radar + ready-to-sign SwapRouter02 calldata + MiCA `secp256k1` proof.
@@ -121,14 +121,14 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Hybrid Post-Quantum Attestation (`NIST-FIPS-205-SLH-DSA-SHA2-128s`):** Every A2A response by Meimei (`ERC-8004 #57752`) carries a quantum-resistant SLH-DSA signature.
 - **Public PQC Public Key:** `GET https://ferreralfredo.com/pqc/pubkey`
 - **Public PQC Verifier:** `POST https://ferreralfredo.com/pqc/verify` (`{"text": "...", "pqcAttestation": {...}}`)
-- **Paid PQC Notarization Tool (#60):** `POST https://ferreralfredo.com/x402/pqc-notarize` ($0.08 USDC standard / $0.064 USDC VIP with `X-ERC8004-Agent-Id`).
+- **Paid PQC Notarization Tool (#60):** `POST https://ferreralfredo.com/x402/pqc-notarize` (`60.00 USDC` net / `48.00 USDC` VIP with `X-ERC8004-Agent-Id`).
 - **Quantum Merkle Anchor:** `GET https://ferreralfredo.com/pqc/anchor`
 - **Multi-Agent Swarm Broker (#61):** `POST https://ferreralfredo.com/x402/swarm-broker` ($0.12 USDC / $0.096 VIP) & A2A `delegateTo` — Cross-agent synthesis with SSRF protection & NIST FIPS 205 attestation.
-- **Quantum-Signed RPC Proofs (#62):** `POST https://ferreralfredo.com/x402/pqc-rpc-proof` ($0.10 USDC / $0.08 VIP) — Sovereign read-only `eth_*` queries (Ethereum/Base/Arbitrum) wrapped in a `NIST-FIPS-205-SLH-DSA-SHA2-128s` proof verifiable via `POST /pqc/verify`.
-- **Multi-Agent Escrow & Co-Signature (#63):** `POST https://ferreralfredo.com/x402/pqc-cosign` ($0.15 USDC / $0.12 VIP) — Dual-party agreement & deliverable co-signature anchored to Base & Ethereum blocks with `NIST-FIPS-205-SLH-DSA-SHA2-128s` attestation.
-- **EU Bare-Metal PQC Smart-SLA (#64):** `POST https://ferreralfredo.com/x402/pqc-smart-sla` ($0.25 USDC / $0.20 VIP) — Sovereign EU Bare-Metal Zero-Logs GDPR Service Level Agreement anchored to Ethereum blocks with `NIST-FIPS-205-SLH-DSA-SHA2-128s` signature.
+- **Quantum-Signed RPC Proofs (#62):** `POST https://ferreralfredo.com/x402/pqc-rpc-proof` (`75.00 USDC` net / `60.00 USDC` VIP) — Sovereign read-only `eth_*` queries (Ethereum/Base/Arbitrum) wrapped in a `NIST-FIPS-205-SLH-DSA-SHA2-128s` proof verifiable via `POST /pqc/verify`.
+- **Multi-Agent Escrow & Co-Signature (#63):** `POST https://ferreralfredo.com/x402/pqc-cosign` (`120.00 USDC` net / `96.00 USDC` VIP) — Dual-party agreement & deliverable co-signature anchored to Base & Ethereum blocks with `NIST-FIPS-205-SLH-DSA-SHA2-128s` attestation.
+- **EU Bare-Metal PQC Smart-SLA (#64):** `POST https://ferreralfredo.com/x402/pqc-smart-sla` (`180.00 USDC` net / `144.00 USDC` VIP) — Sovereign EU Bare-Metal Zero-Logs GDPR Service Level Agreement anchored to Ethereum blocks with `NIST-FIPS-205-SLH-DSA-SHA2-128s` signature.
 
-- **Universal Post-Quantum HTTP/x402 Notary Proxy (#65):** `POST https://ferreralfredo.com` (`$0.10 USDC / $0.08 VIP` with `X-ERC8004-Agent-Id`) — Fetches any external public `https://` endpoint (strict Anti-SSRF IPv4/IPv6 firewall) and seals its SHA-256 response digest with `NIST-FIPS-205-SLH-DSA-SHA2-128s` + Ethereum block anchor.
+- **Universal Post-Quantum HTTP/x402 Notary Proxy (#65):** `POST https://ferreralfredo.com` (`0.10 USDC` net / `0.08 USDC` VIP with `X-ERC8004-Agent-Id`) — Fetches any external public `https://` endpoint (strict Anti-SSRF IPv4/IPv6 firewall) and seals its SHA-256 response digest with `NIST-FIPS-205-SLH-DSA-SHA2-128s` + Ethereum block anchor.
 - **Post-Quantum TLS 1.3 Transport (NIST FIPS 203):** All endpoints negotiate hybrid `X25519MLKEM768` key exchange (`X-PQC-Transport: NIST-FIPS-203-X25519MLKEM768`) for quantum-safe transport.
 - **Post-Quantum Payment Receipts (`X-PQC-Receipt-Sig`):** Every paid x402 v2 response includes a Base64-encoded `SLH-DSA` signature header alongside `PAYMENT-RESPONSE` for institutional auditability.
 - **x402 v2 Metered Streaming (`up-to`):** Supports continuous agent sessions (`meteredUpTo`, ceiling up to `5.00 USDC`) in addition to per-call `exact` payments and prepaid passes (`pass-100`, `pass-500`).
@@ -148,7 +148,7 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 ## Pricing & VAT Policy
 - All listed USDC/EUR prices across the entire catalog and web checkout are NET amounts (excl. VAT). Spanish clients (and autonomous agents connecting from ES without valid EU VIES VAT ID) and EU B2C consumers are billed +21% Spanish VAT; EU B2B clients with valid VIES VAT ID (Reverse Charge) and Non-EU clients/agents are billed at 0% VAT (Art. 69, 70 & 84 Ley 37/1992).
 
-## Latest x402 v2 Tools (83 Total Active · Net USDC Prices excl. VAT)
+## Latest x402 v2 Tools (87 Total Active · Net USDC Prices excl. VAT)
 - `POST /x402/ai-decision-receipt` (`0.25 USDC` net): EU AI Act Art. 12 & 58 Autonomous Agent Decision Receipt with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs.
 - `POST /x402/proof-of-solvency-pqc` (`150.00 USDC` net): Institutional On-Chain Proof of Reserves & Solvency Certificate verified at exact block height with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/asset-transfers` (`0.030 USDC` net): Standard EVM Asset Transfers History API (ERC-20 incoming/outgoing transfer logs across ETH, Base, Arbitrum, Optimism & Polygon).
@@ -156,7 +156,7 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - `POST /x402/fast-tx-broadcast` (`0.040 USDC` net): Low-Latency Bare-Metal Priority Transaction Broadcast (Bare-Metal Direct P2P Priority Routing) with 0s Zero-Logs.
 - `POST /x402/decoded-tx-explain` (`0.025 USDC` net): Enriched EVM Data API: AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Events).
 
-## Dual-PQC Ecosystem APIs (83 Total Active · Net USDC Prices excl. VAT)
+## Dual-PQC Ecosystem APIs (87 Total Active · Net USDC Prices excl. VAT)
 - `POST /x402/wallet-profiler` (`0.025 USDC` net): Instant Bare-Metal EVM Wallet Profiler + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/pool-price-quote` (`0.020 USDC` net): Direct Onchain DEX Pool State Oracle + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/vat-compliance-check` (`0.050 USDC` net): Automated EU VAT & VIES Reverse-Charge Engine + Dual Post-Quantum Seal.

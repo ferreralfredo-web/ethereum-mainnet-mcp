@@ -59,7 +59,7 @@ No account, signup, or API key required. Send a `GET` or `POST` request to any e
 | `GET/POST /x402/evm-rpc` | `0.004` | Ultra-low-latency bare-metal EVM JSON-RPC without Compute Units |
 | `POST /x402/pqc-wrap` | `0.100` | Universal Post-Quantum HTTP/x402 Notary Proxy (Anti-SSRF + NIST FIPS 205 + ETH anchor) |
 | `POST /x402/pqc-rpc-proof` | `0.080` | Cryptographically attested EVM RPC state proof signed with `SLH-DSA` |
-| `POST /x402/pqc-notarize` | `0.080` | Post-quantum document/payload notarization anchored to Ethereum Mainnet |
+| `POST /x402/pqc-notarize` | `60.00` | Post-quantum document/payload notarization anchored to Ethereum Mainnet |
 | `GET /x402/ens` | `0.012` | On-chain ENS `.eth` resolver & counterparty security profile |
 | `GET /x402/decode` | `0.015` | EVM calldata decoder & unlimited ERC-20 approval detector |
 | `GET /x402/tx-receipt` | `0.020` | Certified on-chain TX receipt & block finality verifier |
@@ -125,7 +125,7 @@ No account, signup, or API key required. Send a `GET` or `POST` request to any e
 | `GET/POST /x402/evm-rpc` | `0.004` | Ultra-low-latency bare-metal EVM JSON-RPC without Compute Units |
 | `POST /x402/pqc-wrap` | `0.100` | Universal Post-Quantum HTTP/x402 Notary Proxy (Anti-SSRF + NIST FIPS 205 + ETH anchor) |
 | `POST /x402/pqc-rpc-proof` | `0.080` | Cryptographically attested EVM RPC state proof signed with `SLH-DSA` |
-| `POST /x402/pqc-notarize` | `0.080` | Post-quantum document/payload notarization anchored to Ethereum Mainnet |
+| `POST /x402/pqc-notarize` | `60.00` | Post-quantum document/payload notarization anchored to Ethereum Mainnet |
 | `GET /x402/ens` | `0.012` | On-chain ENS `.eth` resolver & counterparty security profile |
 | `GET /x402/decode` | `0.015` | EVM calldata decoder & unlimited ERC-20 approval detector |
 | `GET /x402/tx-receipt` | `0.020` | Certified on-chain TX receipt & block finality verifier |
