@@ -3,7 +3,10 @@
 > Website: https://ferreralfredo.com
 > OpenAPI 3.1 Spec: https://ferreralfredo.com/openapi.json
 > x402 Discovery Manifest: https://ferreralfredo.com/.well-known/x402.json · /.well-known/agent-card.json
-> MCP Discovery Manifest: https://ferreralfredo.com> ERC-8004 Agent Registry: https://ferreralfredo.com> AI Skill & Manifest: https://ferreralfredo.com · https://ferreralfredo.com> Post-Quantum Public Key (NIST FIPS 205): https://ferreralfredo.com/.well-known/mcp.json
+> MCP Discovery Manifest: https://ferreralfredo.com/.well-known/mcp.json
+> ERC-8004 Agent Registry: https://ferreralfredo.com/.well-known/agent-registration.json
+> AI Skill & Manifest: https://ferreralfredo.com/SKILL.md · https://ferreralfredo.com/ai.json
+> Post-Quantum Public Key (NIST FIPS 205): https://ferreralfredo.com/pqc/pubkey
 > GitHub MCP Server: https://github.com/ferreralfredo-web/ethereum-mainnet-mcp
 
 > Privacy & Compliance: Strict Zero-Logs (EU GDPR), Non-Custodial, EU VIES B2B VAT Reverse Charge
