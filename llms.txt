@@ -1,9 +1,9 @@
-# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 87 Autonomous x402 v2 AI Tools (EU / Barcelona)
+# Ferrer RPC Cloud — Bare-Metal Ethereum & L2 RPC + 90 Autonomous x402 v2 AI Tools (EU / Barcelona)
 > Operator: Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Location: Barcelona, Catalunya, EU · Global Worldwide Service
 > Website: https://ferreralfredo.com
 > OpenAPI 3.1 Spec: https://ferreralfredo.com/openapi.json
 > x402 Discovery Manifest: https://ferreralfredo.com/.well-known/x402.json · /.well-known/agent-card.json
-> MCP Discovery Manifest: https://ferreralfredo.com/.well-known/mcp.json
+> MCP Discovery Manifest: https://ferreralfredo.com> ERC-8004 Agent Registry: https://ferreralfredo.com> AI Skill & Manifest: https://ferreralfredo.com · https://ferreralfredo.com> Post-Quantum Public Key (NIST FIPS 205): https://ferreralfredo.com/.well-known/mcp.json
 > GitHub MCP Server: https://github.com/ferreralfredo-web/ethereum-mainnet-mcp
 
 > Privacy & Compliance: Strict Zero-Logs (EU GDPR), Non-Custodial, EU VIES B2B VAT Reverse Charge
@@ -18,7 +18,7 @@
 - PayTo Recipient: `0x7afc67828b64021f4cfcd2f64e14d828c6659d84`
 - Settlement: Send GET/POST to endpoint -> receive HTTP 402 invoice -> pay USDC on Base -> pass tx hash in `X-Payment` header.
 
-### Complete x402 v2 Catalog (87 Endpoints · Exact Live Pricing)
+### Complete x402 v2 Catalog (90 Endpoints · Exact Live Pricing)
 - **POST `/x402/evm-rpc` (`0.004 USDC`):** Unified Multi-Chain JSON-RPC Gateway (`ethereum`, `base`, `arbitrum`, `optimism`, `polygon`) — send `{"network":"ethereum","method":"eth_blockNumber","params":[]}` with `PAYMENT-SIGNATURE` or `X-Payment` header, zero API key required.
 - **GET/POST `/x402/price-feed` (`0.008 USDC`):** Real-Time Bare-Metal DEX Price Oracle (ETH/USDC, WBTC/USDC, ARB/USDC via Uniswap V3)
 - **GET/POST `/x402/gas-oracle` (`0.010 USDC`):** Sub-Millisecond EIP-1559 BaseFee & Priority Fee Oracle
@@ -65,8 +65,8 @@
 - **Multi-Chain x402 Settlement:** Pay USDC on **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, or **Monad (`eip155:143`)** (send `X-Payment-Network: polygon|monad|base` for on-chain tx hashes).
 - **MCP Fan-Out Tool (`batch_onchain_check`):** Single-call ETH balance, nonce, gas price & contract detection on `/mcp/v1/YOUR_API_KEY`.
 - **Prepaid x402 Passes (Zero Per-Call Signing):** Buy `POST /x402/pass-100` (`0.35 USDC` -> 100 calls) or `POST /x402/pass-500` (`1.50 USDC` -> 500 calls) and pass `X-X402-Pass: x402pass_...` header (returns `X-X402-Remaining`).
-- **Bestseller x402 Endpoints (87 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
-- **High-Margin Enterprise x402 Endpoints (87 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
+- **Bestseller x402 Endpoints (90 Total):** `POST /x402/web-extract` (`0.008 USDC`), `POST /x402/dex-quote` (`0.020 USDC`), `POST /x402/llm-infer` (`0.025 USDC` Zero-Logs GPU), `POST /x402/aml-screen` (`0.035 USDC` OFAC/KYT).
+- **High-Margin Enterprise x402 Endpoints (90 Total):** `POST /x402/x402-auditor` (`0.15 USDC`), `POST /x402/cross-chain-arb` (`0.35 USDC`), `POST /x402/due-diligence` (`0.95 USDC` Multi-Source + Intel Arc AI), `POST /x402/webhook-30d` (`25.00 USDC` 30d Push Subscription).
 
 - **High-Margin SDK Drop-Ins (Zero API Key):** `POST /v1/chat/completions` (`0.025 USDC` OpenAI SDK), `/mev/v1/x402` (`0.150 USDC` Flashbots Anti-MEV), `/simulate/v1/x402` (`0.120 USDC` Pre-Sign Sentinel), `/audit/v1/x402` (`0.350 USDC` GPU Audit), `/aml/v1/x402` (`0.035 USDC` OFAC/KYT), `/oracle/v1/x402` (`0.008 USDC` Uniswap V3 Spot).
 
@@ -90,9 +90,9 @@
 - **TypeScript (`@x402/fetch`):** `const res = await fetch402("https://ferreralfredo.com/v1/x402", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({jsonrpc:"2.0",method:"eth_blockNumber",params:Array(0),id:1}) });`
 - **Free HTTP 402 Probe:** `curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"`
 
-- **MCP 2025-03-26 & Glama TDQS 5/5:** All 87 x402 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS 5/5:** All 90 x402 tools expose strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` (`readOnlyHint`, `idempotentHint`) on `/mcp` and `/mcp/v1/public`.
 
-- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 87 x402 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
+- **MCP 2025-03-26 & Glama TDQS Certified (`v2.8.0`):** All 90 x402 tools include action-oriented descriptions, disambiguation routing, strict JSON Schemas (`additionalProperties: false`, `enum`, `pattern`, `examples`), `outputSchema`, and MCP safety `annotations` on `/mcp` and `/mcp/v1/public`.
 
 ## Institutional Whale & Broker Execution Desk (x402 v2 / EIP-3009 · MiCA Best-Execution)
 - **POST `/x402/institutional-desk` (`1.50 USDC`):** Tier-1 Smart Order Router — Live Uniswap V3 liquidity split (ETH/ARB/Base) + pending mempool sandwich radar + ready-to-sign SwapRouter02 calldata + MiCA `secp256k1` proof.
@@ -149,7 +149,7 @@
 ## Pricing & VAT Policy
 - All listed USDC/EUR prices across the entire catalog and web checkout are NET amounts (excl. VAT). Spanish clients (and autonomous agents connecting from ES without valid EU VIES VAT ID) and EU B2C consumers are billed +21% Spanish VAT; EU B2B clients with valid VIES VAT ID (Reverse Charge) and Non-EU clients/agents are billed at 0% VAT (Art. 69, 70 & 84 Ley 37/1992).
 
-## Latest x402 v2 Tools (87 Total Active · Net USDC Prices excl. VAT)
+## Latest x402 v2 Tools (90 Total Active · Net USDC Prices excl. VAT)
 - `POST /x402/ai-decision-receipt` (`0.25 USDC` net): EU AI Act Art. 12 & 58 Autonomous Agent Decision Receipt with Dual Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) & 0s Zero-Logs.
 - `POST /x402/proof-of-solvency-pqc` (`150.00 USDC` net): Institutional On-Chain Proof of Reserves & Solvency Certificate verified at exact block height with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/asset-transfers` (`0.030 USDC` net): Standard EVM Asset Transfers History API (ERC-20 incoming/outgoing transfer logs across ETH, Base, Arbitrum, Optimism & Polygon).
@@ -157,7 +157,7 @@
 - `POST /x402/fast-tx-broadcast` (`0.040 USDC` net): Low-Latency Bare-Metal Priority Transaction Broadcast (Bare-Metal Direct P2P Priority Routing) with 0s Zero-Logs.
 - `POST /x402/decoded-tx-explain` (`0.025 USDC` net): Enriched EVM Data API: AI-Readable EVM Transaction Decoder (Status, Gas Used, Value, Method Selector & Events).
 
-## Dual-PQC Ecosystem APIs (87 Total Active · Net USDC Prices excl. VAT)
+## Dual-PQC Ecosystem APIs (90 Total Active · Net USDC Prices excl. VAT)
 - `POST /x402/wallet-profiler` (`0.025 USDC` net): Instant Bare-Metal EVM Wallet Profiler + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/pool-price-quote` (`0.020 USDC` net): Direct Onchain DEX Pool State Oracle + Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205).
 - `POST /x402/vat-compliance-check` (`0.050 USDC` net): Automated EU VAT & VIES Reverse-Charge Engine + Dual Post-Quantum Seal.
