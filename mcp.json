@@ -292,23 +292,39 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "digest": {
+            "type": "string",
+            "examples": [
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            ],
+            "description": "64-char SHA-256 hex digest of the document, valuation or agreement"
+          },
+          "context": {
+            "type": "string",
+            "default": "EU-Institutional-Audit",
+            "description": "Non-confidential audit label (max 160 chars)"
+          },
+          "jurisdiction": {
             "type": "string",
             "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
+              "EU-GDPR",
+              "GLOBAL"
             ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "EU-GDPR",
+            "description": "Applicable regulatory custody framework"
+          },
+          "emailPrimary": {
+            "type": "string",
+            "description": "Optional primary corporate email for immediate ephemeral delivery"
+          },
+          "emailBackup": {
+            "type": "string",
+            "description": "Optional secondary backup/advisor email for duplicate ephemeral delivery"
           }
-        }
+        },
+        "required": [
+          "digest"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -594,7 +610,7 @@
     },
     {
       "name": "x402_tax_valuation_proof",
-      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS / Model-721 signed with Triple Signature (secp256k1 + NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s). Cost: 350.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via tax-valuation-proof.",
+      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 350.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via tax-valuation-proof.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
