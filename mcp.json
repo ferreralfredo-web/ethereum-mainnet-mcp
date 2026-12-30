@@ -1715,23 +1715,41 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "digest": {
+            "type": "string",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
+            "examples": [
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            ],
+            "description": "64-char SHA-256 hex digest of the file or intellectual property to certify"
+          },
+          "title": {
+            "type": "string",
+            "default": "Post-Quantum Integrity Certificate",
+            "description": "Document title printed on the DIN A4 certificate (max 120 chars)"
+          },
+          "lang": {
             "type": "string",
             "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
+              "en",
+              "es",
+              "ca",
+              "de",
+              "fr",
+              "pt",
+              "ru",
+              "sv",
+              "ja",
+              "ko",
+              "th"
             ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "en",
+            "description": "Certificate output language"
           }
-        }
+        },
+        "required": [
+          "digest"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1748,36 +1766,37 @@
       },
       "annotations": {
         "title": "Pqc A4 Certificate",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "x402_pqc_cert_t02",
-      "description": "Certificado PQC NIST FIPS 204+205 Tipo 02: Live Domain & TLS Quantum Readiness Audit (eIDAS Art. 25 / UNCITRAL) Cost: 69.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t02.",
+      "description": "Audit a live HTTPS domain TLS configuration for post-quantum readiness (X25519MLKEM768) and issue a Type 02 eIDAS/UNCITRAL compliance certificate signed with NIST FIPS 204 + FIPS 205. Use for domain/TLS audits; use x402_pqc_cert_t05 for web page forensic snapshots. Non-idempotent: each call charges 69.00 USDC. Cost: 69.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t02.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "domain": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
             "examples": [
-              "ethereum",
-              "base"
+              "ferreralfredo.com"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Public FQDN hostname to audit for TLS 1.3 and hybrid ML-KEM-768 support"
+          },
+          "port": {
+            "type": "integer",
+            "default": 443,
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Target TLS port"
           }
-        }
+        },
+        "required": [
+          "domain"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1794,36 +1813,41 @@
       },
       "annotations": {
         "title": "Pqc Cert T02",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "x402_pqc_cert_t03",
-      "description": "Certificado PQC NIST FIPS 204+205 Tipo 03: EU AI Act Decision Traceability & Integrity Attestation Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t03.",
+      "description": "Issue a Type 03 EU AI Act (Arts. 12 & 58) decision traceability and integrity certificate signed with NIST FIPS 204 + FIPS 205 for AI model outputs or agent logs. Use for regulatory AI compliance certificates; use x402_ai_decision_receipt for lightweight per-decision receipts. Non-idempotent: each call charges 29.00 USDC. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t03.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "decisionHash": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
             "examples": [
-              "ethereum",
-              "base"
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "64-char SHA-256 hex digest of the AI decision record"
+          },
+          "modelId": {
+            "type": "string",
+            "default": "autonomous-agent",
+            "description": "Identifier of the AI model or agent system"
+          },
+          "context": {
+            "type": "string",
+            "default": "EU-AI-Act-Art12-Traceability",
+            "description": "Non-confidential compliance label"
           }
-        }
+        },
+        "required": [
+          "decisionHash"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1840,36 +1864,47 @@
       },
       "annotations": {
         "title": "Pqc Cert T03",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "x402_pqc_cert_t04",
-      "description": "Certificado PQC NIST FIPS 204+205 Tipo 04: Software Release & Source Code Authorship Seal Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t04.",
+      "description": "Issue a Type 04 software release and source code authorship seal signed with NIST FIPS 204 + FIPS 205 for a repository commit or build artifact SHA-256 digest. Use for software releases; use x402_pqc_a4_certificate for general DIN A4 document certificates. Non-idempotent: each call charges 95.00 USDC. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t04.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "digest": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
             "examples": [
-              "ethereum",
-              "base"
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "64-char SHA-256 hex digest of the release archive or source tree"
+          },
+          "version": {
+            "type": "string",
+            "examples": [
+              "v2.8.0"
+            ],
+            "description": "Software release version tag"
+          },
+          "repo": {
+            "type": "string",
+            "default": "",
+            "examples": [
+              "ferreralfredo-web/ethereum-mainnet-mcp"
+            ],
+            "description": "Optional repository identifier"
           }
-        }
+        },
+        "required": [
+          "digest",
+          "version"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1886,36 +1921,36 @@
       },
       "annotations": {
         "title": "Pqc Cert T04",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "x402_pqc_cert_t05",
-      "description": "Certificado PQC NIST FIPS 204+205 Tipo 05: Zero-Logs Web Forensic Snapshot & Timestamp Attestation Cost: 89.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t05.",
+      "description": "Capture a zero-logs forensic snapshot of a public HTTPS URL and issue a Type 05 timestamped integrity certificate signed with NIST FIPS 204 + FIPS 205. Use for web evidence snapshots; use x402_pqc_wrap for lightweight API response notarization. Non-idempotent: each call charges 89.00 USDC. Cost: 89.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t05.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "targetUrl": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
+            "format": "uri",
             "examples": [
-              "ethereum",
-              "base"
+              "https://example.com"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Public HTTPS URL to snapshot and timestamp"
+          },
+          "context": {
+            "type": "string",
+            "default": "Web-Forensic-Snapshot",
+            "description": "Non-confidential audit label"
           }
-        }
+        },
+        "required": [
+          "targetUrl"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1932,36 +1967,43 @@
       },
       "annotations": {
         "title": "Pqc Cert T05",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "x402_pqc_cert_t06",
-      "description": "Certificado PQC NIST FIPS 203+204+205: ML-KEM-768 Sealed Envelope Attestation (0s Zero-Logs) Cost: 49.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t06.",
+      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 + FIPS 205) for client-side encrypted envelopes under 50 MB (standard tier; use x402_pqc_cert_t06m for 50-250 MB or x402_pqc_cert_t06l for 250-500 MB). Non-idempotent: each call charges 49.00 USDC. Cost: 49.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t06.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "digest": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
             "examples": [
-              "ethereum",
-              "base"
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "64-char SHA-256 hex digest of the local ML-KEM-768 encrypted envelope (<50 MB tier)"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52428800,
+            "default": 10485760,
+            "description": "Encrypted envelope size in bytes (<50 MB range)"
+          },
+          "vaultId": {
+            "type": "string",
+            "default": "",
+            "description": "Optional client-generated ML-KEM-768 vault identifier"
           }
-        }
+        },
+        "required": [
+          "digest"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1978,36 +2020,43 @@
       },
       "annotations": {
         "title": "Pqc Cert T06",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "x402_pqc_cert_t06m",
-      "description": "Certificado PQC NIST FIPS 203+204+205: ML-KEM-768 Sealed Envelope 50-250MB (0s Zero-Logs) Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t06m.",
+      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 + FIPS 205) for client-side encrypted envelopes sized 50-250 MB (medium tier; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06l for 250-500 MB). Non-idempotent: each call charges 95.00 USDC. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t06m.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "digest": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
             "examples": [
-              "ethereum",
-              "base"
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "64-char SHA-256 hex digest of the local ML-KEM-768 encrypted envelope (50-250 MB tier)"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 52428801,
+            "maximum": 262144000,
+            "default": 104857600,
+            "description": "Encrypted envelope size in bytes (50-250 MB range)"
+          },
+          "vaultId": {
+            "type": "string",
+            "default": "",
+            "description": "Optional client-generated ML-KEM-768 vault identifier"
           }
-        }
+        },
+        "required": [
+          "digest"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -2024,9 +2073,9 @@
       },
       "annotations": {
         "title": "Pqc Cert T06M",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
