@@ -2677,7 +2677,7 @@
     },
     {
       "name": "x402_private_tx",
-      "description": "Broadcast a signed raw RLP transaction (0x...) directly to block builders bypassing public mempools to prevent MEV frontrunning. Non-idempotent: each call charges 0.150 USDC and broadcasts the transaction. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Broadcast a signed raw RLP transaction (0x...) directly to private block builders, bypassing public mempools to prevent MEV sandwich/frontrunning. Use for MEV-protected single-tx submission; use x402_fast_tx_broadcast (0.040 USDC) for standard low-latency P2P broadcast or x402_whale_dark_exec (6.50 USDC) for multi-slice large orders. Non-idempotent: charges 0.150 USDC and broadcasts on-chain. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4422,7 +4422,7 @@
     },
     {
       "name": "x402_web_extract",
-      "description": "Fetch a public HTTPS URL and extract clean readable text and Markdown stripped of HTML boilerplate. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch a public HTTPS URL (rejecting private/internal IPs via SSRF filtering) and extract clean readable text and Markdown stripped of HTML boilerplate. Use for clean content extraction; use x402_pqc_wrap (0.10 USDC) when you need a NIST FIPS 205 SLH-DSA notarized HTTP response. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
