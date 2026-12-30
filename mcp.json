@@ -446,7 +446,7 @@
     },
     {
       "name": "x402_private_ai_oracle",
-      "description": "Run private Zero-Logs AI inference on bare-metal EU GPU (qwen3:8b) with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) proving output integrity. Cost: 0.150 USDC via HTTP 402. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via private-ai-oracle.",
+      "description": "Run private Zero-Logs AI inference on bare-metal EU GPU (qwen3:8b) with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205) proving output integrity. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via private-ai-oracle.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -492,7 +492,7 @@
     },
     {
       "name": "x402_vat_compliance_check",
-      "description": "Calculate and certify EU VAT rules (Spain 21%, EU B2B Reverse Charge 0%, Non-EU 0%) for autonomous agent invoicing with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205). Cost: 0.050 USDC via HTTP 402. Cost: 0.050 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via vat-compliance-check.",
+      "description": "Calculate and certify EU VAT rules (Spain 21%, EU B2B Reverse Charge 0%, Non-EU 0%) for autonomous agent invoicing with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205). Cost: 0.050 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via vat-compliance-check.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -538,7 +538,7 @@
     },
     {
       "name": "x402_pool_price_quote",
-      "description": "Read live on-chain DEX liquidity pool state (Uniswap V3 slot0 or V2 reserves) directly from bare-metal EU nodes with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205). Cost: 0.020 USDC via HTTP 402. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pool-price-quote.",
+      "description": "Read live on-chain DEX liquidity pool state (Uniswap V3 slot0 or V2 reserves) directly from bare-metal EU nodes with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205). Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pool-price-quote.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -584,7 +584,7 @@
     },
     {
       "name": "x402_wallet_profiler",
-      "description": "Profile an EVM address in real time across Ethereum, Base, Arbitrum, Optimism or Polygon (smart contract vs EOA, native balance, tx count and activity tier). Cost: 0.025 USDC via HTTP 402. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via wallet-profiler.",
+      "description": "Profile an EVM address in real time across Ethereum, Base, Arbitrum, Optimism or Polygon (smart contract vs EOA, native balance, tx count and activity tier). Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via wallet-profiler.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -630,7 +630,7 @@
     },
     {
       "name": "x402_decoded_tx_explain",
-      "description": "Fetch and decode an EVM transaction hash into clean AI-readable JSON (status, sender, target, ETH value, method selector, gas used and logs count). Cost: 0.025 USDC via HTTP 402. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via decoded-tx-explain.",
+      "description": "Fetch and decode an EVM transaction hash into clean AI-readable JSON (status, sender, target, ETH value, method selector, gas used and logs count). Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via decoded-tx-explain.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -676,7 +676,7 @@
     },
     {
       "name": "x402_fast_tx_broadcast",
-      "description": "Broadcast a signed EVM raw transaction directly from bare-metal EU nodes for low-latency block inclusion across Ethereum, Base, Arbitrum, Optimism or Polygon. Cost: 0.040 USDC via HTTP 402. Cost: 0.040 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via fast-tx-broadcast.",
+      "description": "Broadcast a signed EVM raw transaction directly from bare-metal EU nodes for low-latency block inclusion across Ethereum, Base, Arbitrum, Optimism or Polygon. Cost: 0.040 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via fast-tx-broadcast.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -722,7 +722,7 @@
     },
     {
       "name": "x402_erc4337_userop_sim",
-      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for Smart Wallets and AI Agents on Base/Ethereum before bundling. Cost: 0.035 USDC via HTTP 402. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via erc4337-userop-sim.",
+      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for Smart Wallets and AI Agents on Base/Ethereum before bundling. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via erc4337-userop-sim.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -768,7 +768,7 @@
     },
     {
       "name": "x402_asset_transfers",
-      "description": "Fetch recent incoming and outgoing ERC-20 asset transfers for an EVM address (standard getAssetTransfers schema) across Ethereum, Base, Arbitrum, Optimism or Polygon. Cost: 0.030 USDC via HTTP 402. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via asset-transfers.",
+      "description": "Fetch recent incoming and outgoing ERC-20 asset transfers for an EVM address (standard getAssetTransfers schema) across Ethereum, Base, Arbitrum, Optimism or Polygon. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via asset-transfers.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1618,7 +1618,7 @@
     },
     {
       "name": "x402_ai_decision_receipt",
-      "description": "Issue a tamper-evident EU AI Act Art. 12 & 58 decision receipt combining promptHash and decisionHash, signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s and anchored to Ethereum block with 0s Zero-Logs. Cost: 0.25 USDC via HTTP 402. Cost: 0.25 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via ai-decision-receipt.",
+      "description": "Issue a tamper-evident EU AI Act Art. 12 & 58 decision receipt combining promptHash and decisionHash, signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s and anchored to Ethereum block with 0s Zero-Logs. Cost: 0.25 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via ai-decision-receipt.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1664,7 +1664,7 @@
     },
     {
       "name": "x402_proof_of_solvency_pqc",
-      "description": "Verify live on-chain balance and block height for an EVM address and issue an institutional Proof of Solvency certificate signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s (0s Zero-Logs). Cost: 150.00 USDC via HTTP 402. Cost: 150.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via proof-of-solvency-pqc.",
+      "description": "Verify live on-chain balance and block height for an EVM address and issue an institutional Proof of Solvency certificate signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s (0s Zero-Logs). Cost: 150.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via proof-of-solvency-pqc.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1710,7 +1710,7 @@
     },
     {
       "name": "x402_pqc_a4_certificate",
-      "description": "Issue a printable DIN A4 Post-Quantum certificate (HTML + signed JSON + RFC 3161 TSA) for any client SHA-256 hash with 0s Zero-Logs. Cost: 195.00 USDC via HTTP 402. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-a4-certificate.",
+      "description": "Issue a printable DIN A4 Post-Quantum certificate (HTML + signed JSON + RFC 3161 TSA) for any client SHA-256 hash with 0s Zero-Logs. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-a4-certificate.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2078,7 +2078,7 @@
     },
     {
       "name": "x402_pqc_dual_seal",
-      "description": "Issue an institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s) with eIDAS/GDPR zero-retention notice. Cost: 250.00 USDC via HTTP 402. Cost: 250.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-dual-seal.",
+      "description": "Issue an institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s) with eIDAS/GDPR zero-retention notice. Cost: 250.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-dual-seal.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
