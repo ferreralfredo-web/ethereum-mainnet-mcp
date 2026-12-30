@@ -384,7 +384,7 @@
     },
     {
       "name": "x402_tx_nonce_sim",
-      "description": "Check the current account nonce and estimate safe gas limit for a pending transaction from an address. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Check latest vs pending account nonce, gas price, and ETH balance sufficiency on a target EVM chain (paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char sender address), optional chain (ethereum default, arbitrum, base, optimism, polygon), and optional gasLimit (integer gas units, default 21000, used to compute total required ETH fee). Use for nonce and fee readiness; use x402_simulate for eth_call dry-run execution or x402_guard_tx for pre-sign safety/OFAC checks. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -838,7 +838,7 @@
     },
     {
       "name": "x402_erc20_balances",
-      "description": "List native ETH and major ERC-20 token balances for an address. Use for balances only; use x402_address_profile for combined balances, nonce, contract type, and AML risk. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "List native ETH and major ERC-20 token balances for an address. Pass required address (0x-prefixed 42-char EVM wallet or contract address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for balances only; use x402_address_profile for combined balances, nonce, contract type, and AML risk. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3102,7 +3102,7 @@
     },
     {
       "name": "x402_tax_valuation_proof",
-      "description": "Generate a historical on-chain valuation proof compliant with EU MiCA / IFRS signed by our secp256k1 oracle. Cost: 350.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Generate a historical on-chain fiat valuation and balance snapshot proof compliant with EU MiCA, IFRS, and Spanish Model-721, signed with secp256k1 + NIST FIPS 204 + FIPS 205 (paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char EVM wallet), optional chain (ethereum default, arbitrum, base, optimism, polygon), optional blockNumber (latest default or historical block height), and optional currency (EUR default or USD). Use for fiscal/accounting valuation certificates; use x402_proof_of_solvency_pqc for institutional treasury solvency or x402_erc20_balances for lightweight live balances. Cost: 350.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3502,7 +3502,7 @@
     },
     {
       "name": "x402_privacy_exposure_audit",
-      "description": "Perform a zero-log on-chain OPSEC and privacy exposure audit for any address, scoring address reuse, public balance visibility, and direct EOA graph linkage. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Perform a zero-log on-chain OPSEC and privacy exposure audit scoring address reuse, public balance visibility, and EOA clustering linkage. Pass required address (0x-prefixed 42-char EVM address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for privacy/OPSEC exposure scoring; use x402_wallet_risk_report for signed KYT/OFAC compliance reports or x402_tx_graph_trace for hop-by-hop transfer tracing. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3698,7 +3698,7 @@
     },
     {
       "name": "x402_protocol_health_cert",
-      "description": "Issue a real-time protocol solvency and smart contract risk certificate signed by our secp256k1 oracle. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a real-time protocol solvency, TVL, and smart contract risk certificate signed by our secp256k1 oracle for a target EVM network (paid via x402 USDC on Base). Pass required protocolAddress (0x-prefixed 42-char DeFi protocol contract) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for overall protocol health certificates; use x402_reserve_proof to audit token supply against specific reserve vaults or x402_audit for raw bytecode exploit scanning. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3838,7 +3838,7 @@
     },
     {
       "name": "x402_verify_payment",
-      "description": "Confirm whether a mined txHash transferred at least minAmount of asset (USDC/ETH) to recipient, returning verified=true if matched or false if below minAmount/wrong recipient. Use for simple payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover signature. Cost: 0.30 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Confirm whether a mined transaction transferred at least minAmount of asset to recipient, returning verified=true if matched or false otherwise. Pass required txHash (0x-prefixed 66-char hash), optional chain (ethereum default, arbitrum, base, optimism, polygon), optional recipient (0x-prefixed 42-char address), optional minAmount (0 default), and optional asset (USDC default or ETH). Use for simple payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover signature. Cost: 0.30 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4444,7 +4444,7 @@
     },
     {
       "name": "x402_web_extract",
-      "description": "Fetch a public HTTPS URL (rejecting private/internal IPs via SSRF filtering) and extract clean readable text and Markdown stripped of HTML boilerplate. Use for clean content extraction; use x402_pqc_wrap (0.10 USDC) when you need a NIST FIPS 205 SLH-DSA notarized HTTP response. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch a public HTTPS URL (rejecting private/internal IPs via SSRF filtering) and extract clean readable text and Markdown stripped of HTML boilerplate. Pass required url (public https:// URI). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 Base USDC PAYMENT-SIGNATURE header or a prepaid X-402-Pass / X-X402-Session token. Use for clean content extraction; use x402_pqc_wrap (0.10 USDC) when you need a NIST FIPS 205 SLH-DSA notarized HTTP response. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,

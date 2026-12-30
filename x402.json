@@ -2152,7 +2152,7 @@
       "chainId": 8453,
       "maxAmountRequired": "300000",
       "resource": "https://ferreralfredo.com/x402/verify-payment",
-      "description": "Merchant Crypto Checkout & On-Chain Receipt Verifier (ETH & USDC across ETH/ARB/Base)",
+      "description": "Merchant Crypto Checkout & On-Chain Receipt Verifier (ETH & USDC across Ethereum, Arbitrum, Base, Optimism & Polygon)",
       "mimeType": "application/json",
       "payTo": "0x7afc67828b64021f4cfcd2f64e14d828c6659d84",
       "outputSchema": {
