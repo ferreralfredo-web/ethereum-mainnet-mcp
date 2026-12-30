@@ -2277,7 +2277,7 @@
     },
     {
       "name": "x402_pqc_smart_sla",
-      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block (paid via x402 USDC on Base; non-idempotent). Pass required subscriberId (1-128 chars, e.g. 'erc8004:90124'), optional tier ('standard', 'pro' default, or 'enterprise'), and optional days (integer 1-365, default 30). Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Non-idempotent and non-refundable once issued; rejects invalid subscriber IDs with HTTP 400. Use for formal SLA provisioning; use x402_evm_rpc for one-off RPC queries, or x402_pass_100 and x402_agent_cluster for prepaid API call quotas. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2335,7 +2335,7 @@
     },
     {
       "name": "x402_pqc_cosign",
-      "description": "Co-sign a two-party agreement and deliverable digest pair with NIST FIPS 205 SLH-DSA anchored to the selected chain block height with zero logs. Client must pre-compute agreementHash and deliverableHash locally so plaintext never leaves the client; non-idempotent and non-refundable once issued, rejecting malformed hashes or party IDs with HTTP 400. Use for non-custodial bilateral compliance receipts; use x402_escrow for conditional USDC locking. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Co-sign a two-party agreement and deliverable digest pair with NIST FIPS 205 SLH-DSA anchored to the selected anchoring chain (distinct from HTTP 402 payment networks) with zero logs. Client must pre-compute agreementHash and deliverableHash locally so plaintext never leaves the client; non-idempotent and non-refundable once issued, rejecting malformed hashes or party IDs with HTTP 400 (do not auto-retry payment on timeout). Use for non-custodial bilateral compliance receipts; use x402_escrow for conditional USDC locking. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2407,7 +2407,7 @@
     },
     {
       "name": "x402_pqc_rpc_proof",
-      "description": "Execute a non-idempotent read-only eth_* JSON-RPC state query on Ethereum, Base, or Arbitrum and sign the block number and result with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base, Polygon, or Monad; target RPC query chains are independent of HTTP 402 payment settlement networks). Pass required method (read-only eth_* method such as eth_blockNumber, eth_getBalance, or eth_call), optional chain (ethereum default, base, or arbitrum), and optional params (JSON-RPC positional array, max 16 items). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header; do not auto-retry with a new payment on timeout. Use instead of standard evm-rpc (0.004 USDC) only when cryptographic post-quantum state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only eth_* JSON-RPC state query on the target chain and sign the block number and result with NIST FIPS 205 SLH-DSA. Target RPC query chain is independent of HTTP 402 payment networks; rejects state-mutating methods with HTTP 400 and never auto-retries payment on timeout. Use instead of x402_evm_rpc only when post-quantum cryptographic state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2691,7 +2691,7 @@
     },
     {
       "name": "x402_sentinel",
-      "description": "Run an all-in-one pre-execution security bundle combining eth_call simulation, internal call trace, and address intel in one call. Use when you want simulation + trace + intel together; use x402_guard_tx for graduated human-confirmation challenges. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run an all-in-one pre-execution security bundle combining eth_call simulation, internal call trace, and target address intel on the selected execution chain (independent of HTTP 402 payment settlement networks). Use when you want simulation, trace, and intel together; use x402_guard_tx for graduated human-confirmation challenges. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3775,7 +3775,7 @@
     },
     {
       "name": "x402_protocol_health_cert",
-      "description": "Issue a real-time protocol solvency, TVL, and smart contract risk certificate signed by our secp256k1 oracle for a target EVM network (paid via x402 USDC on Base). Pass required protocolAddress (0x-prefixed 42-char DeFi protocol contract) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for overall protocol health certificates; use x402_reserve_proof to audit token supply against specific reserve vaults or x402_audit for raw bytecode exploit scanning. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a real-time DeFi protocol solvency, TVL, and smart contract risk certificate signed by our secp256k1 oracle on the target chain without modifying on-chain state. Rejects invalid protocolAddress values with HTTP 400. Use for overall protocol health certificates; use x402_reserve_proof to audit token supply against specific reserve vaults or x402_audit for raw bytecode exploit scanning. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4394,7 +4394,7 @@
     },
     {
       "name": "x402_sig_auditor",
-      "description": "Audit an off-chain EIP-712 typed data payload or Permit2 approval structure for phishing and unlimited token spend risks before signing, returning a verdict signed with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base). Pass required typedData (EIP-712 structured JSON object). Use for off-chain signature/Permit2 payload inspection; use x402_audit for on-chain contract bytecode or x402_safe_intent for transaction simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit an off-chain EIP-712 typed data object (domain, types, primaryType, message) or Permit2 approval structure for phishing and unlimited token spend risks before signing, returning a verdict signed with NIST FIPS 205 SLH-DSA. Rejects malformed JSON with HTTP 400; retry HTTP 402 with PAYMENT-SIGNATURE and never auto-retry payment on timeout. Use for off-chain signature and Permit2 inspection; use x402_audit for on-chain contract bytecode or x402_safe_intent for transaction simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
