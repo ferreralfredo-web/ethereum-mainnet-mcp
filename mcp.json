@@ -1192,7 +1192,7 @@
     },
     {
       "name": "x402_allowance",
-      "description": "Scan active ERC-20 and Permit2 token spending approvals granted by an owner address to DEX routers and contracts, flagging unlimited allowances (defined as allowance >= 2^128, including MAX_UINT256, paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char owner wallet address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use before interacting with DeFi protocols or auditing approval exposure; use x402_erc20_balances for token holdings, x402_sig_auditor for off-chain EIP-712/Permit2 signatures, or x402_safe_intent for pre-sign transaction calldata simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Scan active ERC-20 and Permit2 spending approvals granted by owner address across major tokens and DEX routers on the target chain, flagging unlimited allowances (>= 2^128, including MAX_UINT256) (paid via x402 USDC on Base; charges 0.035 USDC per call; returns empty/zero exposure if no approvals exist). Use before interacting with DeFi protocols or auditing wallet approval exposure; use x402_erc20_balances for token holdings, x402_sig_auditor for off-chain EIP-712/Permit2 signatures, or x402_safe_intent for pre-sign transaction calldata simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1660,7 +1660,7 @@
     },
     {
       "name": "x402_ai_decision_receipt",
-      "description": "Issue a non-idempotent tamper-evident EU AI Act Art. 12 & 58 decision receipt binding promptHash and decisionHash, signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s and anchored to Ethereum block height with zero logs (paid via x402 USDC on Base). Pass required promptHash (64-char SHA-256 hex digest of input prompt/context) and required decisionHash (64-char SHA-256 hex digest of agent output/decision). Use to log pre-computed prompt/decision hash pairs; use x402_private_ai_oracle to run live LLM inference + sign output, x402_pqc_cert_t03 for formal Type 03 AI Act certificates, or x402_pqc_notarize for a single generic SHA-256 digest. Cost: 0.25 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent, tamper-evident EU AI Act (Arts. 12 & 58) decision receipt binding pre-computed promptHash and decisionHash digests, signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s and anchored to Ethereum block height with zero logs (paid via x402 USDC on Base; charges 0.25 USDC per call; returns HTTP 400 on malformed hash and is non-refundable once issued). Client must hash prompt and output locally before calling so plaintext never leaves the client. Use for lightweight per-decision audit logs; use x402_private_ai_oracle to run live LLM inference + sign output, x402_pqc_cert_t03 for formal Type 03 AI Act certificates, or x402_pqc_notarize for a single generic digest. Cost: 0.25 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2800,7 +2800,7 @@
     },
     {
       "name": "x402_ai_explain_tx",
-      "description": "Fetch a mined transaction on a target EVM network and generate a plain-language explanation of its token transfers, contract actions, and risk signals using local zero-logs Meimei GPU inference (paid via x402 USDC on Base). Pass required txHash (0x-prefixed 66-char mined transaction hash) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for human-readable AI explanations of mined transactions; use x402_decoded_tx_explain for fast structured JSON decoding without LLM inference, x402_tx_receipt for raw logs/status, or x402_trace for internal EVM call frames. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch a mined transaction on the target chain and generate a plain-language explanation of its token transfers, contract actions, and risk signals using local zero-logs Meimei GPU inference (paid via x402 USDC on Base; charges 0.150 USDC per call). Requires a confirmed mined txHash on the selected chain; rejects or returns not-found if the transaction is unmined, pending in mempool, or unknown. Use for human-readable AI explanations of mined transactions; use x402_decoded_tx_explain for fast structured JSON decoding without LLM inference, x402_tx_receipt for raw logs/status, or x402_trace for internal EVM call frames. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
