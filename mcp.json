@@ -714,9 +714,9 @@
       },
       "annotations": {
         "title": "Fast Tx Broadcast",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -1623,23 +1623,21 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "promptHash": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
+            "description": "Parameter 'promptHash' for ai-decision-receipt execution (optional if default is set)."
+          },
+          "decisionHash": {
+            "type": "string",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
+            "description": "Parameter 'decisionHash' for ai-decision-receipt execution (optional if default is set)."
           }
-        }
+        },
+        "required": [
+          "promptHash",
+          "decisionHash"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1656,9 +1654,9 @@
       },
       "annotations": {
         "title": "Ai Decision Receipt",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -1679,13 +1677,17 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'chain' for proof-of-solvency-pqc execution (optional if default is set)."
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x treasury EVM address"
           }
-        }
+        },
+        "required": [
+          "address"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1702,9 +1704,9 @@
       },
       "annotations": {
         "title": "Proof Of Solvency Pqc",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -2261,7 +2263,7 @@
     },
     {
       "name": "x402_pqc_cosign",
-      "description": "Multi-agent AI-to-AI escrow & compliance co-signature attested with NIST FIPS 205 SLH-DSA & Base/ETH block anchor Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cosign.",
+      "description": "Co-sign a two-party agreement and deliverable SHA-256 hash pair with NIST FIPS 205 SLH-DSA anchored to Ethereum/Base blocks. Use for compliance receipts; use x402_escrow for conditional USDC locking. Non-idempotent: charges 120.00 USDC. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cosign.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2316,9 +2318,9 @@
       },
       "annotations": {
         "title": "Pqc Cosign",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -3071,9 +3073,9 @@
       },
       "annotations": {
         "title": "Otc Desk Pass",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -4039,26 +4041,15 @@
     },
     {
       "name": "x402_session_open",
-      "description": "Open x402 v2 metered up-to streaming session (625 credits, 30d, X-X402-Session) Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via session-open.",
+      "description": "Open a 30-day metered x402 v2 streaming session (625 credits) returning an X-X402-Session token. Use for continuous streaming; use x402_pass_100 or x402_pass_500 for fixed call packs. Non-idempotent: charges 2.00 USDC. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via session-open.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "label": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "agent-session",
+            "description": "Parameter 'label' for session-open execution (optional if default is set)."
           }
         }
       },
@@ -4077,9 +4068,9 @@
       },
       "annotations": {
         "title": "Session Open",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -4131,7 +4122,7 @@
     },
     {
       "name": "x402_rfq",
-      "description": "Zero-mempool bare-metal DeFi intent RFQ solver with PQC-signed execution quote Cost: 0.060 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via rfq.",
+      "description": "Request a private, zero-mempool DeFi swap quote (expected output, price impact, route) for a token pair and amount without public mempool exposure, signed with NIST FIPS 205. Use for private RFQ quotes; use x402_dex_quote for public quotes. Cost: 0.060 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via rfq.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4146,13 +4137,23 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'chain' for rfq execution (optional if default is set)."
+          },
+          "pair": {
+            "type": "string",
+            "default": "ETH/USDC",
+            "description": "Parameter 'pair' for rfq execution (optional if default is set)."
+          },
+          "amountIn": {
+            "type": "number",
+            "default": 1.0,
+            "description": "Parameter 'amountIn' for rfq execution (optional if default is set)."
           }
-        }
+        },
+        "required": [
+          "pair",
+          "amountIn"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -4177,7 +4178,7 @@
     },
     {
       "name": "x402_proof_of_solvency",
-      "description": "MiCA/IFRS multi-asset on-chain treasury proof of solvency with Merkle root and NIST FIPS 205 attestation Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via proof-of-solvency.",
+      "description": "Verify live ETH/USDC treasury balances for an address on Ethereum/Base/Arbitrum and issue a NIST FIPS 205 SLH-DSA solvency attestation. Use for lightweight checks; use x402_proof_of_solvency_pqc for institutional dual-PQC certificates. Non-idempotent: charges 0.50 USDC. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via proof-of-solvency.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4192,13 +4193,17 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'chain' for proof-of-solvency execution (optional if default is set)."
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x treasury EVM address"
           }
-        }
+        },
+        "required": [
+          "address"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -4215,9 +4220,9 @@
       },
       "annotations": {
         "title": "Proof Of Solvency",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
