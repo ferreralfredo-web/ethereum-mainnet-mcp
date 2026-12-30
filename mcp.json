@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "x402_evm_rpc",
-      "description": "Execute any raw read-only Ethereum JSON-RPC method directly against bare-metal EU nodes on the target network (paid via x402 USDC on Base). Pass required method (e.g. eth_blockNumber, eth_call, eth_getLogs), optional network (ethereum default, arbitrum, base, optimism, polygon), optional params (positional JSON-RPC array, default []), and optional id (integer request ID, default 1). Use for custom low-level JSON-RPC calls; use x402_pqc_rpc_proof when NIST FIPS 205 SLH-DSA cryptographic proof of the RPC response is required, or specialized tools like x402_erc20_balances, x402_tx_receipt, and x402_contract_storage. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute any read-only Ethereum JSON-RPC method directly against bare-metal EU nodes on the target network. Target query network is independent of HTTP 402 payment settlement; rejects state-mutating methods such as eth_sendRawTransaction with HTTP 400. Use for custom low-level JSON-RPC calls; use x402_pqc_rpc_proof when NIST FIPS 205 SLH-DSA cryptographic proof is required, or specialized tools like x402_erc20_balances, x402_tx_receipt, and x402_contract_storage. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -176,23 +176,21 @@
     },
     {
       "name": "x402_ens",
-      "description": "Resolve a forward ENS domain (e.g., vitalik.eth) to its 0x Ethereum address or reverse-resolve a 0x address to its primary ENS name, returning resolver metadata and expiry status. Use for ENS lookups; do not use for token balances. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve a forward .eth ENS domain to its Ethereum address or reverse-resolve an Ethereum address to its primary ENS name, returning resolver metadata, expiry status, and basic address intelligence (paid via x402 USDC on Base; charges 0.012 USDC per call; returns resolved=false with address=null when the name is unregistered or has no resolver record). Pass either name (e.g. 'vitalik.eth') or address. Use for ENS lookups; use x402_erc20_balances for token holdings or x402_address_profile for full multi-asset + AML profiling. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "name": {
             "type": "string",
-            "examples": [
-              "vitalik.eth"
-            ],
-            "description": "ENS domain name or 0x address",
-            "minLength": 1
+            "description": "ENS domain name to forward-resolve (e.g., vitalik.eth)"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x EVM address to reverse-resolve (used if name is omitted)"
           }
-        },
-        "required": [
-          "name"
-        ]
+        }
       },
       "outputSchema": {
         "type": "object",
@@ -753,11 +751,28 @@
     },
     {
       "name": "x402_erc4337_userop_sim",
-      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for smart wallets and paymasters before bundler submission (paid via x402 USDC on Base). Pass required userOp (ERC-4337 UserOperation JSON object), optional chain (target EVM network whose EntryPoint state is simulated: ethereum default, arbitrum, base, optimism, polygon), and optional entryPoint (v0.6 or v0.7 EntryPoint address). Use specifically for ERC-4337 Account Abstraction UserOperations; use x402_simulate or x402_guard_tx for standard EOA EVM transactions. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for smart wallets and paymasters before bundler submission, returning deployment status, revert reason, and recommended call/verification gas limits (paid via x402 USDC on Base; charges 0.035 USDC per call; rejects invalid userOp.sender addresses with HTTP 400). Use specifically for ERC-4337 Account Abstraction UserOperations; use x402_simulate or x402_guard_tx for standard EOA EVM transactions. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "userOp": {
+            "type": "object",
+            "description": "ERC-4337 UserOperation payload containing at minimum sender (0x smart account address) and callData (0x hex)",
+            "properties": {
+              "sender": {
+                "type": "string",
+                "pattern": "^0x[a-fA-F0-9]{40}$"
+              },
+              "callData": {
+                "type": "string",
+                "default": "0x"
+              }
+            },
+            "required": [
+              "sender"
+            ]
+          },
           "chain": {
             "type": "string",
             "enum": [
@@ -767,14 +782,19 @@
               "optimism",
               "polygon"
             ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "default": "base",
+            "description": "Target EVM network whose EntryPoint state is simulated"
+          },
+          "entryPoint": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "default": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+            "description": "ERC-4337 EntryPoint v0.6 or v0.7 contract address"
           }
-        }
+        },
+        "required": [
+          "userOp"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -799,7 +819,7 @@
     },
     {
       "name": "x402_asset_transfers",
-      "description": "Scan historical incoming and outgoing ERC-20 token Transfer logs for an EVM address over a bounded recent block window with zero logs (paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char EVM address), optional chain (ethereum default, arbitrum, base, optimism, polygon), and optional blocks (lookback window 1-5000 blocks, default 500). Use for ERC-20 transfer history; use x402_erc20_balances for current token balances, x402_event_logs for raw contract event logs filtered by topic0, or x402_tx_graph_trace for single-transaction hop tracing. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Scan historical incoming and outgoing ERC-20 Transfer event logs for an address over a bounded recent block lookback window with zero logs (paid via x402 USDC on Base; charges 0.030 USDC per call; returns an empty transfer list if no ERC-20 movements occurred in the window). Use for recent ERC-20 transfer history; use x402_erc20_balances for current token balances, x402_event_logs for raw contract event logs filtered by topic0, or x402_tx_graph_trace for single-transaction hop tracing. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1192,7 +1212,7 @@
     },
     {
       "name": "x402_allowance",
-      "description": "Scan active ERC-20 and Permit2 spending approvals granted by owner address across major tokens and DEX routers on the target chain, flagging unlimited allowances (>= 2^128, including MAX_UINT256) (paid via x402 USDC on Base; charges 0.035 USDC per call; returns empty/zero exposure if no approvals exist). Use before interacting with DeFi protocols or auditing wallet approval exposure; use x402_erc20_balances for token holdings, x402_sig_auditor for off-chain EIP-712/Permit2 signatures, or x402_safe_intent for pre-sign transaction calldata simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Scan active ERC-20 and Permit2 spending approvals granted by an owner address across major tokens and DEX routers on the target chain. Flags unlimited allowances (>= 2^128, including MAX_UINT256) and returns zero exposure if no approvals exist. Use before DeFi interactions or wallet approval audits; use x402_erc20_balances for token holdings, x402_sig_auditor for off-chain Permit2/EIP-712 signatures, or x402_safe_intent for transaction calldata simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1704,7 +1724,7 @@
     },
     {
       "name": "x402_proof_of_solvency_pqc",
-      "description": "Verify live on-chain balance at current block height for an EVM address and issue a non-idempotent institutional Proof of Solvency certificate signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s (zero logs). Pass required address (0x-prefixed 42-char treasury address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 Base USDC PAYMENT-SIGNATURE header or X-402-Pass token (rejects invalid address or unpaid calls). Use for institutional dual-PQC solvency certificates; use x402_proof_of_solvency (0.50 USDC) for lightweight SLH-DSA treasury checks, x402_reserve_proof for multi-vault reserve ratios, or x402_pqc_a4_certificate for printable DIN A4 seals. Cost: 150.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify live native on-chain balance at current block height for a treasury address on the selected chain and issue a non-idempotent institutional Proof of Solvency certificate signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s with zero logs. Returns HTTP 400 on invalid address and is non-refundable once issued. Use for institutional dual-PQC solvency certificates; use x402_proof_of_solvency for lightweight SLH-DSA checks, x402_reserve_proof for multi-vault reserve ratios, or x402_pqc_a4_certificate for printable DIN A4 seals. Cost: 150.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2315,7 +2335,7 @@
     },
     {
       "name": "x402_pqc_cosign",
-      "description": "Co-sign a two-party agreement and deliverable SHA-256 hash pair with NIST FIPS 205 SLH-DSA anchored to Ethereum, Base, or Arbitrum blocks. Pass required partyA, partyB, 64-char SHA-256 agreementHash, 64-char SHA-256 deliverableHash, and optional chain (ethereum, base default, or arbitrum). Use for non-custodial compliance receipts; use x402_escrow for conditional USDC locking. Non-idempotent: each call creates a new co-signature. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Co-sign a two-party agreement and deliverable digest pair with NIST FIPS 205 SLH-DSA anchored to the selected chain block height with zero logs. Client must pre-compute agreementHash and deliverableHash locally so plaintext never leaves the client; non-idempotent and non-refundable once issued, rejecting malformed hashes or party IDs with HTTP 400. Use for non-custodial bilateral compliance receipts; use x402_escrow for conditional USDC locking. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
