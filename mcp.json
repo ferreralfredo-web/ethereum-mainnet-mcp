@@ -1295,7 +1295,7 @@
     },
     {
       "name": "x402_mev",
-      "description": "Analyze current block MEV activity, priority fee spikes, and sandwich risk before submitting DEX swaps. Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Analyze current block MEV activity, priority fee spikes, and sandwich risk before submitting DEX swaps (paid via x402 USDC on Base, Polygon, or Monad). Pass optional chain (target EVM network analyzed: ethereum default, arbitrum, base, optimism, polygon; distinct from HTTP 402 payment chains). Use for block-level MEV telemetry; use x402_mev_shield_sim to simulate private/protected routing for a specific swap payload or x402_mempool_watch for raw pending transaction congestion. Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1975,7 +1975,7 @@
     },
     {
       "name": "x402_pqc_cert_t05",
-      "description": "Capture a zero-logs forensic snapshot of a public HTTPS URL and issue a Type 05 timestamped integrity certificate signed with NIST FIPS 204 + FIPS 205. Use for web evidence snapshots; use x402_pqc_wrap for lightweight API response notarization. Non-idempotent: each call charges 89.00 USDC. Cost: 89.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Capture a zero-logs forensic snapshot of a public HTTPS URL and issue a Type 05 timestamped integrity certificate signed with NIST FIPS 204 + FIPS 205. Pass required targetUrl (public https:// URI) and optional context (audit label, max 160 chars). Use for web evidence snapshots; use x402_pqc_cert_t02 for TLS audits, x402_pqc_cert_t03 for AI Act logs, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t06 for encrypted envelopes, or x402_pqc_wrap for lightweight API notarization. Non-idempotent: each call issues a unique certificate. Cost: 89.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2315,7 +2315,7 @@
     },
     {
       "name": "x402_pqc_cosign",
-      "description": "Co-sign a two-party agreement and deliverable SHA-256 hash pair with NIST FIPS 205 SLH-DSA anchored to Ethereum/Base blocks. Use for compliance receipts; use x402_escrow for conditional USDC locking. Non-idempotent: charges 120.00 USDC. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Co-sign a two-party agreement and deliverable SHA-256 hash pair with NIST FIPS 205 SLH-DSA anchored to Ethereum, Base, or Arbitrum blocks. Pass required partyA, partyB, 64-char SHA-256 agreementHash, 64-char SHA-256 deliverableHash, and optional chain (ethereum, base default, or arbitrum). Use for non-custodial compliance receipts; use x402_escrow for conditional USDC locking. Non-idempotent: each call creates a new co-signature. Cost: 120.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2908,7 +2908,7 @@
     },
     {
       "name": "x402_escrow",
-      "description": "Create, inspect, or release an agent-to-agent conditional escrow with SHA-256 deliverable verification and secp256k1 oracle proof. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Create, inspect, or irreversibly release an agent-to-agent conditional USDC escrow with SHA-256 deliverable verification and secp256k1 oracle proof (paid via x402 USDC on Base, Polygon, or Monad; non-idempotent for create/release). Pass required action ('create', 'release', or 'status' default), escrowId (required for 'release'/'status'), buyer, seller, amountUsdc, and 64-char SHA-256 expectedHash (all required for 'create'), plus proofPayload (required for 'release'). Prerequisite: compute expectedHash before 'create' and inspect via 'status' before 'release'. Warning: 'release' is irreversible once settled. Use for conditional fund locking; use x402_pqc_cosign for non-custodial compliance receipts. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3111,7 +3111,7 @@
     },
     {
       "name": "x402_otc_desk_pass",
-      "description": "Mint a 30-day institutional OTC desk pass with 300 RPS priority routing across EU bare-metal nodes. Cost: 1500.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Mint a non-idempotent 30-day institutional OTC desk API key (X-402-Pass) granting 300 RPS priority routing across EU bare-metal nodes (paid via x402 USDC on Base, Polygon, or Monad). Pass required wallet (0x-prefixed 42-char EVM address bound to the pass). Prerequisite: verify payer wallet holds >= 1500.00 USDC plus gas on Base, Polygon, or Monad before calling; non-refundable. Use for high-frequency 300 RPS institutional desks; use x402_pass_100 (100 calls), x402_pass_500 (500 calls), x402_credits (1,000 units), or x402_agent_cluster (10,000 calls) for standard workloads. Cost: 1500.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4964,7 +4964,7 @@
     },
     {
       "name": "x402_webhook_30d",
-      "description": "Activate a 30-day managed HTTPS webhook monitor delivering HMAC-SHA256 signed JSON alerts for address activity. Non-idempotent: each call charges 25.00 USDC and registers a new 30-day subscription. Cost: 25.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Activate a 30-day managed HTTPS webhook monitor delivering HMAC-SHA256 signed JSON alerts for on-chain address activity. Pass required address (0x-prefixed 42-char EVM address), required webhook (public https:// callback URL), and optional email for delivery alerts. Use for persistent 30-day push monitoring; use x402_whale_watch for lightweight single-address large-transfer streams or x402_asset_transfers for on-demand historical queries. Non-idempotent: each call registers a new 30-day subscription. Cost: 25.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
