@@ -272,7 +272,7 @@
     },
     {
       "name": "x402_tx_receipt",
-      "description": "Fetch the raw mined transaction receipt, execution status (success/reverted), gas used, block number, and event logs (paid via x402 USDC on Base). Pass required hash (0x-prefixed 66-char transaction hash) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for raw mined receipt and logs of one transaction; use x402_decoded_tx_explain for decoded method/value JSON, x402_ai_explain_tx for plain-language summaries, x402_event_logs for multi-block log scans, or x402_tx_finality_proof for signed finality receipts. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch the raw mined transaction receipt, execution status (success or reverted), gas used, block number, and event logs on the target chain. Returns null or not-found if the transaction is unmined, pending in mempool, or unknown. Use for raw mined receipt and logs of one transaction; use x402_decoded_tx_explain for decoded method/value JSON, x402_ai_explain_tx for plain-language summaries, x402_event_logs for multi-block log scans, or x402_tx_finality_proof for signed finality receipts. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -751,7 +751,7 @@
     },
     {
       "name": "x402_erc4337_userop_sim",
-      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for smart wallets and paymasters before bundler submission, returning deployment status, revert reason, and recommended call/verification gas limits (paid via x402 USDC on Base; charges 0.035 USDC per call; rejects invalid userOp.sender addresses with HTTP 400). Use specifically for ERC-4337 Account Abstraction UserOperations; use x402_simulate or x402_guard_tx for standard EOA EVM transactions. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for smart wallets and paymasters on the target chain (independent of HTTP 402 payment networks). Returns deployment status, revert reason, and recommended call/verification gas limits; rejects invalid userOp.sender addresses with HTTP 400. Use specifically for ERC-4337 UserOperations; use x402_simulate or x402_guard_tx for standard EOA transactions. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -933,7 +933,7 @@
     },
     {
       "name": "x402_guard_tx",
-      "description": "Evaluate transaction safety before signing via eth_call dry-run, bytecode inspection, OFAC check, and slippage rules, returning SAFE/WARN/CRITICAL plus a secp256k1 challenge code. Use as a pre-sign firewall; use x402_simulate for raw dry-run output only. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Evaluate transaction safety before signing via eth_call dry-run, bytecode inspection, OFAC check, and slippage rules on the target chain (independent of HTTP 402 payment networks). Returns a SAFE/WARN/CRITICAL verdict plus a signed secp256k1 challenge code used as cryptographic proof of human or policy approval on risky calls; rejects invalid addresses with HTTP 400. Use as a pre-sign firewall; use x402_simulate for raw dry-run output only. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1093,7 +1093,7 @@
     },
     {
       "name": "x402_abi_fetch",
-      "description": "Resolve EIP-1967/EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata for an EVM contract address (paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char smart contract address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for contract interface and proxy discovery; use x402_contract_storage to read raw 32-byte storage slots or x402_decode to decode hex transaction calldata. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata for an address on the target chain. Returns empty selectors and EOA classification if the address has no deployed contract bytecode; rejects invalid addresses with HTTP 400. Use for contract interface and proxy discovery; use x402_contract_storage to read raw 32-byte storage slots or x402_decode to decode hex transaction calldata. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1491,7 +1491,7 @@
     },
     {
       "name": "x402_intel",
-      "description": "Classify an address as EOA or SMART_CONTRACT, returning bytecode size, transaction count, and deployment metadata. Use for contract metadata; use x402_address_profile for full portfolio + AML. Cost: 0.065 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Classify an address as EOA or SMART_CONTRACT on the target chain (independent of HTTP 402 payment networks), returning bytecode size, transaction count, and deployment metadata. Rejects invalid addresses with HTTP 400; retry HTTP 402 with PAYMENT-SIGNATURE. Use for contract metadata; use x402_address_profile for full portfolio and AML screening. Cost: 0.065 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3070,7 +3070,7 @@
     },
     {
       "name": "x402_whale_dark_exec",
-      "description": "Execute a non-idempotent large order privately via bare-metal P2P routing with tranche splitting and pre-trade slippage analysis without public mempool exposure to prevent MEV frontrunning (paid via x402 USDC on Base; on-chain execution occurs on the target EVM chain). Pass required rawTx (0x-prefixed signed RLP raw transaction hex), optional slices (integer tranche count 1-10, default 3), and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for private multi-slice large order execution; use x402_private_tx (0.150 USDC) for single-transaction private builder submission, x402_fast_tx_broadcast (0.040 USDC) for standard P2P broadcast, or x402_institutional_desk (1.50 USDC) for read-only TWAP routing quotes. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a non-idempotent large order privately via bare-metal P2P routing with tranche splitting and pre-trade slippage analysis without public mempool exposure. Executes on the target chain (independent of HTTP 402 payment networks); aborts remaining slices and returns per-tranche status if an earlier slice reverts or fails pre-flight checks (never auto-retry payment on timeout). Use for private multi-slice large order execution; use x402_private_tx for single-transaction private builder submission, x402_fast_tx_broadcast for standard P2P broadcast, or x402_institutional_desk for read-only TWAP routing quotes. Cost: 6.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3832,7 +3832,7 @@
     },
     {
       "name": "x402_verify_settlement",
-      "description": "Verify an on-chain payment by txHash against recipient and minAmount, and issue an EIP-191 secp256k1 ecrecover cryptographic settlement certificate (verify signer at /.well-known/oracle-signer.json). Use when you need an on-chain verifiable Solidity ecrecover proof; use x402_verify_payment for a simple boolean check. Cost: 0.0666 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify a mined on-chain payment by txHash against recipient and minAmount on the target chain, binding an optional dealId reference into an EIP-191 secp256k1 ecrecover cryptographic settlement certificate (verify signer at /.well-known/oracle-signer.json). Returns verified=false or HTTP 400 if the transaction is unmined, reverted, unknown, or fails the payment threshold. Use when you need a Solidity-verifiable ecrecover proof; use x402_verify_payment for a simple boolean check. Cost: 0.0666 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3915,7 +3915,7 @@
     },
     {
       "name": "x402_verify_payment",
-      "description": "Confirm whether a mined transaction transferred at least minAmount of asset to recipient, returning verified=true if matched or false otherwise. Pass required txHash (0x-prefixed 66-char hash), optional chain (ethereum default, arbitrum, base, optimism, polygon), optional recipient (0x-prefixed 42-char address), optional minAmount (0 default), and optional asset (USDC default or ETH). Use for simple payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover signature. Cost: 0.30 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Confirm whether a mined transaction on the target chain transferred at least minAmount of the selected asset to recipient, returning verified=true if matched. Returns verified=false if the transaction is unmined, pending, reverted, unknown, or below minAmount. Use for simple boolean payment confirmation; use x402_verify_settlement when you need a secp256k1 ecrecover cryptographic settlement proof. Cost: 0.30 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4637,7 +4637,7 @@
     },
     {
       "name": "x402_dex_quote",
-      "description": "Calculate expected output amount and price impact for swapping amountIn of a token pair on Uniswap V3. Use for read-only quoting; use x402_build_swap_tx to generate executable calldata. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Calculate expected output amount and price impact for swapping amountIn (in base token decimal units) of a BASE/QUOTE pair on Uniswap V3 on the target chain (independent of HTTP 402 payment networks). Rejects unsupported pairs or non-positive amounts with HTTP 400. Use for read-only swap quotes; use x402_build_swap_tx to generate executable calldata. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4739,7 +4739,7 @@
     },
     {
       "name": "x402_address_profile",
-      "description": "Aggregate EOA/contract classification, native + ERC-20 balances, nonce, and AML risk score in one call. Use for complete account overview; use individual tools if you only need balances or nonce. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Aggregate EOA or smart contract classification, native and ERC-20 balances, nonce, and AML risk score for an address on the target chain in one call. Rejects invalid addresses with HTTP 400; on HTTP 402, retry with PAYMENT-SIGNATURE or prepaid pass headers. Use for a complete account overview; use x402_erc20_balances or x402_aml_screen if you only need balances or sanctions screening. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
