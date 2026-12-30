@@ -176,7 +176,7 @@
     },
     {
       "name": "x402_ens",
-      "description": "Resolve a forward .eth ENS domain to its Ethereum address or reverse-resolve an Ethereum address to its primary ENS name, returning resolver metadata, expiry status, and basic address intelligence (paid via x402 USDC on Base; charges 0.012 USDC per call; returns resolved=false with address=null when the name is unregistered or has no resolver record). Pass either name (e.g. 'vitalik.eth') or address. Use for ENS lookups; use x402_erc20_balances for token holdings or x402_address_profile for full multi-asset + AML profiling. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve a forward ENS domain to its Ethereum Mainnet address or reverse-resolve an Ethereum address to its primary ENS name, returning resolver metadata, expiry status, and basic address intelligence. Queries Ethereum Mainnet regardless of the HTTP 402 settlement network; returns resolved=false with address=null when unregistered or unset, and rejects requests missing both name and address with HTTP 400. Use x402_erc20_balances for token holdings or x402_address_profile for full multi-asset and AML profiling. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -329,7 +329,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "Query current sqrtPriceX96, tick, and liquidity reserves directly from a Uniswap V3/V2 pool contract address on a target EVM network (paid via x402 USDC on Base). Pass required pool (0x-prefixed 42-char pool contract address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for fast unsigned raw pool state; use x402_pool_price_quote when dual-PQC NIST FIPS 204 + FIPS 205 signatures are required, x402_dex_quote to calculate swap output and price impact, or x402_cross_chain_arb to compare multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query live sqrtPriceX96, tick, and liquidity reserves directly from a deployed Uniswap V2 or V3 pool contract on the target chain (independent of HTTP 402 payment networks). Rejects non-pool addresses or unsupported contracts with HTTP 400; on HTTP 402, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use for fast unsigned pool state; use x402_pool_price_quote for dual-PQC signed quotes, x402_dex_quote for swap output calculation, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -819,7 +819,7 @@
     },
     {
       "name": "x402_asset_transfers",
-      "description": "Scan historical incoming and outgoing ERC-20 Transfer event logs for an address over a bounded recent block lookback window with zero logs (paid via x402 USDC on Base; charges 0.030 USDC per call; returns an empty transfer list if no ERC-20 movements occurred in the window). Use for recent ERC-20 transfer history; use x402_erc20_balances for current token balances, x402_event_logs for raw contract event logs filtered by topic0, or x402_tx_graph_trace for single-transaction hop tracing. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Scan historical incoming and outgoing ERC-20 Transfer logs for an address across a single unpaginated lookback window from latest minus blocks to latest on the target chain (independent of HTTP 402 payment networks) with zero logs. Returns an empty transfer list if no ERC-20 movements occurred in that window; rejects invalid addresses or out-of-range block counts with HTTP 400. Use for recent ERC-20 transfer history; use x402_erc20_balances for current token balances, x402_event_logs for raw contract events filtered by topic0, or x402_tx_graph_trace for single-transaction hop tracing. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1886,7 +1886,7 @@
     },
     {
       "name": "x402_pqc_cert_t03",
-      "description": "Issue a non-idempotent Type 03 EU AI Act (Arts. 12 & 58) decision traceability and integrity certificate signed with NIST FIPS 204 + FIPS 205 for AI model outputs or agent logs (do not auto-retry with a new payment on timeout). Pass required decisionHash (64-char SHA-256 hex digest), optional modelId, and optional context label. Use specifically for formal EU AI Act compliance certificates; use x402_ai_decision_receipt (0.25 USDC) for lightweight per-decision receipts, x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t05 for web snapshots, or x402_pqc_cert_t06..t06l for ML-KEM-768 encrypted envelopes. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a Type 03 EU AI Act (Arts. 12 & 58) decision traceability and integrity certificate signed with NIST FIPS 204 + FIPS 205 for AI model outputs or agent logs. Client must pre-compute decisionHash locally so plaintext never leaves the client; optional modelId and context are embedded as auditable metadata in the signed certificate. Rejects malformed digests with HTTP 400 and is non-refundable once issued (do not auto-retry payment on timeout). Use specifically for formal EU AI Act compliance certificates; use x402_ai_decision_receipt (0.25 USDC) for lightweight per-decision receipts, x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t05 for web snapshots, or x402_pqc_cert_t06..t06l for ML-KEM-768 encrypted envelopes. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4796,7 +4796,7 @@
     },
     {
       "name": "x402_aml_screen",
-      "description": "Screen an address against OFAC sanctions and exploit blacklists, returning sanctioned boolean and risk score. Use for compliance check; use x402_due_diligence for full behavioral audit. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Screen an address against OFAC sanctions and exploit blacklists on the target chain, returning sanctioned status and risk score. The chain parameter selects the inspected EVM network (ethereum, arbitrum, base, optimism, or polygon), whereas Base, Polygon, and Monad are strictly HTTP 402 payment settlement networks. Rejects invalid addresses with HTTP 400; if HTTP 402 payment fails or wallet funds are insufficient, abort and report the payment error rather than retrying. Use for fast compliance screening; use x402_due_diligence for a full behavioral and bytecode audit. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
