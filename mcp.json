@@ -1898,7 +1898,7 @@
     },
     {
       "name": "x402_pqc_cert_t04",
-      "description": "Issue a Type 04 software release and source code authorship seal signed with NIST FIPS 204 + FIPS 205 for a repository commit or build artifact SHA-256 digest. Use for software releases; use x402_pqc_a4_certificate for general DIN A4 document certificates. Non-idempotent: each call charges 95.00 USDC. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent Type 04 software release and source code authorship seal signed with NIST FIPS 204 + FIPS 205. Pass required digest (64-char SHA-256 hex of the release archive or commit), required version (release tag such as v2.8.0), and optional repo identifier. Use for software releases; use x402_pqc_a4_certificate for general DIN A4 document certificates. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2543,7 +2543,7 @@
     },
     {
       "name": "x402_safe_exec_bundle",
-      "description": "Run a read-only pre-execution safety bundle combining anti-drainer simulation (eth_call + bytecode/OFAC checks) and pending-block MEV sandwich risk analysis in one signed verdict without broadcasting any transaction. Use before signing high-value transactions; use x402_private_tx to broadcast a signed raw tx, x402_sentinel for simulation/trace without MEV percentiles, or x402_guard_tx for human-confirmation challenges. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run a read-only pre-execution safety bundle combining anti-drainer simulation (eth_call + bytecode/OFAC checks) and pending-block MEV sandwich risk analysis in one signed verdict without broadcasting. Pass required to (0x-prefixed 42-char destination address), optional chain (ethereum default, arbitrum, base, optimism, polygon), optional from sender address, optional hex data (0x default), and optional value in Wei (0x0 default). Use before signing high-value transactions; use x402_private_tx to broadcast a signed raw tx, x402_sentinel for simulation/trace without MEV percentiles, or x402_guard_tx for human-confirmation challenges. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4844,7 +4844,7 @@
     },
     {
       "name": "x402_due_diligence",
-      "description": "Run an aggregated counterparty audit combining OFAC AML screening, bytecode risk scan, contract age, and tx history (returns partial data if a sub-check times out). Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run an aggregated counterparty audit combining OFAC AML screening, bytecode risk scan, contract age, and tx history (returns partial data if a sub-check times out). Pass required address (0x-prefixed 42-char EVM address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
