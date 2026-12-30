@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "x402_evm_rpc",
-      "description": "Execute any read-only Ethereum JSON-RPC method directly against bare-metal EU nodes on the target network. Target query network is independent of HTTP 402 payment settlement, while params must match the positional Ethereum JSON-RPC signature for method (or [] for zero-arg calls). Rejects state-mutating methods or oversized eth_getLogs block ranges with HTTP 400 and enforces standard rate limits (HTTP 429 on bursts). Use for custom low-level JSON-RPC calls; use x402_pqc_rpc_proof when NIST FIPS 205 SLH-DSA cryptographic proof is required, or specialized tools like x402_erc20_balances, x402_tx_receipt, and x402_contract_storage. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only Ethereum JSON-RPC method on the target network (distinct from HTTP 402 payment rails). Supply positional JSON-RPC arguments in params (or [] for zero-arg calls) and optional request id for JSON-RPC correlation. Rejects write methods or oversized eth_getLogs ranges with HTTP 400 and enforces rate limits (HTTP 429 on bursts). Use for custom JQN-RPC calls; use x402_pqc_rpc_proof for SLH-DSA state proofs or x402_erc20_balances and x402_tx_receipt for typed queries. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
