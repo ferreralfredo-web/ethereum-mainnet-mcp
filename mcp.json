@@ -451,23 +451,19 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "prompt": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Prompt for zero-logs EU GPU inference"
+          },
+          "system": {
+            "type": "string",
+            "default": "",
+            "description": "Parameter 'system' for private-ai-oracle execution (optional if default is set)."
           }
-        }
+        },
+        "required": [
+          "prompt"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -497,23 +493,29 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "countryCode": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
             "examples": [
-              "ethereum",
-              "base"
+              "ES",
+              "DE",
+              "US"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'countryCode' for vat-compliance-check execution (optional if default is set)."
+          },
+          "vatId": {
+            "type": "string",
+            "default": "",
+            "description": "Parameter 'vatId' for vat-compliance-check execution (optional if default is set)."
+          },
+          "amountNet": {
+            "type": "number",
+            "default": 100.0,
+            "description": "Parameter 'amountNet' for vat-compliance-check execution (optional if default is set)."
           }
-        }
+        },
+        "required": [
+          "countryCode"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -2470,7 +2472,7 @@
     },
     {
       "name": "x402_meimei_architect",
-      "description": "Meimei AI Web3 & RPC Architect: signed technical audit, gas/MEV strategy & contract review Cost: 0.05 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via meimei-architect.",
+      "description": "Query Meimei AI (EU bare-metal GPU) with a specific architecture, gas optimization, or MEV defense question for a target EVM chain, returning a signed technical verdict. Use for open-ended architecture advice; use x402_audit for bytecode exploit scanning or x402_gas_oracle for live Gwei fees. Cost: 0.05 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via meimei-architect.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2485,13 +2487,16 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'chain' for meimei-architect execution (optional if default is set)."
+          },
+          "question": {
+            "type": "string",
+            "description": "Web3 architecture, gas optimization, or MEV strategy question"
           }
-        }
+        },
+        "required": [
+          "question"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -4076,7 +4081,7 @@
     },
     {
       "name": "x402_safe_intent",
-      "description": "Pre-sign EVM transaction guardrail with anti-drainer analysis and NIST FIPS 205 SLH-DSA verdict Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via safe-intent.",
+      "description": "Simulate an unsigned EVM transaction and audit calldata or ERC-20/Permit2 approvals for drainer patterns, returning an ALLOW or BLOCK verdict signed with NIST FIPS 205 SLH-DSA. Use for lightweight PQC guardrail verdicts; use x402_safe_exec_bundle to include MEV sandwich analysis. Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via safe-intent.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4091,13 +4096,32 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'chain' for safe-intent execution (optional if default is set)."
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Parameter 'to' for safe-intent execution (optional if default is set)."
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Parameter 'from' for safe-intent execution (optional if default is set)."
+          },
+          "data": {
+            "type": "string",
+            "default": "0x",
+            "description": "Parameter 'data' for safe-intent execution (optional if default is set)."
+          },
+          "value": {
+            "type": "string",
+            "default": "0x0",
+            "description": "Parameter 'value' for safe-intent execution (optional if default is set)."
           }
-        }
+        },
+        "required": [
+          "to"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -4228,7 +4252,7 @@
     },
     {
       "name": "x402_mev_shield_sim",
-      "description": "Pending-block MEV sandwich risk analyzer and optimal priority fee shield with PQC signature Cost: 0.055 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via mev-shield-sim.",
+      "description": "Analyze pending-block baseFee pressure and sandwich attack risk for a target chain or DEX pair, returning optimal EIP-1559 priority fees signed with NIST FIPS 205 SLH-DSA. Use when a PQC-signed fee recommendation is required; use x402_mev for unsigned gas and MEV percentiles. Cost: 0.055 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4243,11 +4267,12 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+            "description": "Parameter 'chain' for mev-shield-sim execution (optional if default is set)."
+          },
+          "pair": {
+            "type": "string",
+            "default": "ETH/USDC",
+            "description": "DEX swap pair to evaluate sandwich exposure"
           }
         }
       },
@@ -4274,28 +4299,19 @@
     },
     {
       "name": "x402_sig_auditor",
-      "description": "Pre-sign EIP-712 / Permit2 off-chain signature phishing and allowance auditor with PQC verdict Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via sig-auditor.",
+      "description": "Audit an off-chain EIP-712 typed data payload or Permit2 approval structure for phishing and unlimited token spend risks before signing, returning a verdict signed with NIST FIPS 205 SLH-DSA. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via sig-auditor.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
-            "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
-            "description": "Target EVM blockchain network"
+          "typedData": {
+            "type": "object",
+            "description": "EIP-712 typed data JSON payload to audit"
           }
-        }
+        },
+        "required": [
+          "typedData"
+        ]
       },
       "outputSchema": {
         "type": "object",
