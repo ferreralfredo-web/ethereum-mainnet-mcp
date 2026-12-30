@@ -555,13 +555,17 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "pool": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed Uniswap V2/V3 pool contract address"
           }
-        }
+        },
+        "required": [
+          "pool"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -647,13 +651,17 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "txHash": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{64}$",
+            "description": "0x-prefixed 66-character transaction hash"
           }
-        }
+        },
+        "required": [
+          "txHash"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -693,13 +701,16 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "raw": {
+            "type": "string",
+            "description": "Signed raw RLP transaction hex (0x...)"
           }
-        }
+        },
+        "required": [
+          "raw"
+        ]
       },
       "outputSchema": {
         "type": "object",
