@@ -71,7 +71,7 @@
     },
     {
       "name": "x402_price_feed",
-      "description": "Fetch real-time on-chain DEX spot prices (e.g., ETH/USDC, WBTC/USDC) from Uniswap V3 pools. Use for current price lookup; use x402_dex_quote when you need exact swap output with slippage. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch real-time uncached DEX spot prices at current block state from Uniswap V3 pools on the target chain (independent of HTTP 402 payment networks). Format pair as BASE/QUOTE (returns units of QUOTE per 1 BASE); rejects unsupported pairs with HTTP 400. On HTTP 402, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header or prepaid pass, and abort if payment fails. Use for current spot price lookup; use x402_dex_quote for exact swap output with slippage. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2209,7 +2209,7 @@
     },
     {
       "name": "x402_pqc_dual_seal",
-      "description": "Issue a non-idempotent institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s) anchored to Ethereum block height with eIDAS/GDPR zero-retention notice (paid via x402 USDC on Base). Pass required digest (64-char SHA-256 hex digest), optional context (audit label, default 'EU-Institutional-Audit'), optional jurisdiction ('EU-GDPR' default or 'GLOBAL'), optional emailPrimary (primary email for ephemeral delivery), and optional emailBackup (secondary advisor email). Use for high-assurance institutional dual-PQC seals with optional dual-email delivery; use x402_pqc_notarize for lightweight timestamps, x402_pqc_cosign for bilateral agreement signing, or x402_pqc_a4_certificate for printable DIN A4 certificates. Cost: 250.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue an institutional Dual-Family Post-Quantum Seal (NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) anchored to Ethereum block height with eIDAS/GDPR zero-retention notice. Client must pre-compute digest locally so plaintext never leaves the client; jurisdiction selects the compliance clause embedded in the seal, while optional emailPrimary and emailBackup trigger one-time ephemeral delivery without storing addresses. Rejects malformed digests or invalid emails with HTTP 400 and is non-refundable once issued (do not auto-retry payment on timeout). Use for high-assurance institutional seals with dual-email delivery; use x402_pqc_notarize for lightweight timestamps, x402_pqc_cosign for bilateral agreements, or x402_pqc_a4_certificate for printable DIN A4 certificates. Cost: 250.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2610,7 +2610,7 @@
     },
     {
       "name": "x402_safe_exec_bundle",
-      "description": "Run a read-only pre-execution safety bundle combining anti-drainer simulation (eth_call + bytecode/OFAC checks) and pending-block MEV sandwich risk analysis in one signed verdict without broadcasting. Pass required to (0x-prefixed 42-char destination address), optional chain (ethereum default, arbitrum, base, optimism, polygon), optional from sender address, optional hex data (0x default), and optional value in Wei (0x0 default). Use before signing high-value transactions; use x402_private_tx to broadcast a signed raw tx, x402_sentinel for simulation/trace without MEV percentiles, or x402_guard_tx for human-confirmation challenges. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run a read-only pre-execution safety bundle on the target chain combining eth_call simulation, bytecode/OFAC checks, and pending-block MEV sandwich risk analysis into one signed verdict without broadcasting. Supply the actual sender in from and exact Wei amount in value so simulation reflects real balance and allowance state; empty data evaluates a native transfer, while calldata inspects contract calls and approvals. Rejects invalid addresses or malformed hex data with HTTP 400; non-refundable once executed, and abort without retrying if HTTP 402 payment fails. Use before signing high-value transactions; use x402_private_tx to broadcast a signed raw tx, x402_sentinel for simulation/trace without MEV percentiles, or x402_guard_tx for human-confirmation challenges. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3579,7 +3579,7 @@
     },
     {
       "name": "x402_privacy_exposure_audit",
-      "description": "Perform a zero-log on-chain OPSEC and privacy exposure audit scoring address reuse, public balance visibility, and EOA clustering linkage. Pass required address (0x-prefixed 42-char EVM address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for privacy/OPSEC exposure scoring; use x402_wallet_risk_report for signed KYT/OFAC compliance reports or x402_tx_graph_trace for hop-by-hop transfer tracing. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit on-chain privacy exposure, counterparty clustering, and behavioral fingerprinting for an EOA or contract address on the target chain (independent of HTTP 402 payment networks) with zero logs retained. Rejects invalid addresses with HTTP 400; non-refundable once executed, and abort without retrying if HTTP 402 payment fails. Use for OPSEC and wallet linkability scoring; use x402_wallet_risk_report for signed KYT/OFAC dossiers or x402_tx_graph_trace for single-transaction hop tracing. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4565,7 +4565,7 @@
     },
     {
       "name": "x402_build_swap_tx",
-      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata ready for wallet signing. The chain parameter selects the target swap network (ethereum, arbitrum, base, optimism, or polygon), whereas Base, Polygon, and Monad are strictly HTTP 402 payment settlement networks. Specify pair as TOKEN_IN/TOKEN_OUT (first symbol is sold for the second) and amountIn in human decimal token units (not Wei); minAmountOut is derived from live pool state reduced by slippageBps (0 allows zero price movement and raises revert risk; higher values widen slippage tolerance), sending output to recipient. Rejects unsupported pairs or invalid recipients with HTTP 400; use x402_dex_quote for a read-only price quote. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata ready for wallet signing without broadcasting. The chain parameter selects the target DEX network where the swap executes (ethereum, arbitrum, base, optimism, or polygon), regardless of which chain is used for HTTP 402 payment settlement. Specify pair as TOKEN_IN/TOKEN_OUT (first symbol is sold for the second) and amountIn in human decimal token units (not Wei); minAmountOut is derived from live pool state reduced by slippageBps (0 allows zero price movement and raises revert risk; higher values widen slippage tolerance), sending output to recipient. Rejects unsupported pairs or invalid recipients with HTTP 400. Use only to build unsigned calldata; use x402_dex_quote for read-only quotes, or x402_private_tx / x402_fast_tx_broadcast to broadcast after signing. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
