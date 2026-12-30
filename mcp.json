@@ -1754,7 +1754,7 @@
     },
     {
       "name": "x402_pqc_a4_certificate",
-      "description": "Issue a printable DIN A4 Post-Quantum certificate (HTML + signed JSON + RFC 3161 TSA) for any client SHA-256 hash with 0s Zero-Logs. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent printable DIN A4 Post-Quantum integrity and timestamp certificate (HTML + NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s + RFC 3161 TSA) for any client SHA-256 digest with 0s Zero-Logs (paid via x402 USDC on Base, Polygon, or Monad; returns HTTP 402 if unpaid or 400 on malformed digest). Pass required digest (64-char SHA-256 hex), optional title (max 120 chars), and optional lang (en default, es, ca, de, fr, pt, ru, sv, ja, ko, th). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header; do not auto-retry with a new payment on network timeout. Use when a human-readable, printable DIN A4 document is required; use x402_pqc_notarize (60.00 USDC) for raw JSON timestamps, x402_pqc_dual_seal (250.00 USDC) for institutional JSON seals with dual-email delivery, or x402_pqc_cert_t02..t06l for specialized JSON tiers. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1818,7 +1818,7 @@
     },
     {
       "name": "x402_pqc_cert_t02",
-      "description": "Audit a live HTTPS domain TLS configuration for post-quantum readiness (X25519MLKEM768) and issue a Type 02 eIDAS/UNCITRAL compliance certificate signed with NIST FIPS 204 + FIPS 205. Use for domain/TLS audits; use x402_pqc_cert_t05 for web page forensic snapshots. Non-idempotent: each call charges 69.00 USDC. Cost: 69.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit a live HTTPS domain TLS 1.3 and hybrid post-quantum key-exchange configuration (X25519MLKEM768) and issue a non-idempotent Type 02 eIDAS/UNCITRAL compliance certificate signed with NIST FIPS 204 + FIPS 205 (do not auto-retry with a new payment on timeout). Pass required domain (public FQDN hostname) and optional port (default 443). Use specifically for live domain/TLS quantum-readiness audits; use x402_pqc_cert_t03 for EU AI Act decision logs, x402_pqc_cert_t04 for software releases, x402_pqc_cert_t05 for web page snapshots, x402_pqc_cert_t06..t06l for ML-KEM-768 envelopes, or x402_pqc_a4_certificate for printable DIN A4 file certificates. Cost: 69.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1866,7 +1866,7 @@
     },
     {
       "name": "x402_pqc_cert_t03",
-      "description": "Issue a Type 03 EU AI Act (Arts. 12 & 58) decision traceability and integrity certificate signed with NIST FIPS 204 + FIPS 205 for AI model outputs or agent logs. Use for regulatory AI compliance certificates; use x402_ai_decision_receipt for lightweight per-decision receipts. Non-idempotent: each call charges 29.00 USDC. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent Type 03 EU AI Act (Arts. 12 & 58) decision traceability and integrity certificate signed with NIST FIPS 204 + FIPS 205 for AI model outputs or agent logs (do not auto-retry with a new payment on timeout). Pass required decisionHash (64-char SHA-256 hex digest), optional modelId, and optional context label. Use specifically for formal EU AI Act compliance certificates; use x402_ai_decision_receipt (0.25 USDC) for lightweight per-decision receipts, x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t05 for web snapshots, or x402_pqc_cert_t06..t06l for ML-KEM-768 encrypted envelopes. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2387,7 +2387,7 @@
     },
     {
       "name": "x402_pqc_rpc_proof",
-      "description": "Execute a read-only JSON-RPC state query and wrap the block number and result in a NIST FIPS 205 SLH-DSA cryptographic signature. Use when verifiable state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a non-idempotent read-only eth_* JSON-RPC state query on Ethereum, Base, or Arbitrum and sign the block number and result with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base, Polygon, or Monad; target RPC query chains are independent of HTTP 402 payment settlement networks). Pass required method (read-only eth_* method such as eth_blockNumber, eth_getBalance, or eth_call), optional chain (ethereum default, base, or arbitrum), and optional params (JSON-RPC positional array, max 16 items). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header; do not auto-retry with a new payment on timeout. Use instead of standard evm-rpc (0.004 USDC) only when cryptographic post-quantum state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2498,7 +2498,7 @@
     },
     {
       "name": "x402_pqc_notarize",
-      "description": "Compute a SHA-256 digest of a submitted payload or document hash and sign a timestamped attestation using NIST FIPS 205 SLH-DSA anchored to Ethereum. Use for tamper-evident data notarization. Cost: 60.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Compute a SHA-256 digest of a submitted payload or document hash and issue a non-idempotent timestamped attestation signed with NIST FIPS 205 SLH-DSA and anchored to Ethereum (paid via x402 USDC on Base, Polygon, or Monad; returns HTTP 402 if unpaid or 400 on empty/oversized payload). Pass required payload (string or SHA-256 digest, 1-65536 chars). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header; each settled call mints a new attestation, so never auto-retry with a fresh payment on timeout. Use for lightweight tamper-evident data/hash notarization; use x402_pqc_a4_certificate (195.00 USDC) for printable DIN A4 certificates, x402_pqc_dual_seal (250.00 USDC) for dual FIPS 204+205 institutional seals, x402_pqc_cosign (120.00 USDC) for two-party agreements, or x402_pqc_wrap (0.10 USDC) to notarize live HTTPS URLs. Cost: 60.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2555,7 +2555,7 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Parameter 'chain' for meimei-architect execution (optional if default is set)."
+            "description": "Target EVM chain to query (ethereum default, arbitrum, base, optimism, or polygon)"
           },
           "question": {
             "type": "string",
@@ -4277,7 +4277,7 @@
     },
     {
       "name": "x402_proof_of_solvency",
-      "description": "Verify live ETH/USDC treasury balances for an address on Ethereum/Base/Arbitrum and issue a NIST FIPS 205 SLH-DSA solvency attestation. Use for lightweight checks; use x402_proof_of_solvency_pqc for institutional dual-PQC certificates. Non-idempotent: charges 0.50 USDC. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify live native and USDC treasury balances for an address on Ethereum, Arbitrum, Base, Optimism, or Polygon and issue a non-idempotent NIST FIPS 205 SLH-DSA solvency attestation (do not auto-retry with a new payment on timeout). Pass required address (0x-prefixed 42-char EVM wallet) and optional chain (ethereum default, arbitrum, base, optimism, or polygon). Use for lightweight single-family solvency proofs; use x402_proof_of_solvency_pqc (150.00 USDC) for institutional dual-PQC certificates or x402_reserve_proof (2.50 USDC) for multi-vault token collateral audits. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
