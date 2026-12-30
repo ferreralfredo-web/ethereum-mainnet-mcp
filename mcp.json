@@ -215,7 +215,7 @@
     },
     {
       "name": "x402_decode",
-      "description": "Decode hex-encoded EVM transaction calldata (0x...) into function signature and typed arguments. Use for raw hex calldata; use x402_ai_explain_tx for a mined txHash. Cost: 0.015 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Decode 0x-prefixed EVM transaction calldata (4-byte function selector plus ABI-encoded arguments) into human-readable function signature and typed parameters on the target chain (independent of HTTP 402 payment networks). Rejects malformed or non-hex calldata with HTTP 400, and returns raw 4-byte selector metadata when a signature is unknown. Use for raw hex calldata; use x402_ai_explain_tx for a mined txHash. Cost: 0.015 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -491,7 +491,7 @@
     },
     {
       "name": "x402_vat_compliance_check",
-      "description": "Calculate and certify EU VAT rules for autonomous agent invoicing with Dual Post-Quantum Seal (NIST FIPS 204 + FIPS 205, paid via x402 USDC on Base). Pass required countryCode (2-letter ISO code such as ES, DE, US), optional vatId (when a non-empty EU B2B VAT ID is provided for a non-ES EU country, triggers 0% VIES reverse-charge; otherwise standard EU VAT applies, 21% in ES, 0% Non-EU), and optional amountNet (default 100.0). Use for real-time B2B/B2C indirect tax invoicing verdicts; do not use for historical crypto portfolio tax valuations (use x402_tax_valuation_proof) or general document timestamps (use x402_pqc_notarize). Cost: 0.050 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Calculate EU indirect tax rules and issue a Dual Post-Quantum (NIST FIPS 204 + FIPS 205) signed invoicing verdict attesting the applicable VAT rate, tax amount, gross total, and reverse-charge status. Providing a non-empty EU B2B vatId for a non-ES EU countryCode triggers 0% VIES reverse-charge; otherwise standard EU VAT applies (21% in ES) or 0% for non-EU buyers. Rejects invalid ISO country codes or negative amounts with HTTP 400; on HTTP 402, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header or prepaid pass. Use for B2B/B2C indirect tax invoicing verdicts; use x402_tax_valuation_proof for historical crypto portfolio valuations or x402_pqc_notarize for general document timestamps. Cost: 0.050 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -594,7 +594,7 @@
     },
     {
       "name": "x402_wallet_profiler",
-      "description": "Profile an EVM address in real time with zero logs, returning EOA vs smart contract classification, native balance, nonce activity, and Sybil/fresh-wallet risk score. Pass required address (0x-prefixed 42-char EVM address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for fast EOA/Sybil behavioral profiling; use x402_address_profile when you also need ERC-20 token holdings and OFAC sanctions screening. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Profile an EOA or smart contract address on the target chain (independent of HTTP 402 payment networks) with zero logs retained, returning account type, native balance, nonce activity, and Sybil/fresh-wallet risk score. Rejects invalid addresses with HTTP 400; if HTTP 402 payment fails or prepaid credits are insufficient, abort without looping. Use for fast behavioral profiling; use x402_address_profile when you also need ERC-20 token holdings and OFAC sanctions screening. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1093,7 +1093,7 @@
     },
     {
       "name": "x402_abi_fetch",
-      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata for an address on the target chain. Returns empty selectors and EOA classification if the address has no deployed contract bytecode; rejects invalid addresses with HTTP 400. Use for contract interface and proxy discovery; use x402_contract_storage to read raw 32-byte storage slots or x402_decode to decode hex transaction calldata. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata for an address on the target chain (independent of HTTP 402 payment networks). When address points to a supported proxy, automatically resolves its underlying implementation contract; returns empty selectors and EOA classification if no bytecode is deployed, and rejects invalid addresses with HTTP 400. Use for contract interface and proxy discovery; use x402_contract_storage to read raw 32-byte storage slots or x402_decode to decode hex transaction calldata. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1548,7 +1548,7 @@
     },
     {
       "name": "x402_token_launch",
-      "description": "Analyze an ERC-20 token contract for mint permissions, owner privileges, liquidity lock signals, and honeypot indicators. Use specifically for ERC-20 tokens; use x402_due_diligence for general address risk. Cost: 0.080 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Analyze an ERC-20 token contract on the target chain (independent of HTTP 402 payment networks) for mint permissions, owner privileges, liquidity lock signals, and honeypot indicators. Pass the ERC-20 token contract address itself in token (not a DEX pair or EOA wallet); rejects invalid or non-contract addresses with HTTP 400, and retry HTTP 402 with PAYMENT-SIGNATURE without looping if payment fails. Use specifically for ERC-20 tokens; use x402_due_diligence for general address risk. Cost: 0.080 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3243,7 +3243,7 @@
     },
     {
       "name": "x402_ai_compute_lab_ultra",
-      "description": "Execute heavy deterministic Python 3.11 workloads inside an air-gapped Ultra-tier sandbox (up to 18s, 2.0 CPUs, 1GB RAM, 1MB JSON, --network=none, paid via x402 USDC on Base), terminating on timeout or script error with stderr details. Pass required code, optional injectData (JSON injected as DATA, up to 1MB), optional timeoutSec (1-18s, default 18), and optional persistReceipt (true to store a 24h zero-PII attestation receipt, false default). Use for compute-intensive quant/crypto tasks needing 18s/1GB/1MB; use x402_ai_compute_lab (up to 6s, 0.12 USDC) for lightweight tasks or x402_ai_compute_lab_pro (up to 12s, 768MB RAM, 512KB JSON, 0.28 USDC) for medium workloads. Cost: 0.55 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute heavy deterministic Python 3.11 stdlib workloads in an air-gapped Ultra-tier sandbox (up to 18s, 2.0 CPUs, 1GB RAM, --network=none), returning captured stdout or terminating with stderr on timeout or runtime error. Input injectData is pre-loaded as a parsed global DATA variable inside code, and persistReceipt=true stores a 24h zero-PII attestation receipt without retaining code or inputs. Use for compute-intensive quant/crypto tasks needing 18s/1GB/1MB; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_pro for medium 12s workloads. Cost: 0.55 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3298,7 +3298,7 @@
     },
     {
       "name": "x402_ai_compute_lab_pro",
-      "description": "Execute deterministic Python 3.11 code inside an air-gapped Pro-tier sandbox (up to 12s, 1.5 CPUs, 768MB RAM, 512KB JSON, --network=none, paid via x402 USDC on Base), terminating on timeout or syntax/runtime error with stderr details. Pass required code, optional injectData (JSON injected as DATA, up to 512KB), optional timeoutSec (1-12s, default 12), and optional persistReceipt (true to store a 24h zero-PII attestation receipt, false default). Use for medium quant/crypto workloads needing up to 12s or 24h receipts; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_ultra for heavy 18s/1GB jobs. Cost: 0.28 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute deterministic Python 3.11 stdlib code in an air-gapped Pro-tier sandbox (up to 12s, 1.5 CPUs, 768MB RAM, --network=none), returning captured stdout or terminating with stderr on timeout or runtime error. Input injectData is pre-loaded as a parsed global DATA variable inside code, and persistReceipt=true stores a 24h zero-PII attestation receipt without retaining code or inputs. Use for medium quant/crypto workloads needing up to 12s or 24h receipts; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_ultra for heavy 18s/1GB jobs. Cost: 0.28 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3353,7 +3353,7 @@
     },
     {
       "name": "x402_ai_compute_lab",
-      "description": "Execute deterministic Python 3.11 code inside a base-tier air-gapped ephemeral sandbox (up to 6s, --network=none, read-only, zero logs, paid via x402 USDC on Base), returning stdout and a secp256k1 compute attestation or terminating with error/stderr on timeout or script failure. Pass required code, optional injectData (JSON object pre-loaded as DATA), and optional timeoutSec (1-6s, default 6). Use for fast lightweight off-chain calculations; use x402_ai_compute_lab_pro (up to 12s, 768MB RAM, 24h receipt) or x402_ai_compute_lab_ultra (up to 18s, 1GB RAM) for heavier workloads. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute deterministic Python 3.11 stdlib code in an air-gapped base-tier sandbox (up to 6s, --network=none, read-only, zero logs), returning captured stdout and a secp256k1 compute attestation or terminating with stderr on timeout or script failure. Input injectData is pre-loaded as a parsed global DATA variable inside code. Use for fast lightweight off-chain calculations; use x402_ai_compute_lab_pro (up to 12s, 768MB RAM, 24h receipt) or x402_ai_compute_lab_ultra (up to 18s, 1GB RAM) for heavier workloads. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4140,7 +4140,7 @@
     },
     {
       "name": "x402_session_open",
-      "description": "Open a non-idempotent 30-day metered x402 v2 streaming session (625 credits) returning an X-X402-Session token (paid via x402 USDC on Base; charges 2.00 USDC per call). Pass optional label (session identifier string, default 'agent-session'). Use for continuous streaming workloads; use x402_pass_100 or x402_pass_500 for fixed call packs, or x402_credits for 1,000 pay-as-you-go units. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Open a 30-day metered x402 v2 streaming session loaded with 625 credits and receive an X-X402-Session bearer token. Each call mints a new session token; subsequent requests authenticated with that token deduct from its 625-credit balance rather than incurring a new session fee (non-refundable once minted; do not auto-retry payment on timeout). Optional label sets a human-readable session identifier in response metadata. Use for continuous streaming workloads; use x402_pass_100 or x402_pass_500 for fixed call packs, or x402_credits for 1,000 pay-as-you-go units. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5037,7 +5037,7 @@
     },
     {
       "name": "x402_agent_cluster",
-      "description": "Provision a non-idempotent 30-day high-throughput enterprise cluster pass (10,000 RPC/x402 calls, 300 RPS priority routing) for multi-agent swarms, minting a new X-402-Pass key per call (paid via x402 USDC on Base). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; key works across all supported chains). Use for high-volume 30-day multi-agent swarms; use x402_pass_100 (100 calls) or x402_pass_500 (500 calls) for smaller fixed packs, x402_pack for 24h bundles, x402_credits for 1,000 pay-as-you-go units, or x402_session_open for 625 streaming credits. Cost: 99.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Provision a 30-day enterprise cluster pass (X-402-Pass with 10,000 RPC/x402 calls and 300 RPS priority routing) for multi-agent swarms, minting a fresh key per call. Optional chain sets the preferred primary EVM network (ethereum default), while the issued key works across all supported chains; expires after 30 days or 10,000 calls, is non-refundable once minted, and cannot be re-retrieved later (store it immediately and never auto-retry payment on timeout). Use for high-volume 30-day swarms; use x402_pass_100 or x402_pass_500 for smaller fixed packs, x402_pack for 24h bundles, x402_credits for 1,000 flexible units, or x402_session_open for 625 streaming credits. Cost: 99.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
