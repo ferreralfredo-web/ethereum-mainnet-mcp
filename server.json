@@ -6,7 +6,7 @@
   "version": "2.8.0",
   "websiteUrl": "https://ferreralfredo.com",
   "repository": {
-    "url": "https://github.comferreralfredo-web/ethereum-mainnet-mcp",
+    "url": "https://github.com/ferreralfredo-web/ethereum-mainnet-mcp",
     "source": "github"
   },
   "remotes": [
