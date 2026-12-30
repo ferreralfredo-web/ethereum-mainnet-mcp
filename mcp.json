@@ -329,7 +329,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "Query live sqrtPriceX96, tick, and liquidity reserves directly from a deployed Uniswap V2 or V3 pool contract on the target chain (independent of HTTP 402 payment networks). Rejects non-pool addresses or unsupported contracts with HTTP 400; on HTTP 402, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use for fast unsigned pool state; use x402_pool_price_quote for dual-PQC signed quotes, x402_dex_quote for swap output calculation, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query live on-chain state from a deployed Uniswap V2 or V3 pool contract on the target chain (independent of HTTP 402 payment networks). Returns sqrtPriceX96, tick, and liquidity for V3 pools, or reserve0 and reserve1 for V2 pools (which omit sqrtPriceX96 and tick). Rejects non-pool addresses with HTTP 400; retry HTTP 402 with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use for fast unsigned pool state; use x402_pool_price_quote for dual-PQC signed quotes, x402_dex_quote for swap output, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1937,7 +1937,7 @@
     },
     {
       "name": "x402_pqc_cert_t04",
-      "description": "Issue a non-idempotent Type 04 software release and source code authorship seal signed with NIST FIPS 204 + FIPS 205 (paid via x402 USDC on Base; returns HTTP 402 if unpaid or 400 on malformed SHA-256 digest). Pass required digest (64-char SHA-256 hex of release archive or commit), required version (release tag such as v2.8.0), and optional repo identifier. Use specifically for software releases and source builds; use x402_pqc_cert_t02 for domain/asset ownership, x402_pqc_cert_t03 for EU AI Act decision logs, x402_pqc_cert_t05 for web URL forensic snapshots, x402_pqc_cert_t06/t06m/t06l for ML-KEM-768 encrypted envelopes, or x402_pqc_a4_certificate for general DIN A4 documents. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a Type 04 software release and source code authorship seal signed with NIST FIPS 204 + FIPS 205. Client must pre-compute digest locally from the release archive or Git commit so source code never leaves the client; version and optional repo are embedded as auditable metadata in the signed seal. Re-issuing on a previously sealed digest mints an independent certificate with a fresh timestamp without revoking prior seals; rejects malformed digests with HTTP 400 and is non-refundable (do not auto-retry payment on timeout). Use specifically for software releases; use x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t03 for EU AI Act logs, x402_pqc_cert_t05 for web snapshots, x402_pqc_cert_t06..t06l for ML-KEM-768 envelopes, or x402_pqc_a4_certificate for printable DIN A4 documents. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2095,7 +2095,7 @@
     },
     {
       "name": "x402_pqc_cert_t06m",
-      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes sized 50-250 MB (paid via x402 USDC on Base; charges 95.00 USDC per call; do not auto-retry with a new payment on timeout). Pass required digest (64-char SHA-256 hex of encrypted envelope), optional sizeBytes (integer 52428801-262144000, default 104857600), and optional vaultId (client ML-KEM-768 identifier). Use for 50-250 MB encrypted envelopes; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06l for 250-500 MB. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes in the 50-250 MB tier. Client must encrypt and compute digest locally before calling so file contents never leave the client; sizeBytes validates tier eligibility (rejecting out-of-range sizes or malformed digests with HTTP 400), while optional vaultId is embedded as auditable metadata in the signed certificate. Non-refundable once issued; do not auto-retry payment on timeout. Use for 50-250 MB envelopes; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06l for 250-500 MB. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2148,7 +2148,7 @@
     },
     {
       "name": "x402_pqc_cert_t06l",
-      "description": "Issue a single-shot, zero-logs post-quantum cryptographic attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes sized 250-500 MB (paid via x402 USDC on Base; charges 195.00 USDC per call; do not auto-retry with a new payment on timeout). Pass required digest (64-char SHA-256 hex of encrypted envelope), optional sizeBytes (integer 262144001-524288000, default 314572800), optional vaultId (client ML-KEM-768 identifier), and optional context (audit label, max 160 chars, default 'ML-KEM-768-Envelope-250-500MB'). Use for 250-500 MB encrypted envelopes; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06m for 50-250 MB. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes in the 250-500 MB tier. Client must encrypt and compute digest locally before calling so file contents never leave the client; sizeBytes validates tier eligibility (rejecting out-of-range sizes or malformed digests with HTTP 400), while vaultId and context are embedded as auditable metadata in the signed certificate. Non-refundable once issued; do not auto-retry payment on timeout. Use for 250-500 MB envelopes; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06m for 50-250 MB. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4565,7 +4565,7 @@
     },
     {
       "name": "x402_build_swap_tx",
-      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata with minAmountOut calculated from slippageBps, ready for wallet signing. Use to build swap calldata; use x402_dex_quote for price quote only. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Construct unsigned Uniswap V3 exactInputSingle calldata ready for wallet signing. The chain parameter selects the target swap network (ethereum, arbitrum, base, optimism, or polygon), whereas Base, Polygon, and Monad are strictly HTTP 402 payment settlement networks. Specify pair as TOKEN_IN/TOKEN_OUT (first symbol is sold for the second) and amountIn in human decimal token units (not Wei); minAmountOut is derived from live pool state reduced by slippageBps (0 allows zero price movement and raises revert risk; higher values widen slippage tolerance), sending output to recipient. Rejects unsupported pairs or invalid recipients with HTTP 400; use x402_dex_quote for a read-only price quote. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
