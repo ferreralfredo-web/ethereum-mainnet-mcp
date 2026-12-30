@@ -2418,7 +2418,7 @@
     },
     {
       "name": "x402_swarm_broker",
-      "description": "Route a sub-task request to a vetted external x402 or HTTPS worker endpoint with SSRF validation and return the normalized response payload. Use for multi-agent delegation. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Route a non-idempotent sub-task request to an optional external HTTPS A2A/x402 worker endpoint (with private-IP SSRF validation; rejects unsafe URLs with HTTP 400) or synthesize locally on EU bare-metal GPU, returning a normalized payload attested with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base). Pass required task (multi-agent sub-task prompt) and optional delegateTo (external public https:// worker URL). Use for multi-agent delegation and synthesis; use x402_pqc_wrap to notarize raw HTTP GET/POST responses, x402_web_extract for clean Markdown extraction, or x402_private_ai_oracle for single-prompt dual-PQC LLM inference. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3981,7 +3981,7 @@
     },
     {
       "name": "x402_pass_100",
-      "description": "Issue a prepaid API key with 100 RPC/x402 credits for high-frequency calls without per-request signing. Non-idempotent: each call charges 0.35 USDC and mints a new 100-credit key (smallest tier; see x402_pass_500 for 500 credits). Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent 30-day prepaid API key (X-402-Pass) with 100 RPC/x402 calls to avoid per-request EIP-3009 signing overhead (paid via x402 USDC on Base; each call mints a new 100-call key). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; minted key works across all supported chains). Use as the entry-level 100-call batch pass; use x402_pass_500 for 500 calls, x402_pack for 24h starter bundles, x402_credits for 1,000 flexible units, x402_session_open for 625 streaming credits, or x402_agent_cluster for 10,000-call swarms. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4363,7 +4363,7 @@
     },
     {
       "name": "x402_pack",
-      "description": "Provision a multi-service developer starter bundle combining RPC quota and x402 tool credits. Non-idempotent: each call charges 3.50 USDC and creates a new bundle key. Cost: 3.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Provision a non-idempotent 24-hour multi-service developer starter bundle combining RPC quota and x402 tool credits in one X-402-Pass key (paid via x402 USDC on Base; each call mints a new 24h key). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; minted key works across all supported chains). Use for intensive 24-hour multi-service prototyping; use x402_pass_100 or x402_pass_500 for 30-day fixed call packs, x402_credits for 1,000 pay-as-you-go units, x402_session_open for 625 streaming credits, or x402_agent_cluster for 30-day 10,000-call swarms. Cost: 3.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
