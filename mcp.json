@@ -796,13 +796,24 @@
               "polygon"
             ],
             "default": "ethereum",
-            "examples": [
-              "ethereum",
-              "base"
-            ],
             "description": "Target EVM blockchain network"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "0x-prefixed 42-character EVM address"
+          },
+          "blocks": {
+            "type": "integer",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 5000,
+            "description": "Recent block lookback window (1-5000)"
           }
-        }
+        },
+        "required": [
+          "address"
+        ]
       },
       "outputSchema": {
         "type": "object",
