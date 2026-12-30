@@ -876,7 +876,7 @@
     },
     {
       "name": "x402_erc20_balances",
-      "description": "List native ETH and major ERC-20 token balances for an address. Pass required address (0x-prefixed 42-char EVM wallet or contract address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for balances only; use x402_address_profile for combined balances, nonce, contract type, and AML risk. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query live native and major ERC-20 token balances (USDC, USDT, WETH, DAI) in human-readable decimal units for an EOA or contract address on the target chain (independent of HTTP 402 payment networks). Returns zero balances for inactive wallets; rejects malformed addresses with HTTP 400 and aborts without retrying if HTTP 402 payment fails. Use for token holdings only; use x402_address_profile for full account classification, nonce, and AML risk. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1150,7 +1150,7 @@
     },
     {
       "name": "x402_contract_storage",
-      "description": "Read the raw 32-byte hex word stored at a low-level EVM storage slot of a smart contract via eth_getStorageAt (paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char contract address), optional slot (hex or integer storage slot index, default '0x0', such as EIP-1967 implementation slots), and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for low-level slot inspection; use x402_abi_fetch for high-level proxy/selector discovery, x402_event_logs for contract event logs, x402_erc20_balances for token balances, or x402_pqc_rpc_proof for SLH-DSA signed RPC state proofs. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Read the raw 32-byte hex word at a low-level EVM storage slot of an address via eth_getStorageAt on the target chain (independent of HTTP 402 payment networks). Supports hex or integer slot indices (such as EIP-1967 implementation slots); returns a zero-filled 32-byte word (0x00...0) for unset slots or EOAs, and rejects malformed addresses or slot values with HTTP 400. Use for low-level slot inspection; use x402_abi_fetch for high-level proxy/selector discovery, x402_event_logs for contract event logs, x402_erc20_balances for token balances, or x402_pqc_rpc_proof for SLH-DSA signed RPC state proofs. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1269,7 +1269,7 @@
     },
     {
       "name": "x402_mempool_watch",
-      "description": "Inspect pending mempool congestion, base fee pressure, and queued transaction counts. Use for network congestion; use x402_mev for sandwich/arbitrage risk. Cost: 0.040 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Inspect live uncached pending mempool congestion, base fee pressure, and queued transaction counts on the target chain (independent of HTTP 402 payment networks; L2 rollups without a public mempool report zero queued transactions). Rejects unsupported chains with HTTP 400 and aborts without retrying if HTTP 402 payment fails. Use for network congestion; use x402_mev for sandwich and arbitrage risk. Cost: 0.040 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2560,7 +2560,7 @@
     },
     {
       "name": "x402_meimei_architect",
-      "description": "Query Meimei AI (EU bare-metal GPU) with a specific architecture, gas optimization, or MEV defense question for a target EVM chain, returning a signed technical verdict. Use for open-ended architecture advice; use x402_audit for bytecode exploit scanning or x402_gas_oracle for live Gwei fees. Cost: 0.05 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Consult the Meimei Web3 and RPC architect on local EU bare-metal GPU (zero data retention) for a signed technical audit on gas/MEV strategy, RPC topology, or smart contract design. Include relevant Solidity snippets or protocol context directly in question, while chain anchors gas and EVM compatibility guidance to that target network (independent of HTTP 402 payment networks). Rejects empty prompts with HTTP 400 and aborts without retrying if HTTP 402 payment fails. Use for EVM architecture advice; use x402_audit for automated bytecode scanning or x402_llm_infer for general open-ended prompts. Cost: 0.05 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3579,7 +3579,7 @@
     },
     {
       "name": "x402_privacy_exposure_audit",
-      "description": "Audit on-chain privacy exposure, counterparty clustering, and behavioral fingerprinting for an EOA or contract address on the target chain (independent of HTTP 402 payment networks) with zero logs retained. Rejects invalid addresses with HTTP 400; non-refundable once executed, and abort without retrying if HTTP 402 payment fails. Use for OPSEC and wallet linkability scoring; use x402_wallet_risk_report for signed KYT/OFAC dossiers or x402_tx_graph_trace for single-transaction hop tracing. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit on-chain privacy exposure, counterparty clustering, and behavioral fingerprinting for an EOA or contract address on the target chain, returning in ~1-3s with zero logs retained. Evaluates recent activity on the selected chain (returning minimal exposure for inactive addresses); rejects invalid addresses with HTTP 400, is non-refundable once executed, and aborts without retrying on payment failure. Use for OPSEC and wallet linkability scoring; use x402_wallet_risk_report for signed KYT/OFAC dossiers or x402_tx_graph_trace for single-transaction hop tracing. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4094,7 +4094,7 @@
     },
     {
       "name": "x402_pass_500",
-      "description": "Issue a non-idempotent 30-day prepaid API key (X-402-Pass) with 500 RPC/x402 calls to eliminate per-request EIP-3009 signing overhead (settlement always uses x402 USDC on Base; charges 1.50 USDC per call; do not auto-retry payment on timeout). Pass optional chain (preferred default EVM network metadata for the minted key: ethereum default, arbitrum, base, optimism, or polygon; key remains valid across all supported chains). Use for medium-volume 30-day workloads (5x volume over x402_pass_100); use x402_pass_100 for 100 calls, x402_pack for 24h starter bundles, x402_credits for 1,000 flexible units, or x402_agent_cluster for 10,000-call swarms. Cost: 1.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a 30-day prepaid API key (X-402-Pass) with 500 RPC/x402 calls to eliminate per-request EIP-3009 signing overhead. Each call mints a fresh key that expires after 30 days or 500 calls, is non-refundable once issued, and must be saved immediately from the response (never auto-retry payment on timeout). Optional chain sets preferred default EVM network metadata (ethereum default), while the key remains valid across all supported chains. Use for medium-volume 30-day workloads (5x volume over x402_pass_100); use x402_pass_100 for 100 calls, x402_pack for 24h starter bundles, x402_credits for 1,000 flexible units, or x402_agent_cluster for 10,000-call swarms. Cost: 1.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4347,7 +4347,7 @@
     },
     {
       "name": "x402_mev_shield_sim",
-      "description": "Analyze pending-block baseFee pressure and sandwich attack risk for a target chain or DEX pair, returning optimal EIP-1559 priority fees signed with NIST FIPS 205 SLH-DSA. Use when a PQC-signed fee recommendation is required; use x402_mev for unsigned gas and MEV percentiles. Cost: 0.055 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Analyze live uncached pending-block MEV sandwich risk and compute optimal EIP-1559 priority fee caps signed with NIST FIPS 205 SLH-DSA. Format pair as uppercase BASE/QUOTE to scope sandwich exposure to that market, while chain selects the simulated EVM network (independent of HTTP 402 payment networks). Rejects unsupported pairs or chains with HTTP 400 and aborts without retrying if HTTP 402 payment fails. Use for PQC-signed fee protection before DEX swaps; use x402_mev for unsigned gas and mempool telemetry. Cost: 0.055 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4477,7 +4477,7 @@
     },
     {
       "name": "x402_credits",
-      "description": "Mint a non-idempotent flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via the X-402-Pass header to eliminate per-request EIP-3009 signing overhead (paid via x402 USDC on Base). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; minted pass works across all supported chains). Use when running mixed-price multi-tool agent workflows; use per-call HTTP 402 payment for occasional single calls, x402_pass_100 or x402_pass_500 for smaller fixed call packs, x402_pack for 24h bundles, or x402_agent_cluster for 30-day 10,000-call swarms. Cost: 15.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Mint a flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via the X-402-Pass header to eliminate per-request EIP-3009 signing overhead. Optional chain sets the preferred primary EVM network (ethereum default), while the minted pass works across all supported chains; credits persist until consumed, are non-refundable once minted, and cannot be re-retrieved later (save the key immediately and never auto-retry payment on timeout). Use for mixed-price multi-tool workflows; use per-call HTTP 402 payment for occasional single calls, x402_pass_100 or x402_pass_500 for smaller fixed call packs, x402_pack for 24h bundles, or x402_agent_cluster for 30-day 10,000-call swarms. Cost: 15.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4927,7 +4927,7 @@
     },
     {
       "name": "x402_due_diligence",
-      "description": "Run an aggregated counterparty audit combining OFAC AML screening, bytecode risk scan, contract age, and tx history (returns partial data if a sub-check times out). Pass required address (0x-prefixed 42-char EVM address) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run an aggregated counterparty audit for an EOA or smart contract address on the target chain (independent of HTTP 402 payment networks), combining OFAC AML screening, bytecode risk scan (skipped for EOAs), account age, and transaction history. Returns partial data if a sub-check times out; rejects malformed addresses with HTTP 400 and aborts without retrying if HTTP 402 payment fails. Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
