@@ -2032,28 +2032,43 @@
     },
     {
       "name": "x402_pqc_cert_t06l",
-      "description": "Certificado PQC NIST FIPS 203+204+205: ML-KEM-768 Sealed Envelope 250-500MB (0s Zero-Logs) Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t06l.",
+      "description": "Issue a single-shot, zero-logs post-quantum cryptographic attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes sized 250-500 MB (large tier; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06m for 50-250 MB). Non-idempotent: each call charges 195.00 USDC and issues a unique timestamped certificate. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via pqc-cert-t06l.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "chain": {
+          "digest": {
             "type": "string",
-            "enum": [
-              "ethereum",
-              "arbitrum",
-              "base",
-              "optimism",
-              "polygon"
-            ],
-            "default": "ethereum",
+            "pattern": "^(0x)?[a-fA-F0-9]{64}$",
             "examples": [
-              "ethereum",
-              "base"
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "64-char SHA-256 hex digest of the local ML-KEM-768 encrypted envelope (250-500 MB tier)"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 262144001,
+            "maximum": 524288000,
+            "default": 314572800,
+            "description": "Encrypted envelope size in bytes (250-500 MB range)"
+          },
+          "vaultId": {
+            "type": "string",
+            "default": "",
+            "examples": [
+              "vault_mlkem768_01"
+            ],
+            "description": "Optional client-generated ML-KEM-768 vault identifier"
+          },
+          "context": {
+            "type": "string",
+            "default": "ML-KEM-768-Envelope-250-500MB",
+            "description": "Non-confidential audit label (max 160 chars)"
           }
-        }
+        },
+        "required": [
+          "digest"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -2070,9 +2085,9 @@
       },
       "annotations": {
         "title": "Pqc Cert T06L",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -2450,7 +2465,7 @@
     },
     {
       "name": "x402_safe_exec_bundle",
-      "description": "Atomic Safe Execution Bundle: Anti-Drainer Sentinel + MEV Risk Shield + Private Tx Ready Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via safe-exec-bundle.",
+      "description": "Run a read-only pre-execution safety bundle combining anti-drainer simulation (eth_call + bytecode/OFAC checks) and pending-block MEV sandwich risk analysis in one signed verdict without broadcasting any transaction. Use before signing high-value transactions; use x402_private_tx to broadcast a signed raw tx, x402_sentinel for simulation/trace without MEV percentiles, or x402_guard_tx for human-confirmation challenges. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC). Use when an autonomous agent requires verified EU bare-metal execution via safe-exec-bundle.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2469,9 +2484,44 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM blockchain network to simulate against"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "examples": [
+              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+            ],
+            "description": "0x-prefixed 42-character destination contract or recipient address"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "examples": [
+              "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+            ],
+            "description": "Optional 0x-prefixed sender wallet address"
+          },
+          "data": {
+            "type": "string",
+            "default": "0x",
+            "examples": [
+              "0x"
+            ],
+            "description": "Hex-encoded transaction calldata (0x...)"
+          },
+          "value": {
+            "type": "string",
+            "default": "0x0",
+            "examples": [
+              "0x0"
+            ],
+            "description": "ETH value in Wei (hex or decimal string)"
           }
-        }
+        },
+        "required": [
+          "to"
+        ]
       },
       "outputSchema": {
         "type": "object",
