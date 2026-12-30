@@ -1093,7 +1093,7 @@
     },
     {
       "name": "x402_abi_fetch",
-      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata for an address on the target chain (independent of HTTP 402 payment networks). When address points to a supported proxy, automatically resolves its underlying implementation contract; returns empty selectors and EOA classification if no bytecode is deployed, and rejects invalid addresses with HTTP 400. Use for contract interface and proxy discovery; use x402_contract_storage to read raw 32-byte storage slots or x402_decode to decode hex transaction calldata. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata for a contract on the target chain. Custom proxies such as EIP-2535 Diamonds return top-level selectors only, while addresses without deployed code on the selected chain return empty selectors and EOA classification; rejects malformed addresses with HTTP 400, is safe to retry on network timeout, and aborts without looping on payment failure. Use for contract interface and proxy discovery; use x402_contract_storage to read raw 32-byte storage slots or x402_decode to decode hex transaction calldata. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1724,7 +1724,7 @@
     },
     {
       "name": "x402_proof_of_solvency_pqc",
-      "description": "Verify live native on-chain balance at current block height for a treasury address on the selected chain and issue a non-idempotent institutional Proof of Solvency certificate signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s with zero logs. Returns HTTP 400 on invalid address and is non-refundable once issued. Use for institutional dual-PQC solvency certificates; use x402_proof_of_solvency for lightweight SLH-DSA checks, x402_reserve_proof for multi-vault reserve ratios, or x402_pqc_a4_certificate for printable DIN A4 seals. Cost: 150.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify live native on-chain balance at current block height for an EOA, multisig, or treasury vault address on the target chain (independent of HTTP 402 payment networks) and issue an institutional Proof of Solvency certificate signed with NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s with zero logs. Requires no owner signature and attests native gas-token balance only (reporting zero if holdings are solely ERC-20 tokens); rejects invalid addresses with HTTP 400 and is non-refundable once issued. Use for institutional dual-PQC solvency certificates; use x402_proof_of_solvency for lightweight SLH-DSA checks, x402_reserve_proof for multi-vault reserve ratios, or x402_pqc_a4_certificate for printable DIN A4 seals. Cost: 150.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2277,7 +2277,7 @@
     },
     {
       "name": "x402_pqc_smart_sla",
-      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Non-idempotent and non-refundable once issued; rejects invalid subscriber IDs with HTTP 400. Use for formal SLA provisioning; use x402_evm_rpc for one-off RPC queries, or x402_pass_100 and x402_agent_cluster for prepaid API call quotas. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a time-bound service level attestation record signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Binds subscriberId (canonical agent DID, ERC-8004 ID, or wallet identifier without whitespace) to the selected tier SLA commitments across a validity window from issuance block height plus days (validUntil = validFrom + days). Non-idempotent and non-refundable once issued; rejects invalid subscriber IDs with HTTP 400. Use for formal SLA provisioning; use x402_evm_rpc for one-off RPC queries, or x402_pass_100 and x402_agent_cluster for prepaid API call quotas. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3243,7 +3243,7 @@
     },
     {
       "name": "x402_ai_compute_lab_ultra",
-      "description": "Execute heavy deterministic Python 3.11 stdlib workloads in an air-gapped Ultra-tier sandbox (up to 18s, 2.0 CPUs, 1GB RAM, --network=none), returning captured stdout or terminating with stderr on timeout or runtime error. Input injectData is pre-loaded as a parsed global DATA variable inside code, and persistReceipt=true stores a 24h zero-PII attestation receipt without retaining code or inputs. Use for compute-intensive quant/crypto tasks needing 18s/1GB/1MB; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_pro for medium 12s workloads. Cost: 0.55 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute heavy deterministic Python 3.11 stdlib workloads in an air-gapped Ultra-tier sandbox (up to 18s, 2.0 CPUs, 1GB RAM, --network=none), returning captured stdout or terminating with stderr on timeout or runtime error. Input injectData is pre-loaded as a parsed global DATA variable inside code; setting persistReceipt=true stores a 24h zero-PII attestation receipt and returns its receiptId and verification URL without retaining code or inputs. Use for compute-intensive quant/crypto tasks needing 18s/1GB/1MB; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_pro for medium 12s workloads. Cost: 0.55 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3290,15 +3290,15 @@
       },
       "annotations": {
         "title": "Ai Compute Lab Ultra",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       }
     },
     {
       "name": "x402_ai_compute_lab_pro",
-      "description": "Execute deterministic Python 3.11 stdlib code in an air-gapped Pro-tier sandbox (up to 12s, 1.5 CPUs, 768MB RAM, --network=none), returning captured stdout or terminating with stderr on timeout or runtime error. Input injectData is pre-loaded as a parsed global DATA variable inside code, and persistReceipt=true stores a 24h zero-PII attestation receipt without retaining code or inputs. Use for medium quant/crypto workloads needing up to 12s or 24h receipts; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_ultra for heavy 18s/1GB jobs. Cost: 0.28 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute deterministic Python 3.11 stdlib code in an air-gapped Pro-tier sandbox (up to 12s, 1.5 CPUs, 768MB RAM, --network=none), returning captured stdout or terminating with stderr on timeout or runtime error. Input injectData is pre-loaded as a parsed global DATA variable inside code; setting persistReceipt=true stores a 24h zero-PII attestation receipt and returns its receiptId and verification URL without retaining code or inputs. Use for medium quant/crypto workloads needing up to 12s or 24h receipts; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_ultra for heavy 18s/1GB jobs. Cost: 0.28 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3345,9 +3345,9 @@
       },
       "annotations": {
         "title": "Ai Compute Lab Pro",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": true
       }
     },
@@ -3698,7 +3698,7 @@
     },
     {
       "name": "x402_reserve_proof",
-      "description": "Audit live on-chain token supply against multi-vault reserve balances on the target chain (independent of HTTP 402 payment networks) and issue a secp256k1-signed Proof of Reserve certificate. Sums live balances across distinct vaultAddresses (order-independent; duplicates rejected) denominated in reserveAsset ('native' gas token or an ERC-20 contract address) and compares them against tokenAddress total supply; rejects invalid addresses or empty vault lists with HTTP 400. Use for multi-vault reserve ratio proofs; use x402_proof_of_solvency for single-address SLH-DSA checks, x402_proof_of_solvency_pqc for dual-PQC treasury certificates, or x402_protocol_health_cert for full protocol TVL/risk audits. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit live on-chain token supply against multi-vault reserve balances on the target chain and issue a secp256k1-signed Proof of Reserve certificate without modifying blockchain state. Sums live reserveAsset balances across distinct, order-independent vaultAddresses (duplicates rejected) against tokenAddress total supply; rejects invalid inputs with HTTP 400 without settling payment, while each successful call settles a fresh per-call fee without covering retries (do not auto-retry payment on timeout). Use for multi-vault reserve ratios; use x402_proof_of_solvency for single-address SLH-DSA checks, x402_proof_of_solvency_pqc for dual-PQC treasury certificates, or x402_protocol_health_cert for full protocol TVL/risk audits. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4927,7 +4927,7 @@
     },
     {
       "name": "x402_due_diligence",
-      "description": "Run an aggregated counterparty audit for an EOA or smart contract address on the target chain (independent of HTTP 402 payment networks), combining OFAC AML screening, bytecode risk scan (skipped for EOAs), account age, and transaction history. Returns partial data if a sub-check times out; rejects malformed addresses with HTTP 400 and aborts without retrying if HTTP 402 payment fails. Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run an aggregated counterparty audit for an EOA or contract on the target chain, combining OFAC screening, bytecode risk scan (skipped for EOAs), account age, and tx history. Match chain to the network where the interaction occurs, as contract code and history are evaluated per chain; partial responses flag any sub-check that timed out. Rejects malformed addresses with HTTP 400 and aborts without retrying on payment failure. Use for full due diligence; use x402_aml_screen for sanctions-only or x402_audit for raw bytecode. Cost: 0.95 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
