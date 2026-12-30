@@ -270,7 +270,7 @@
     },
     {
       "name": "x402_tx_receipt",
-      "description": "Fetch the mined transaction receipt, status (success/reverted), gas used, and event logs for a 66-char txHash. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch the raw mined transaction receipt, execution status (success/reverted), gas used, block number, and event logs (paid via x402 USDC on Base). Pass required hash (0x-prefixed 66-char transaction hash) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for raw mined receipt and logs of one transaction; use x402_decoded_tx_explain for decoded method/value JSON, x402_ai_explain_tx for plain-language summaries, x402_event_logs for multi-block log scans, or x402_tx_finality_proof for signed finality receipts. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -746,7 +746,7 @@
     },
     {
       "name": "x402_erc4337_userop_sim",
-      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for Smart Wallets and AI Agents on Base/Ethereum before bundling. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Simulate and audit an ERC-4337 Account Abstraction UserOperation (EntryPoint v0.6/v0.7) for smart wallets and paymasters before bundler submission (paid via x402 USDC on Base). Pass required userOp (ERC-4337 UserOperation JSON object), optional chain (target EVM network whose EntryPoint state is simulated: ethereum default, arbitrum, base, optimism, polygon), and optional entryPoint (v0.6 or v0.7 EntryPoint address). Use specifically for ERC-4337 Account Abstraction UserOperations; use x402_simulate or x402_guard_tx for standard EOA EVM transactions. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -792,7 +792,7 @@
     },
     {
       "name": "x402_asset_transfers",
-      "description": "Fetch recent incoming and outgoing ERC-20 asset transfers for an EVM address (standard getAssetTransfers schema) across Ethereum, Base, Arbitrum, Optimism or Polygon. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Scan historical incoming and outgoing ERC-20 token Transfer logs for an EVM address over a bounded recent block window with zero logs (paid via x402 USDC on Base). Pass required address (0x-prefixed 42-char EVM address), optional chain (ethereum default, arbitrum, base, optimism, polygon), and optional blocks (lookback window 1-5000 blocks, default 500). Use for ERC-20 transfer history; use x402_erc20_balances for current token balances, x402_event_logs for raw contract event logs filtered by topic0, or x402_tx_graph_trace for single-transaction hop tracing. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2763,7 +2763,7 @@
     },
     {
       "name": "x402_ai_explain_tx",
-      "description": "Fetch a mined transaction by txHash and generate a plain-language explanation of its token transfers and contract actions using local zero-logs Meimei inference. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch a mined transaction on a target EVM network and generate a plain-language explanation of its token transfers, contract actions, and risk signals using local zero-logs Meimei GPU inference (paid via x402 USDC on Base). Pass required txHash (0x-prefixed 66-char mined transaction hash) and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for human-readable AI explanations of mined transactions; use x402_decoded_tx_explain for fast structured JSON decoding without LLM inference, x402_tx_receipt for raw logs/status, or x402_trace for internal EVM call frames. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3238,31 +3238,31 @@
     },
     {
       "name": "x402_ai_compute_lab_pro",
-      "description": "Pro tier (up to 12s, 1.5 CPUs, 768MB RAM, 512KB JSON) Python 3.11 quant/crypto lab with optional 24h zero-PII attestation. Cost: 0.28 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute deterministic Python 3.11 code inside an air-gapped Pro-tier sandbox (up to 12s, 1.5 CPUs, 768MB RAM, 512KB JSON, --network=none, paid via x402 USDC on Base), terminating on timeout or syntax/runtime error with stderr details. Pass required code, optional injectData (JSON injected as DATA, up to 512KB), optional timeoutSec (1-12s, default 12), and optional persistReceipt (true to store a 24h zero-PII attestation receipt, false default). Use for medium quant/crypto workloads needing up to 12s or 24h receipts; use x402_ai_compute_lab for lightweight 6s tasks or x402_ai_compute_lab_ultra for heavy 18s/1GB jobs. Cost: 0.28 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "code": {
             "type": "string",
-            "description": "Parameter 'code' for ai-compute-lab-pro execution (optional if default is set)."
+            "description": "Python 3.11 script to execute inside the isolated container (injectData is pre-loaded as DATA)"
           },
           "injectData": {
             "type": "object",
             "default": {},
-            "description": "Parameter 'injectData' for ai-compute-lab-pro execution (optional if default is set)."
+            "description": "Optional JSON object injected as global DATA and /tmp/input.json (up to 512KB)"
           },
           "timeoutSec": {
             "type": "integer",
             "default": 12,
             "minimum": 1,
             "maximum": 12,
-            "description": "Parameter 'timeoutSec' for ai-compute-lab-pro execution (optional if default is set)."
+            "description": "Max execution time in seconds (1-12, default 12)"
           },
           "persistReceipt": {
             "type": "boolean",
             "default": false,
-            "description": "Parameter 'persistReceipt' for ai-compute-lab-pro execution (optional if default is set)."
+            "description": "When true, stores a verifiable zero-PII compute attestation receipt for 24h retrieval (default false)"
           }
         },
         "required": [
@@ -3292,7 +3292,7 @@
     },
     {
       "name": "x402_ai_compute_lab",
-      "description": "Execute deterministic Python 3.11 code with injected JSON data inside an air-gapped ephemeral container (--network=none, read-only, zero logs) and return stdout plus a secp256k1 verifiable compute attestation. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute deterministic Python 3.11 code inside a base-tier air-gapped ephemeral sandbox (up to 6s, --network=none, read-only, zero logs, paid via x402 USDC on Base), returning stdout and a secp256k1 compute attestation or terminating with error/stderr on timeout or script failure. Pass required code, optional injectData (JSON object pre-loaded as DATA), and optional timeoutSec (1-6s, default 6). Use for fast lightweight off-chain calculations; use x402_ai_compute_lab_pro (up to 12s, 768MB RAM, 24h receipt) or x402_ai_compute_lab_ultra (up to 18s, 1GB RAM) for heavier workloads. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3632,7 +3632,7 @@
     },
     {
       "name": "x402_reserve_proof",
-      "description": "Query on-chain circulating token supply versus verified reserve balances across up to 10 vaults at the current block, returning collateralRatioPct and a secp256k1 oracle signature. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query on-chain circulating token supply versus verified reserve balances across up to 10 vaults at the current block, returning collateralRatioPct and a secp256k1 oracle signature (paid via x402 USDC on Base). Pass required tokenAddress (0x-prefixed 42-char ERC-20 token contract), required vaultAddresses (array of 1 to 10 0x vault addresses), optional reserveAsset ('native' default for ETH or 0x ERC-20 contract), and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use to audit token backing against specific reserve vaults; use x402_proof_of_solvency or x402_proof_of_solvency_pqc for single-wallet treasury solvency, or x402_protocol_health_cert for overall DeFi protocol TVL/risk. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3673,12 +3673,12 @@
             },
             "minItems": 1,
             "maxItems": 10,
-            "description": "Parameter 'vaultAddresses' for reserve-proof execution (optional if default is set)."
+            "description": "List of 1 to 10 0x-prefixed reserve vault addresses"
           },
           "reserveAsset": {
             "type": "string",
             "default": "native",
-            "description": "Parameter 'reserveAsset' for reserve-proof execution (optional if default is set)."
+            "description": "Reserve asset to sum across vaults: 'native' (ETH, default) or 0x ERC-20 reserve contract address"
           }
         },
         "required": [
@@ -4409,7 +4409,7 @@
     },
     {
       "name": "x402_credits",
-      "description": "Mint a flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via X-402-Pass header. Non-idempotent: each call charges 15.00 USDC and issues a new credit token. Cost: 15.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Mint a non-idempotent flexible pay-as-you-go credit balance (1,000 units) usable across any x402 tool via the X-402-Pass header to eliminate per-request EIP-3009 signing overhead (paid via x402 USDC on Base). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; minted pass works across all supported chains). Use when running mixed-price multi-tool agent workflows; use per-call HTTP 402 payment for occasional single calls, x402_pass_100 or x402_pass_500 for smaller fixed call packs, x402_pack for 24h bundles, or x402_agent_cluster for 30-day 10,000-call swarms. Cost: 15.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4964,7 +4964,7 @@
     },
     {
       "name": "x402_agent_cluster",
-      "description": "Provision a dedicated 30-day high-throughput enterprise cluster pass (10,000 calls) for multi-agent swarms. Non-idempotent: each call charges 99.00 USDC and creates a new 30-day cluster key. Cost: 99.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Provision a non-idempotent 30-day high-throughput enterprise cluster pass (10,000 RPC/x402 calls, 300 RPS priority routing) for multi-agent swarms, minting a new X-402-Pass key per call (paid via x402 USDC on Base). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; key works across all supported chains). Use for high-volume 30-day multi-agent swarms; use x402_pass_100 (100 calls) or x402_pass_500 (500 calls) for smaller fixed packs, x402_pack for 24h bundles, x402_credits for 1,000 pay-as-you-go units, or x402_session_open for 625 streaming credits. Cost: 99.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
