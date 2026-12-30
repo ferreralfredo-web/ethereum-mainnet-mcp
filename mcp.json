@@ -2022,7 +2022,7 @@
     },
     {
       "name": "x402_pqc_cert_t06",
-      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 + FIPS 205) for client-side encrypted envelopes under 50 MB (standard tier; use x402_pqc_cert_t06m for 50-250 MB or x402_pqc_cert_t06l for 250-500 MB). Non-idempotent: each call charges 49.00 USDC. Cost: 49.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes under 50 MB (paid via x402 USDC on Base; charges 49.00 USDC; returns HTTP 402 if unpaid or 400 on invalid digest/sizeBytes; non-refundable once issued, do not auto-retry payment on timeout). Pass required digest (64-char SHA-256 hex of encrypted envelope), optional sizeBytes (integer 1-52428800, default 10485760), and optional vaultId (client ML-KEM-768 identifier). Use for <50 MB encrypted envelopes; use x402_pqc_cert_t06m (50-250 MB) or x402_pqc_cert_t06l (250-500 MB) for larger envelopes, or x402_pqc_cert_t02..t05 for TLS, AI Act, release, or web attestations. Cost: 49.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2075,7 +2075,7 @@
     },
     {
       "name": "x402_pqc_cert_t06m",
-      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 + FIPS 205) for client-side encrypted envelopes sized 50-250 MB (medium tier; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06l for 250-500 MB). Non-idempotent: each call charges 95.00 USDC. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a single-shot, zero-logs post-quantum attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes sized 50-250 MB (paid via x402 USDC on Base; charges 95.00 USDC per call; do not auto-retry with a new payment on timeout). Pass required digest (64-char SHA-256 hex of encrypted envelope), optional sizeBytes (integer 52428801-262144000, default 104857600), and optional vaultId (client ML-KEM-768 identifier). Use for 50-250 MB encrypted envelopes; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06l for 250-500 MB. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2128,7 +2128,7 @@
     },
     {
       "name": "x402_pqc_cert_t06l",
-      "description": "Issue a single-shot, zero-logs post-quantum cryptographic attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes sized 250-500 MB (large tier; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06m for 50-250 MB). Non-idempotent: each call charges 195.00 USDC and issues a unique timestamped certificate. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a single-shot, zero-logs post-quantum cryptographic attestation (NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s) for client-side encrypted envelopes sized 250-500 MB (paid via x402 USDC on Base; charges 195.00 USDC per call; do not auto-retry with a new payment on timeout). Pass required digest (64-char SHA-256 hex of encrypted envelope), optional sizeBytes (integer 262144001-524288000, default 314572800), optional vaultId (client ML-KEM-768 identifier), and optional context (audit label, max 160 chars, default 'ML-KEM-768-Envelope-250-500MB'). Use for 250-500 MB encrypted envelopes; use x402_pqc_cert_t06 for <50 MB or x402_pqc_cert_t06m for 50-250 MB. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2257,7 +2257,7 @@
     },
     {
       "name": "x402_pqc_smart_sla",
-      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block. Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a time-bound service level attestation record for a subscriber ID and tier, signed with NIST FIPS 205 SLH-DSA and anchored to the current Ethereum block (paid via x402 USDC on Base; non-idempotent). Pass required subscriberId (1-128 chars, e.g. 'erc8004:90124'), optional tier ('standard', 'pro' default, or 'enterprise'), and optional days (integer 1-365, default 30). Use for formal SLA provisioning; do not use for one-off RPC queries. Cost: 180.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2908,7 +2908,7 @@
     },
     {
       "name": "x402_escrow",
-      "description": "Create, inspect, or irreversibly release an agent-to-agent conditional USDC escrow with SHA-256 deliverable verification and secp256k1 oracle proof (paid via x402 USDC on Base, Polygon, or Monad; non-idempotent for create/release). Pass required action ('create', 'release', or 'status' default), escrowId (required for 'release'/'status'), buyer, seller, amountUsdc, and 64-char SHA-256 expectedHash (all required for 'create'), plus proofPayload (required for 'release'). Prerequisite: compute expectedHash before 'create' and inspect via 'status' before 'release'. Warning: 'release' is irreversible once settled. Use for conditional fund locking; use x402_pqc_cosign for non-custodial compliance receipts. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Create, inspect, or irreversibly release an agent-to-agent conditional USDC escrow with SHA-256 deliverable verification and secp256k1 oracle proof (paid via x402 USDC on Base, Polygon, or Monad; non-idempotent for create/release). Pass required action ('create', 'release', or 'status' default), escrowId (required for 'release'/'status'), buyer, seller, amountUsdc, 64-char SHA-256 expectedHash, and optional conditionType ('sha256_deliverable' default) for 'create', plus proofPayload (required for 'release'). Prerequisite: compute expectedHash before 'create' and inspect via 'status' before 'release'. Warning: 'release' is irreversible once settled. Use for conditional fund locking; use x402_pqc_cosign for non-custodial compliance receipts. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4074,7 +4074,7 @@
     },
     {
       "name": "x402_pass_500",
-      "description": "Issue a prepaid API key with 500 RPC/x402 credits for sustained agent workloads. Non-idempotent: each call charges 1.50 USDC and mints a new 500-credit key (5x volume over x402_pass_100). Cost: 1.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent 30-day prepaid API key (X-402-Pass) with 500 RPC/x402 calls to eliminate per-request EIP-3009 signing overhead (settlement always uses x402 USDC on Base; charges 1.50 USDC per call; do not auto-retry payment on timeout). Pass optional chain (preferred default EVM network metadata for the minted key: ethereum default, arbitrum, base, optimism, or polygon; key remains valid across all supported chains). Use for medium-volume 30-day workloads (5x volume over x402_pass_100); use x402_pass_100 for 100 calls, x402_pack for 24h starter bundles, x402_credits for 1,000 flexible units, or x402_agent_cluster for 10,000-call swarms. Cost: 1.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4120,7 +4120,7 @@
     },
     {
       "name": "x402_session_open",
-      "description": "Open a 30-day metered x402 v2 streaming session (625 credits) returning an X-X402-Session token. Use for continuous streaming; use x402_pass_100 or x402_pass_500 for fixed call packs. Non-idempotent: charges 2.00 USDC. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Open a non-idempotent 30-day metered x402 v2 streaming session (625 credits) returning an X-X402-Session token (paid via x402 USDC on Base; charges 2.00 USDC per call). Pass optional label (session identifier string, default 'agent-session'). Use for continuous streaming workloads; use x402_pass_100 or x402_pass_500 for fixed call packs, or x402_credits for 1,000 pay-as-you-go units. Cost: 2.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4155,7 +4155,7 @@
     },
     {
       "name": "x402_safe_intent",
-      "description": "Simulate an unsigned EVM transaction and audit calldata or ERC-20/Permit2 approvals for drainer patterns, returning an ALLOW or BLOCK verdict signed with NIST FIPS 205 SLH-DSA. Use for lightweight PQC guardrail verdicts; use x402_safe_exec_bundle to include MEV sandwich analysis. Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Simulate an unsigned EVM transaction and audit calldata or ERC-20/Permit2 approvals for drainer patterns, returning an ALLOW or BLOCK verdict signed with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base). Pass required to (0x-prefixed 42-char destination address), optional chain (ethereum default, arbitrum, base, optimism, polygon), optional from (0x-prefixed 42-char sender address), optional data (hex calldata, default '0x'), and optional value (hex Wei amount, default '0x0'). Use for lightweight PQC guardrail verdicts; use x402_safe_exec_bundle to include MEV sandwich risk analysis. Cost: 0.045 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4220,7 +4220,7 @@
     },
     {
       "name": "x402_rfq",
-      "description": "Request a private, zero-mempool DeFi swap quote (expected output, price impact, route) for a token pair and amount without public mempool exposure, signed with NIST FIPS 205. Use for private RFQ quotes; use x402_dex_quote for public quotes. Cost: 0.060 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Request a private, zero-mempool DeFi swap quote (expected output, price impact, route) for a token pair and amount without public mempool exposure, signed with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base). Pass required pair (slash-delimited symbol string, default 'ETH/USDC'), required amountIn (numeric input amount, default 1.0), and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use for private RFQ quotes; use x402_dex_quote for public Uniswap V3 quotes. Cost: 0.060 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4374,7 +4374,7 @@
     },
     {
       "name": "x402_sig_auditor",
-      "description": "Audit an off-chain EIP-712 typed data payload or Permit2 approval structure for phishing and unlimited token spend risks before signing, returning a verdict signed with NIST FIPS 205 SLH-DSA. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit an off-chain EIP-712 typed data payload or Permit2 approval structure for phishing and unlimited token spend risks before signing, returning a verdict signed with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base). Pass required typedData (EIP-712 structured JSON object). Use for off-chain signature/Permit2 payload inspection; use x402_audit for on-chain contract bytecode or x402_safe_intent for transaction simulation. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
