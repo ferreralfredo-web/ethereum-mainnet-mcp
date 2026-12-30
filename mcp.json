@@ -329,7 +329,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "Query live on-chain state from a deployed Uniswap V2 or V3 pool contract on the target chain (independent of HTTP 402 payment networks). Returns sqrtPriceX96, tick, and liquidity for V3 pools, or reserve0 and reserve1 for V2 pools (which omit sqrtPriceX96 and tick). Rejects non-pool addresses with HTTP 400; retry HTTP 402 with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use for fast unsigned pool state; use x402_pool_price_quote for dual-PQC signed quotes, x402_dex_quote for swap output, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query live on-chain reserves from a deployed Uniswap V2 or V3 pool contract on the target chain, returning sqrtPriceX96, tick, and liquidity for V3 pools or reserve0 and reserve1 for V2 pools. Pass the pair/pool contract address itself in pool\u2014never an ERC-20 token or EOA address\u2014and match chain to the network where that pool is deployed, distinct from HTTP 402 payment networks. Rejects non-pool addresses or wrong-chain contracts with HTTP 400; retry HTTP 402 with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use for fast unsigned pool state; use x402_pool_price_quote for dual-PQC signed quotes, x402_dex_quote for swap output, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1774,7 +1774,7 @@
     },
     {
       "name": "x402_pqc_a4_certificate",
-      "description": "Issue a non-idempotent printable DIN A4 Post-Quantum integrity and timestamp certificate (HTML + NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s + RFC 3161 TSA) for any client SHA-256 digest with 0s Zero-Logs (paid via x402 USDC on Base, Polygon, or Monad; returns HTTP 402 if unpaid or 400 on malformed digest). Pass required digest (64-char SHA-256 hex), optional title (max 120 chars), and optional lang (en default, es, ca, de, fr, pt, ru, sv, ja, ko, th). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header; do not auto-retry with a new payment on network timeout. Use when a human-readable, printable DIN A4 document is required; use x402_pqc_notarize (60.00 USDC) for raw JSON timestamps, x402_pqc_dual_seal (250.00 USDC) for institutional JSON seals with dual-email delivery, or x402_pqc_cert_t02..t06l for specialized JSON tiers. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a printable DIN A4 Post-Quantum integrity and timestamp certificate (HTML + NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s + RFC 3161 TSA) with zero logs retained. Client must pre-compute digest locally so original files never leave the client; optional title prints as the public document heading (avoid sensitive PII), and lang localizes legal clauses and labels on the rendered sheet. Rejects malformed digests with HTTP 400 and is non-refundable once issued; on HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header without auto-retrying payment on timeout. Use for printable DIN A4 certificates; use x402_pqc_notarize for raw JSON timestamps, x402_pqc_dual_seal for institutional JSON seals with dual-email delivery, or x402_pqc_cert_t02..t06l for specialized JSON tiers. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1838,7 +1838,7 @@
     },
     {
       "name": "x402_pqc_cert_t02",
-      "description": "Audit a live HTTPS domain TLS 1.3 and hybrid post-quantum key-exchange configuration (X25519MLKEM768) and issue a non-idempotent Type 02 eIDAS/UNCITRAL compliance certificate signed with NIST FIPS 204 + FIPS 205 (do not auto-retry with a new payment on timeout). Pass required domain (public FQDN hostname) and optional port (default 443). Use specifically for live domain/TLS quantum-readiness audits; use x402_pqc_cert_t03 for EU AI Act decision logs, x402_pqc_cert_t04 for software releases, x402_pqc_cert_t05 for web page snapshots, x402_pqc_cert_t06..t06l for ML-KEM-768 envelopes, or x402_pqc_a4_certificate for printable DIN A4 file certificates. Cost: 69.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit a live public TLS endpoint and issue a Type 02 Domain & TLS Security Certificate signed with NIST FIPS 204 + FIPS 205. Pass a bare hostname in domain without URL scheme (e.g. 'example.com') and an active TLS port (rejecting scheme prefixes, private/SSRF targets, or non-TLS endpoints with HTTP 400). Each settled call mints a distinct certificate and is non-refundable; on HTTP 402, retry with PAYMENT-SIGNATURE or a prepaid pass without auto-retrying payment on timeout. Use for domain TLS audits; use x402_pqc_cert_t03 for AI Act logs, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t05 for web snapshots, or x402_pqc_cert_t06..t06l for encrypted envelopes. Cost: 69.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2407,7 +2407,7 @@
     },
     {
       "name": "x402_pqc_rpc_proof",
-      "description": "Execute a read-only eth_* JSON-RPC state query on the target chain and sign the block number and result with NIST FIPS 205 SLH-DSA. Target RPC query chain is independent of HTTP 402 payment networks; rejects state-mutating methods with HTTP 400 and never auto-retries payment on timeout. Use instead of x402_evm_rpc only when post-quantum cryptographic state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only eth_* JSON-RPC state query on the target chain and sign the block number and result with NIST FIPS 205 SLH-DSA. Supply standard positional Ethereum JSON-RPC arguments in params (e.g. ['0x...', 'latest'], or [] for zero-arg methods like eth_blockNumber), while chain selects the queried network independently of HTTP 402 payment settlement. Rejects write methods or malformed params with HTTP 400 and never auto-retries payment on timeout. Use instead of x402_evm_rpc only when post-quantum cryptographic state provenance is required. Cost: 75.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2466,7 +2466,7 @@
     },
     {
       "name": "x402_swarm_broker",
-      "description": "Route a non-idempotent sub-task request to an optional external HTTPS A2A/x402 worker endpoint (with private-IP SSRF validation; rejects unsafe URLs with HTTP 400) or synthesize locally on EU bare-metal GPU, returning a normalized payload attested with NIST FIPS 205 SLH-DSA (paid via x402 USDC on Base). Pass required task (multi-agent sub-task prompt) and optional delegateTo (external public https:// worker URL). Use for multi-agent delegation and synthesis; use x402_pqc_wrap to notarize raw HTTP GET/POST responses, x402_web_extract for clean Markdown extraction, or x402_private_ai_oracle for single-prompt dual-PQC LLM inference. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Route a sub-task to an external A2A/x402 worker or execute it locally on EU bare-metal GPU, returning a normalized response attested with NIST FIPS 205 SLH-DSA. When delegateTo is supplied, task is forwarded via HTTPS POST to that public worker after SSRF validation; when omitted, inference runs locally on stateless bare-metal GPU (rejecting empty tasks, private IPs, or unreachable workers with HTTP 400). Each settled call mints a distinct attestation and is non-refundable. Use for multi-agent delegation and synthesis; use x402_pqc_wrap to notarize raw HTTP GET/POST responses, x402_web_extract for clean Markdown extraction, or x402_private_ai_oracle for single-prompt dual-PQC LLM inference. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2518,7 +2518,7 @@
     },
     {
       "name": "x402_pqc_notarize",
-      "description": "Compute a SHA-256 digest of a submitted payload or document hash and issue a non-idempotent timestamped attestation signed with NIST FIPS 205 SLH-DSA and anchored to Ethereum (paid via x402 USDC on Base, Polygon, or Monad; returns HTTP 402 if unpaid or 400 on empty/oversized payload). Pass required payload (string or SHA-256 digest, 1-65536 chars). On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header; each settled call mints a new attestation, so never auto-retry with a fresh payment on timeout. Use for lightweight tamper-evident data/hash notarization; use x402_pqc_a4_certificate (195.00 USDC) for printable DIN A4 certificates, x402_pqc_dual_seal (250.00 USDC) for dual FIPS 204+205 institutional seals, x402_pqc_cosign (120.00 USDC) for two-party agreements, or x402_pqc_wrap (0.10 USDC) to notarize live HTTPS URLs. Cost: 60.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a timestamped attestation signed with NIST FIPS 205 SLH-DSA and anchored to Ethereum with zero data retention. Pass either a pre-computed 64-char SHA-256 hex digest (sealed as-is without re-hashing) or raw text in payload (hashed via SHA-256 in memory and immediately discarded); rejects empty or oversized inputs with HTTP 400. Each settled call mints a distinct attestation and is non-refundable; on HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header without auto-retrying payment on timeout. Use for lightweight tamper-evident notarization; use x402_pqc_a4_certificate for printable DIN A4 certificates, x402_pqc_dual_seal for dual FIPS 204+205 institutional seals, x402_pqc_cosign for two-party agreements, or x402_pqc_wrap to notarize live HTTPS URLs. Cost: 60.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2766,7 +2766,7 @@
     },
     {
       "name": "x402_private_tx",
-      "description": "Broadcast a signed raw RLP transaction (0x...) directly to private block builders, bypassing public mempools to prevent MEV sandwich/frontrunning. Use for MEV-protected single-tx submission; use x402_fast_tx_broadcast (0.040 USDC) for standard low-latency P2P broadcast or x402_whale_dark_exec (6.50 USDC) for multi-slice large orders. Non-idempotent: charges 0.150 USDC and broadcasts on-chain. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Submit a signed raw RLP transaction directly to private block builders without public mempool exposure to prevent MEV frontrunning and sandwich attacks. The signed transaction's EIP-155 chainId must match the target broadcast network in chain (distinct from HTTP 402 payment settlement networks); rejects chainId mismatches, invalid nonces, or reverting calls with HTTP 400 before submission, while retrying the identical signed raw hex is safe against double-execution due to EVM nonces. Use for MEV-protected swaps; use x402_fast_tx_broadcast for standard P2P broadcast or x402_whale_dark_exec for multi-slice large orders. Cost: 0.150 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3698,7 +3698,7 @@
     },
     {
       "name": "x402_reserve_proof",
-      "description": "Query on-chain circulating token supply versus verified reserve balances across up to 10 vaults at the current block, returning collateralRatioPct and a secp256k1 oracle signature (paid via x402 USDC on Base). Pass required tokenAddress (0x-prefixed 42-char ERC-20 token contract), required vaultAddresses (array of 1 to 10 0x vault addresses), optional reserveAsset ('native' default for ETH or 0x ERC-20 contract), and optional chain (ethereum default, arbitrum, base, optimism, polygon). Use to audit token backing against specific reserve vaults; use x402_proof_of_solvency or x402_proof_of_solvency_pqc for single-wallet treasury solvency, or x402_protocol_health_cert for overall DeFi protocol TVL/risk. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit live on-chain token supply against multi-vault reserve balances on the target chain (independent of HTTP 402 payment networks) and issue a secp256k1-signed Proof of Reserve certificate. Sums live balances across distinct vaultAddresses (order-independent; duplicates rejected) denominated in reserveAsset ('native' gas token or an ERC-20 contract address) and compares them against tokenAddress total supply; rejects invalid addresses or empty vault lists with HTTP 400. Use for multi-vault reserve ratio proofs; use x402_proof_of_solvency for single-address SLH-DSA checks, x402_proof_of_solvency_pqc for dual-PQC treasury certificates, or x402_protocol_health_cert for full protocol TVL/risk audits. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4048,7 +4048,7 @@
     },
     {
       "name": "x402_pass_100",
-      "description": "Issue a non-idempotent 30-day prepaid API key (X-402-Pass) with 100 RPC/x402 calls to avoid per-request EIP-3009 signing overhead (paid via x402 USDC on Base; each call mints a new 100-call key). Pass optional chain (preferred primary EVM network: ethereum default, arbitrum, base, optimism, polygon; minted key works across all supported chains). Use as the entry-level 100-call batch pass; use x402_pass_500 for 500 calls, x402_pack for 24h starter bundles, x402_credits for 1,000 flexible units, x402_session_open for 625 streaming credits, or x402_agent_cluster for 10,000-call swarms. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a 30-day prepaid API key (X-402-Pass) with 100 RPC/x402 calls to eliminate per-request EIP-3009 signing overhead. Each call mints a fresh key that expires after 30 days or 100 calls, is non-refundable once issued, and must be saved immediately from the response (never auto-retry payment on timeout). Optional chain sets preferred default EVM network metadata (ethereum default), while the key remains valid across all supported chains. Use for low-volume 30-day starter workloads; use x402_pass_500 for 500 calls, x402_pack for 24h bundles, x402_credits for 1,000 flexible units, or x402_agent_cluster for 10,000-call swarms. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4297,7 +4297,7 @@
     },
     {
       "name": "x402_proof_of_solvency",
-      "description": "Verify live native and USDC treasury balances for an address on Ethereum, Arbitrum, Base, Optimism, or Polygon and issue a non-idempotent NIST FIPS 205 SLH-DSA solvency attestation (do not auto-retry with a new payment on timeout). Pass required address (0x-prefixed 42-char EVM wallet) and optional chain (ethereum default, arbitrum, base, optimism, or polygon). Use for lightweight single-family solvency proofs; use x402_proof_of_solvency_pqc (150.00 USDC) for institutional dual-PQC certificates or x402_reserve_proof (2.50 USDC) for multi-vault token collateral audits. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify live native on-chain balance at current block height for an EOA or multisig address on the target chain (independent of HTTP 402 payment networks) and issue a lightweight Proof of Solvency attestation signed with NIST FIPS 205 SLH-DSA. Measures native gas-token balance only (reporting zero native balance if holdings are solely ERC-20 tokens); rejects malformed addresses with HTTP 400 and is non-refundable once issued (do not auto-retry payment on timeout). Use for fast SLH-DSA treasury solvency checks; use x402_proof_of_solvency_pqc for institutional dual-PQC certificates, x402_reserve_proof for multi-vault reserve ratios, or x402_pqc_a4_certificate for printable DIN A4 seals. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
