@@ -11,7 +11,7 @@
 
 > Privacy & Compliance: Strict Zero-Logs (EU GDPR), Non-Custodial, EU VIES B2B VAT Reverse Charge
 > Autonomous Resilience: Google Atomic Time Drift Guard (<2s), Triple ETH/EUR Oracle (CoinGecko + Kraken + Coinbase), Live OFAC SDN Feed & RAID-6 Self-Healing.
-> Verified Live Telemetry: 2.33 ms P50 / 2.83 ms P95 (96% faster vs 53.75 ms shared gateway · Audit: 2026-12-31 12:39 UTC) · https://ferreralfredo.com
+> Verified Live Telemetry: 2.00 ms P50 / 2.81 ms P95 (97% faster vs 57.53 ms shared gateway · Audit: 2026-12-31 16:00 UTC) · https://ferreralfredo.com
 
 - **Flagship Dual-Family NIST Post-Quantum Seal (`POST /x402/pqc-dual-seal` · `250.00 USDC` net):** NIST FIPS 204 ML-DSA-65 + NIST FIPS 205 SLH-DSA-128s, ETH block anchor, 0s Zero-Retention.
 
