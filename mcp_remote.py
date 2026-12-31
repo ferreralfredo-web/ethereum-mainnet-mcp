@@ -1,4 +1,5 @@
 import json, x402_gateway
+from mcp_filters import MCP_ROUTE_TOOLS
 SCH = {"type":"object","properties":{"method":{"type":"string"},"params":{"type":"array"},"prompt":{"type":"string"},"raw_tx":{"type":"string"},"to":{"type":"string"},"data":{"type":"string"},"address":{"type":"string"},"pair":{"type":"string"}}}
 RAW = [
  ("eth_rpc","evm-rpc","ethereum","Ethereum Mainnet JSON-RPC (0.004 USDC)"),
@@ -32,9 +33,16 @@ MCP_TOOLS = [_enrich_tool(s) for s in x402_gateway.SERVICES]
 TOOL_MAP = {t["name"]:t for t in MCP_TOOLS}
 def handle_rpc(body, headers, exec_fn):
     rid, method, params = body.get("id"), body.get("method",""), body.get("params") or {}
-    if method == "initialize": return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"ferrer-rpc-cloud-mcp","version":"2.8.0"}}}
+    if method == "initialize":
+        ns = (headers.get("X-MCP-Namespace") or headers.get("x-mcp-namespace") or "").strip().lower()
+        srv_name = f"ferrer-rpc-cloud-mcp-{ns}" if ns in MCP_ROUTE_TOOLS else "ferrer-rpc-cloud-mcp"
+        return 200, {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":srv_name,"version":"2.8.0"}}}
     if method in ("notifications/initialized","ping"): return 200, {"jsonrpc":"2.0","id":rid,"result":{}}
-    if method == "tools/list": return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{k:v for k,v in t.items() if k not in ("svc","net")} for t in MCP_TOOLS]}}
+    if method == "tools/list":
+        ns = (headers.get("X-MCP-Namespace") or headers.get("x-mcp-namespace") or "").strip().lower()
+        allowed = MCP_ROUTE_TOOLS.get(ns)
+        selected = [t for t in MCP_TOOLS if not allowed or t.get("svc") in allowed]
+        return 200, {"jsonrpc":"2.0","id":rid,"result":{"tools":[{k:v for k,v in t.items() if k not in ("svc","net")} for t in selected]}}
     if method != "tools/call": return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":f"Method not found: {method}"}}
     tname, args = params.get("name",""), params.get("arguments") or {}
     if tname not in TOOL_MAP: return 200, {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":f"Unknown tool: {tname}"}}
