@@ -329,7 +329,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "Query live on-chain reserves from a deployed Uniswap V2 or V3 pool contract on the target chain, returning sqrtPriceX96, tick, and liquidity for V3 pools or reserve0 and reserve1 for V2 pools. Pass the pair/pool contract address itself in pool\u2014never an ERC-20 token or EOA address\u2014and match chain to the network where that pool is deployed, distinct from HTTP 402 payment networks. Rejects non-pool addresses or wrong-chain contracts with HTTP 400; retry HTTP 402 with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use for fast unsigned pool state; use x402_pool_price_quote for dual-PQC signed quotes, x402_dex_quote for swap output, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query live on-chain reserves from a deployed Uniswap V2 or V3 pool contract on the target chain, returning sqrtPriceX96, tick, and liquidity for V3 pools or reserve0 and reserve1 for V2 pools. Pass the pair/pool contract address itself in pool\u2014never an ERC-20 token or EOA address\u2014and match chain to the network where that pool is deployed, distinct from HTTP 402 payment networks. Rejects non-pool addresses or wrong-chain contracts with HTTP 400; retry HTTP 402 with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use ONLY for fast unsigned raw reserves of a known pool contract; use x402_price_feed for unsigned BASE/QUOTE spot prices, x402_pool_price_quote for dual-PQC signed pool quotes, x402_dex_quote for swap output, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4637,7 +4637,7 @@
     },
     {
       "name": "x402_dex_quote",
-      "description": "Calculate Uniswap V3 swap output and price impact at current block height in <1s for amountIn (in base token decimal units) of a BASE/QUOTE pair (such as ETH/USDC, WBTC/USDC, ARB/USDC, OP/USDC, or MATIC/USDC) on the target chain. Rejects unsupported pairs or non-positive amounts with HTTP 400 and aborts without retrying on payment failure. Use for unsigned swap quotes; use x402_build_swap_tx for executable calldata, x402_pool_price_quote for dual-PQC signed pool quotes, or x402_pool_spot for raw pool reserves. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Calculate Uniswap V3 swap output and price impact at current block height in <1s for amountIn (in base token decimal units) of a BASE/QUOTE pair (such as ETH/USDC, WBTC/USDC, ARB/USDC, OP/USDC, or MATIC/USDC) on the target chain. Rejects unsupported pairs or non-positive amounts with HTTP 400 and aborts without retrying on payment failure. Use for unsigned swap execution quotes with slippage/price impact; use x402_price_feed for simple spot prices without a trade size, x402_build_swap_tx for executable calldata, x402_pool_price_quote for dual-PQC signed pool quotes, or x402_pool_spot for raw pool reserves. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
