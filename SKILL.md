@@ -196,8 +196,8 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 
 ## Specialized MCP Sub-Connectors & Argument-Based Settlement (MCP 2025-03-26)
 - **Domain-Specific MCP Endpoints (TDQS Optimized):**
-  - `https://ferreralfredo.com` (90 Tools: Sentinel, Trace, EIP-712 Sig Auditor, Allowance, MEV Shield, ERC-4337 UserOp, Bytecode Audit)
-  - `https://ferreralfredo.com` (90 Tools: DEX Quote, Build Swap TX, Dual-PQC Pool Quote, Spot Price Feed, Cross-Chain Arb, Private RFQ, Gas Oracle)
-  - `https://ferreralfredo.com` (90 Tools: Address Profile, OFAC/KYT AML Screen, ENS, ERC-20 Balances, Asset Transfers, ABI Fetch, Decoded TX)
-  - `https://ferreralfredo.com` (90 Tools: EU AI Act Receipt, HTTPS PQC Wrap, PQC RPC Proof, SLH-DSA Notarize, Proof of Solvency, Dual-PQC VAT Check)
+  - `https://ferreralfredo.com/mcp/security` (90 Tools: Sentinel, Trace, EIP-712 Sig Auditor, Allowance, MEV Shield, ERC-4337 UserOp, Bytecode Audit)
+  - `https://ferreralfredo.com/mcp/defi` (90 Tools: DEX Quote, Build Swap TX, Dual-PQC Pool Quote, Spot Price Feed, Cross-Chain Arb, Private RFQ, Gas Oracle)
+  - `https://ferreralfredo.com/mcp/intel` (90 Tools: Address Profile, OFAC/KYT AML Screen, ENS, ERC-20 Balances, Asset Transfers, ABI Fetch, Decoded TX)
+  - `https://ferreralfredo.com/mcp/pqc` (90 Tools: EU AI Act Receipt, HTTPS PQC Wrap, PQC RPC Proof, SLH-DSA Notarize, Proof of Solvency, Dual-PQC VAT Check)
 - **Argument-Based x402 Payment (`tools/call`):** In addition to HTTP headers (`PAYMENT-SIGNATURE`, `X-Payment`, `X-X402-Pass`, `X-Payment-Network`), all 90 MCP schemas enforce `additionalProperties: false` while accepting optional `tx_hash`, `x402_pass`, and `payment_network` (`base`|`polygon`|`monad`) inside `params.arguments`. Unpaid or invalid calls return JSON-RPC HTTP `200` with `"isError": true` and the `x402Version: 2` invoice.
