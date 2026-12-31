@@ -18,7 +18,17 @@ RAW = [
     ("verify_settlement", "verify-settlement", "base", "Atomic Agent-to-Agent Settlement Verifier & secp256k1 ecrecover Proof (0.0666 USDC)"),
     ("guard_tx", "guard-tx", "base", "Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (0.025 USDC)"),
 ]
-MCP_TOOLS = [{**x402_gateway.build_mcp_tool(s), "svc": s, "net": "base"} for s in x402_gateway.SERVICES]
+PAY_PROPS = {
+    "tx_hash": {"type": "string", "description": "Hash de transacción USDC (si no se envía en cabecera)"},
+    "x402_pass": {"type": "string", "description": "Token prepagado x402 (si no se envía en cabecera)"},
+    "payment_network": {"type": "string", "default": "base", "description": "Red donde se liquidó el pago"},
+}
+def _enrich_tool(s):
+    t = x402_gateway.build_mcp_tool(s)
+    props = t.get("inputSchema", {}).get("properties", {})
+    props.update(PAY_PROPS)
+    return {**t, "svc": s, "net": props.get("chain", {}).get("default", "base")}
+MCP_TOOLS = [_enrich_tool(s) for s in x402_gateway.SERVICES]
 TOOL_MAP = {t["name"]:t for t in MCP_TOOLS}
 def handle_rpc(body, headers, exec_fn):
     rid, method, params = body.get("id"), body.get("method",""), body.get("params") or {}
@@ -33,10 +43,10 @@ def handle_rpc(body, headers, exec_fn):
     if ptok:
         okp, msgp, rem = x402_gateway.consume_pass(ptok, x402_gateway.SERVICES[svc]["units"])
         if not okp: return 402, {**x402_gateway.build_402(svc, resource_path="/mcp"), "detail":msgp}
-        return 200, {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(exec_fn(svc,str(args.get("chain","base")).lower(),payload,ptok,{"scheme":"x402-pass","pass_remaining":rem}),ensure_ascii=False)}]}}
+        return 200, {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(exec_fn(svc,str(args.get("chain") or meta["net"]).lower(),payload,ptok,{"scheme":"x402-pass","pass_remaining":rem}),ensure_ascii=False)}]}}
     txh = headers.get("PAYMENT-SIGNATURE") or headers.get("X-Payment") or headers.get("X-Payment-Tx") or args.get("tx_hash","")
     if not txh: return 402, x402_gateway.build_402(svc, resource_path="/mcp")
-    chain, pnet = str(args.get("chain","base")).lower(), headers.get("X-Payment-Network") or args.get("payment_network","base")
+    chain, pnet = str(args.get("chain") or meta["net"]).lower(), headers.get("X-Payment-Network") or args.get("payment_network","base")
     ok, msg, ev = x402_gateway.verify_and_record(txh, svc, chain, {"pay_net":pnet})
     if not ok: r402 = x402_gateway.build_402(svc, resource_path="/mcp"); r402["detail"] = msg; return 402, r402
     try: return 200, {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(exec_fn(svc,chain,payload,txh,ev),ensure_ascii=False)}]}}

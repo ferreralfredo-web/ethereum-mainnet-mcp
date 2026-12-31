@@ -42,6 +42,19 @@
             "type": "integer",
             "default": 1,
             "description": "JSON-RPC request ID"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -101,6 +114,19 @@
             ],
             "description": "DEX token pair",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -150,6 +176,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -189,6 +228,19 @@
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
             "description": "0x EVM address to reverse-resolve (used if name is omitted)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -243,6 +295,19 @@
             ],
             "description": "Hex-encoded EVM calldata (0x...)",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -300,6 +365,19 @@
               "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
             ],
             "description": "0x-prefixed 66-character transaction hash"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -357,6 +435,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -419,6 +510,19 @@
             "type": "integer",
             "default": 21000,
             "description": "Estimated gas units"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -462,6 +566,19 @@
             "type": "string",
             "default": "",
             "description": "Parameter 'system' for private-ai-oracle execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -515,6 +632,19 @@
             "type": "number",
             "default": 100.0,
             "description": "Net invoice amount before tax (default 100.0)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -565,6 +695,19 @@
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
             "description": "0x-prefixed Uniswap V2/V3 pool contract address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -622,6 +765,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -672,6 +828,19 @@
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{64}$",
             "description": "0x-prefixed 66-character transaction hash"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -722,6 +891,19 @@
             "type": "string",
             "description": "Signed raw RLP transaction hex (0x...)",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -790,6 +972,19 @@
             "pattern": "^0x[a-fA-F0-9]{40}$",
             "default": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
             "description": "ERC-4337 EntryPoint v0.6 or v0.7 contract address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -847,6 +1042,19 @@
             "minimum": 1,
             "maximum": 5000,
             "description": "Recent block lookback window (1-5000)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -904,6 +1112,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -989,6 +1210,19 @@
             "type": "integer",
             "default": 0,
             "description": "Expected swap slippage in basis points"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1064,6 +1298,19 @@
             "type": "string",
             "default": "0x0",
             "description": "Value in Wei hex"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1121,6 +1368,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1183,6 +1443,19 @@
             "type": "string",
             "default": "0x0",
             "description": "Storage slot index (hex or int)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1240,6 +1513,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1289,6 +1575,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -1335,6 +1634,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -1400,6 +1712,19 @@
             "minimum": 1,
             "maximum": 2000,
             "description": "Block lookback window"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1462,6 +1787,19 @@
             "type": "string",
             "format": "uri",
             "description": "HTTPS webhook URL for alerts"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1519,6 +1857,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1576,6 +1927,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1651,6 +2015,19 @@
             "type": "string",
             "default": "0x0",
             "description": "Parameter 'value' for trace execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1694,6 +2071,19 @@
             "type": "string",
             "pattern": "^(0x)?[a-fA-F0-9]{64}$",
             "description": "64-char SHA-256 hex digest of the AI model output or autonomous action"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1745,6 +2135,19 @@
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
             "description": "0x treasury EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1809,6 +2212,19 @@
             ],
             "default": "en",
             "description": "Certificate output language"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1857,6 +2273,19 @@
             "minimum": 1,
             "maximum": 65535,
             "description": "Target TLS port"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1908,6 +2337,19 @@
             "type": "string",
             "default": "EU-AI-Act-Art12-Traceability",
             "description": "Non-confidential compliance label"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -1965,6 +2407,19 @@
               "ferreralfredo-web/ethereum-mainnet-mcp"
             ],
             "description": "Optional repository identifier"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2013,6 +2468,19 @@
             "type": "string",
             "default": "Web-Forensic-Snapshot",
             "description": "Non-confidential audit label"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2066,6 +2534,19 @@
             "type": "string",
             "default": "",
             "description": "Optional client-generated ML-KEM-768 vault identifier"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2119,6 +2600,19 @@
             "type": "string",
             "default": "",
             "description": "Optional client-generated ML-KEM-768 vault identifier"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2180,6 +2674,19 @@
             "type": "string",
             "default": "ML-KEM-768-Envelope-250-500MB",
             "description": "Non-confidential audit label (max 160 chars)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2248,6 +2755,19 @@
             "format": "email",
             "maxLength": 254,
             "description": "Optional secondary backup/advisor email for duplicate ephemeral delivery"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2306,6 +2826,19 @@
             "minimum": 1,
             "maximum": 365,
             "description": "SLA duration in days"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2375,6 +2908,19 @@
             ],
             "default": "base",
             "description": "Settlement chain"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2437,6 +2983,19 @@
             "maxItems": 16,
             "default": [],
             "description": "JSON-RPC positional parameters"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2489,6 +3048,19 @@
               "https://example.com"
             ],
             "description": "Optional external HTTPS A2A agent URL"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2531,6 +3103,19 @@
               "Audit hash 0x9f86d081884c7d659a2feaa0c55ad015"
             ],
             "description": "Data or SHA-256 digest to notarize with NIST FIPS 205 SLH-DSA"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2581,6 +3166,19 @@
             "type": "string",
             "description": "Web3 architecture, gas optimization, or MEV strategy question",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2662,6 +3260,19 @@
               "0x0"
             ],
             "description": "ETH value in Wei (hex or decimal string)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2737,6 +3348,19 @@
             "type": "string",
             "default": "0x0",
             "description": "Parameter 'value' for sentinel execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2791,6 +3415,19 @@
             "type": "string",
             "description": "Signed RLP raw transaction hex (0x...)",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2848,6 +3485,19 @@
               "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
             ],
             "description": "0x-prefixed 66-character transaction hash"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2899,6 +3549,19 @@
             "type": "integer",
             "default": 0,
             "description": "Parameter 'minUnits' for facilitate execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -2977,6 +3640,19 @@
             "type": "string",
             "default": "",
             "description": "Deliverable payload or digest verified against expectedHash (required for 'release')"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3041,6 +3717,19 @@
             "type": "number",
             "default": 100000,
             "description": "Parameter 'amountIn' for institutional-desk execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3102,6 +3791,19 @@
             "minimum": 1,
             "maximum": 10,
             "description": "Parameter 'slices' for whale-dark-exec execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3143,6 +3845,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3214,6 +3929,19 @@
             ],
             "default": "EUR",
             "description": "Parameter 'currency' for tax-valuation-proof execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3269,6 +3997,19 @@
             "type": "boolean",
             "default": false,
             "description": "When true, stores a verifiable zero-PII compute attestation receipt for 24h retrieval (default false)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3324,6 +4065,19 @@
             "type": "boolean",
             "default": false,
             "description": "When true, stores a verifiable zero-PII compute attestation receipt for 24h retrieval (default false)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3374,6 +4128,19 @@
             "minimum": 1,
             "maximum": 6,
             "description": "Max execution time in seconds (1-6)"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3430,6 +4197,19 @@
           "payload": {
             "type": "object",
             "description": "Optional JSON body for POST requests"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3489,6 +4269,19 @@
             "type": "string",
             "default": "",
             "description": "Optional EIP-191 signature of Verify ownership for Ferrer RPC: <lowercase_address> to include sender, receiver, and value"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3553,6 +4346,19 @@
             "type": "string",
             "default": "",
             "description": "Optional EIP-191 personal_sign of Verify ownership for Ferrer RPC: <lowercase_address> for full unmasked owner access"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -3607,6 +4413,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3669,6 +4488,19 @@
             "type": "string",
             "default": "",
             "description": "Optional internal order or compliance reference ID echoed in the signed dossier"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3745,6 +4577,19 @@
             "type": "string",
             "default": "native",
             "description": "Reserve asset to sum across vaults: 'native' (ETH, default) or 0x ERC-20 reserve contract address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3803,6 +4648,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3886,6 +4744,19 @@
           "dealId": {
             "type": "string",
             "description": "Deal or order reference ID"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -3965,6 +4836,19 @@
             ],
             "default": "USDC",
             "description": "Parameter 'asset' for verify-payment execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4019,6 +4903,19 @@
             "type": "string",
             "description": "Contract bytecode or calldata hex (0x...)",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4068,6 +4965,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4114,6 +5024,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4149,6 +5072,19 @@
             "type": "string",
             "default": "agent-session",
             "description": "Parameter 'label' for session-open execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4211,6 +5147,19 @@
             "type": "string",
             "default": "0x0",
             "description": "Parameter 'value' for safe-intent execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4267,6 +5216,19 @@
             "type": "number",
             "default": 1.0,
             "description": "Parameter 'amountIn' for rfq execution (optional if default is set)."
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4318,6 +5280,19 @@
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
             "description": "0x treasury EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4368,6 +5343,19 @@
             "type": "string",
             "default": "ETH/USDC",
             "description": "DEX swap pair to evaluate sandwich exposure"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4402,6 +5390,19 @@
           "typedData": {
             "type": "object",
             "description": "EIP-712 typed data JSON payload to audit"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4451,6 +5452,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4497,6 +5511,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4536,6 +5563,19 @@
             ],
             "description": "Public https:// URL to extract clean text/Markdown from",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4608,6 +5648,19 @@
             "type": "integer",
             "default": 50,
             "description": "Max slippage tolerance in bps"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4668,6 +5721,19 @@
             "type": "number",
             "default": 1.0,
             "description": "Input token amount"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4710,6 +5776,19 @@
           "system": {
             "type": "string",
             "description": "Optional system role instruction"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4767,6 +5846,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4824,6 +5916,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4863,6 +5968,19 @@
             "format": "uri",
             "description": "External https:// x402 endpoint URL to certify",
             "minLength": 1
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -4901,6 +6019,19 @@
             "type": "string",
             "default": "ETH/USDC",
             "description": "Pair to compare across Ethereum, Arbitrum & Base"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
@@ -4955,6 +6086,19 @@
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
             "description": "0x-prefixed 42-character EVM address"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -5007,6 +6151,19 @@
             "type": "string",
             "format": "email",
             "description": "Notification email"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         },
         "required": [
@@ -5057,6 +6214,19 @@
               "base"
             ],
             "description": "Target EVM blockchain network"
+          },
+          "tx_hash": {
+            "type": "string",
+            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+          },
+          "x402_pass": {
+            "type": "string",
+            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+          },
+          "payment_network": {
+            "type": "string",
+            "default": "base",
+            "description": "Red donde se liquid\u00f3 el pago"
           }
         }
       },
