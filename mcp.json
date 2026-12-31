@@ -71,7 +71,7 @@
     },
     {
       "name": "x402_price_feed",
-      "description": "Fetch real-time uncached DEX spot prices at current block state from Uniswap V3 pools on the target chain (independent of HTTP 402 payment networks). Format pair as BASE/QUOTE (returns units of QUOTE per 1 BASE); rejects unsupported pairs with HTTP 400. On HTTP 402, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header or prepaid pass, and abort if payment fails. Use for current spot price lookup; use x402_dex_quote for exact swap output with slippage. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch real-time uncached DEX spot prices at current block state from Uniswap V3 pools on the target chain (independent of HTTP 402 payment networks). Format pair as BASE/QUOTE (returns units of QUOTE per 1 BASE); rejects unsupported pairs with HTTP 400. On HTTP 402, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header or prepaid pass, and abort if payment fails. Use for fast unsigned BASE/QUOTE spot price lookups; use x402_pool_price_quote for dual-PQC signed state of a specific pool contract, x402_pool_spot for unsigned raw pool reserves, or x402_dex_quote for exact swap output with slippage. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -544,7 +544,7 @@
     },
     {
       "name": "x402_pool_price_quote",
-      "description": "Read live DEX pool state on the target chain in <1s and sign blockNumber, pool, reserves/sqrtPriceX96, and timestamp with NIST FIPS 204 + FIPS 205, returning a signed quote envelope. Match chain to the network where pool is deployed, and pass an active Uniswap V2 or V3 pool contract address in pool (not a token or EOA); rejects non-pool addresses with HTTP 400. Use when dual-PQC provenance is required; use x402_pool_spot for unsigned pool state or x402_dex_quote for swap output calculation. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Read live DEX pool state on the target chain in <1s and sign blockNumber, pool, reserves/sqrtPriceX96, and timestamp with NIST FIPS 204 + FIPS 205, returning a verifiable dual-PQC signed quote envelope. Match chain to the network where pool is deployed, and pass an active Uniswap V2 or V3 pool contract address in pool (never an ERC-20 token or EOA); rejects non-pool addresses with HTTP 400. Use ONLY when querying a known pool contract with dual-PQC cryptographic provenance; use x402_price_feed for unsigned BASE/QUOTE pair spot prices, x402_pool_spot for unsigned pool state, or x402_dex_quote for swap output and price impact calculation. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
