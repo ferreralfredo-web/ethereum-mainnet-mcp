@@ -195,9 +195,9 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Zero-Logs ML-KEM-768 Browser Vault (`/ai/pqc-vault | /ai/pqc-will (Shamir 2-of-3 Post-Quantum Digital Will)` · Free Client-Side Encryption + `49.00 / 95.00 / 195.00 USDC` DIN A4 Seal via `/x402/pqc-cert-t06`, `t06m`, `t06l`):** NIST FIPS 203 + AES-256-GCM up to 500 MB with 0s Zero-Logs.
 
 ## Specialized MCP Sub-Connectors & Argument-Based Settlement (MCP 2025-03-26)
-- **Domain-Specific MCP Endpoints (TDQS Optimized):**
-  - `https://ferreralfredo.com/mcp/security` (90 Tools: Sentinel, Trace, EIP-712 Sig Auditor, Allowance, MEV Shield, ERC-4337 UserOp, Bytecode Audit)
-  - `https://ferreralfredo.com/mcp/defi` (90 Tools: DEX Quote, Build Swap TX, Dual-PQC Pool Quote, Spot Price Feed, Cross-Chain Arb, Private RFQ, Gas Oracle)
-  - `https://ferreralfredo.com/mcp/intel` (90 Tools: Address Profile, OFAC/KYT AML Screen, ENS, ERC-20 Balances, Asset Transfers, ABI Fetch, Decoded TX)
-  - `https://ferreralfredo.com/mcp/pqc` (90 Tools: EU AI Act Receipt, HTTPS PQC Wrap, PQC RPC Proof, SLH-DSA Notarize, Proof of Solvency, Dual-PQC VAT Check)
+- **Domain-Specific MCP Endpoints (90 Tools Split Across 4 Connectors):**
+  - `https://ferreralfredo.com` (90 endpoints: Multi-Chain JSON-RPC, EIP-1559 Gas Oracle, Spot/Pool Quotes, ENS, Event Logs, Storage, ABI & Prepaid Quotas)
+  - `https://ferreralfredo.com/mcp/defi` (90 endpoints: Uniswap V3 DEX Quote, Build Swap TX, Private Anti-MEV Broadcast, Whale Dark Exec, RFQ, Escrow & Cross-Chain Arb)
+  - `https://ferreralfredo.com/mcp/security` (90 endpoints: Pre-Sign Sentinel, Call Trace, EIP-712 Sig Auditor, OFAC/KYT AML, GPU Bytecode Audit, Air-Gapped Python Labs & Zero-Logs AI)
+  - `https://ferreralfredo.com/mcp/pqc` (90 endpoints: NIST FIPS 204+205 Dual Seals, EU AI Act Receipts, HTTPS Notary, Proof of Solvency, DAC8/MiCA Tax & VAT Compliance)
 - **Argument-Based x402 Payment (`tools/call`):** In addition to HTTP headers (`PAYMENT-SIGNATURE`, `X-Payment`, `X-X402-Pass`, `X-Payment-Network`), all 90 MCP schemas enforce `additionalProperties: false` while accepting optional `tx_hash`, `x402_pass`, and `payment_network` (`base`|`polygon`|`monad`) inside `params.arguments`. Unpaid or invalid calls return JSON-RPC HTTP `200` with `"isError": true` and the `x402Version: 2` invoice.
