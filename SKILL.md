@@ -193,3 +193,11 @@ curl -i -X POST https://ferreralfredo.com/v1/x402 -H "Prefer: x402-probe"
 - **Tipo 05 (`/x402/pqc-cert-t05` · 89.00 USDC):** Zero-Logs Web Forensic Snapshot.
 
 - **Zero-Logs ML-KEM-768 Browser Vault (`/ai/pqc-vault | /ai/pqc-will (Shamir 2-of-3 Post-Quantum Digital Will)` · Free Client-Side Encryption + `49.00 / 95.00 / 195.00 USDC` DIN A4 Seal via `/x402/pqc-cert-t06`, `t06m`, `t06l`):** NIST FIPS 203 + AES-256-GCM up to 500 MB with 0s Zero-Logs.
+
+## Specialized MCP Sub-Connectors & Argument-Based Settlement (MCP 2025-03-26)
+- **Domain-Specific MCP Endpoints (TDQS Optimized):**
+  - `https://ferreralfredo.com` (90 Tools: Sentinel, Trace, EIP-712 Sig Auditor, Allowance, MEV Shield, ERC-4337 UserOp, Bytecode Audit)
+  - `https://ferreralfredo.com` (90 Tools: DEX Quote, Build Swap TX, Dual-PQC Pool Quote, Spot Price Feed, Cross-Chain Arb, Private RFQ, Gas Oracle)
+  - `https://ferreralfredo.com` (90 Tools: Address Profile, OFAC/KYT AML Screen, ENS, ERC-20 Balances, Asset Transfers, ABI Fetch, Decoded TX)
+  - `https://ferreralfredo.com` (90 Tools: EU AI Act Receipt, HTTPS PQC Wrap, PQC RPC Proof, SLH-DSA Notarize, Proof of Solvency, Dual-PQC VAT Check)
+- **Argument-Based x402 Payment (`tools/call`):** In addition to HTTP headers (`PAYMENT-SIGNATURE`, `X-Payment`, `X-X402-Pass`, `X-Payment-Network`), all 90 MCP schemas enforce `additionalProperties: false` while accepting optional `tx_hash`, `x402_pass`, and `payment_network` (`base`|`polygon`|`monad`) inside `params.arguments`. Unpaid or invalid calls return JSON-RPC HTTP `200` with `"isError": true` and the `x402Version: 2` invoice.
