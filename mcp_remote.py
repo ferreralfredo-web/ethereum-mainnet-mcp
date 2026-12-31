@@ -20,9 +20,9 @@ RAW = [
     ("guard_tx", "guard-tx", "base", "Agent TX Firewall: Dry-Run Simulation + Graduated Warnings + secp256k1 Double-Confirmation Challenge (0.025 USDC)"),
 ]
 PAY_PROPS = {
-    "tx_hash": {"type": "string", "description": "Hash de transacción USDC (si no se envía en cabecera)"},
-    "x402_pass": {"type": "string", "description": "Token prepagado x402 (si no se envía en cabecera)"},
-    "payment_network": {"type": "string", "default": "base", "description": "Red donde se liquidó el pago"},
+    "tx_hash": {"type": "string", "description": "USDC transaction hash (if not sent in header)"},
+    "x402_pass": {"type": "string", "description": "Prepaid x402 token (if not sent in header)"},
+    "payment_network": {"type": "string", "default": "base", "description": "Network where the payment was settled"},
 }
 def _enrich_tool(s):
     t = x402_gateway.build_mcp_tool(s)
