@@ -63,7 +63,7 @@
       },
       "annotations": {
         "title": "Evm Rpc",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -122,7 +122,7 @@
       },
       "annotations": {
         "title": "Price Feed",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -168,7 +168,7 @@
       },
       "annotations": {
         "title": "Gas Oracle",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -207,7 +207,7 @@
       },
       "annotations": {
         "title": "Ens",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -264,7 +264,7 @@
       },
       "annotations": {
         "title": "Decode",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -321,7 +321,7 @@
       },
       "annotations": {
         "title": "Tx Receipt",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -378,7 +378,7 @@
       },
       "annotations": {
         "title": "Pool Spot",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -440,7 +440,7 @@
       },
       "annotations": {
         "title": "Tx Nonce Sim",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -483,7 +483,7 @@
       },
       "annotations": {
         "title": "Private Ai Oracle",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -536,7 +536,7 @@
       },
       "annotations": {
         "title": "Vat Compliance Check",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -586,7 +586,7 @@
       },
       "annotations": {
         "title": "Pool Price Quote",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -643,7 +643,7 @@
       },
       "annotations": {
         "title": "Wallet Profiler",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -693,7 +693,7 @@
       },
       "annotations": {
         "title": "Decoded Tx Explain",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -811,7 +811,7 @@
       },
       "annotations": {
         "title": "Erc4337 Userop Sim",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -868,7 +868,7 @@
       },
       "annotations": {
         "title": "Asset Transfers",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -925,7 +925,7 @@
       },
       "annotations": {
         "title": "Erc20 Balances",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1010,7 +1010,7 @@
       },
       "annotations": {
         "title": "Guard Tx",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1085,7 +1085,7 @@
       },
       "annotations": {
         "title": "Simulate",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1142,7 +1142,7 @@
       },
       "annotations": {
         "title": "Abi Fetch",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1204,7 +1204,7 @@
       },
       "annotations": {
         "title": "Contract Storage",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1261,7 +1261,7 @@
       },
       "annotations": {
         "title": "Allowance",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1307,7 +1307,7 @@
       },
       "annotations": {
         "title": "Mempool Watch",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1353,7 +1353,7 @@
       },
       "annotations": {
         "title": "Mev",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1421,7 +1421,7 @@
       },
       "annotations": {
         "title": "Event Logs",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1540,7 +1540,7 @@
       },
       "annotations": {
         "title": "Intel",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1597,7 +1597,7 @@
       },
       "annotations": {
         "title": "Token Launch",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1672,7 +1672,7 @@
       },
       "annotations": {
         "title": "Trace",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -2458,7 +2458,7 @@
       },
       "annotations": {
         "title": "Pqc Rpc Proof",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -2602,7 +2602,7 @@
       },
       "annotations": {
         "title": "Meimei Architect",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -2683,7 +2683,7 @@
       },
       "annotations": {
         "title": "Safe Exec Bundle",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -2758,7 +2758,7 @@
       },
       "annotations": {
         "title": "Sentinel",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -2869,7 +2869,7 @@
       },
       "annotations": {
         "title": "Ai Explain Tx",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -2920,7 +2920,7 @@
       },
       "annotations": {
         "title": "Facilitate",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3062,7 +3062,7 @@
       },
       "annotations": {
         "title": "Institutional Desk",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3395,7 +3395,7 @@
       },
       "annotations": {
         "title": "Ai Compute Lab",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3510,7 +3510,7 @@
       },
       "annotations": {
         "title": "Tx Finality Proof",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3571,7 +3571,7 @@
       },
       "annotations": {
         "title": "Tx Graph Trace",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3628,7 +3628,7 @@
       },
       "annotations": {
         "title": "Privacy Exposure Audit",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3690,7 +3690,7 @@
       },
       "annotations": {
         "title": "Wallet Risk Report",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3767,7 +3767,7 @@
       },
       "annotations": {
         "title": "Reserve Proof",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3824,7 +3824,7 @@
       },
       "annotations": {
         "title": "Protocol Health Cert",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3907,7 +3907,7 @@
       },
       "annotations": {
         "title": "Verify Settlement",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3986,7 +3986,7 @@
       },
       "annotations": {
         "title": "Verify Payment",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4040,7 +4040,7 @@
       },
       "annotations": {
         "title": "Audit",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4232,7 +4232,7 @@
       },
       "annotations": {
         "title": "Safe Intent",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4289,7 +4289,7 @@
       },
       "annotations": {
         "title": "Rfq",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4386,7 +4386,7 @@
       },
       "annotations": {
         "title": "Mev Shield Sim",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4423,7 +4423,7 @@
       },
       "annotations": {
         "title": "Sig Auditor",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4557,7 +4557,7 @@
       },
       "annotations": {
         "title": "Web Extract",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4629,7 +4629,7 @@
       },
       "annotations": {
         "title": "Build Swap Tx",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4689,7 +4689,7 @@
       },
       "annotations": {
         "title": "Dex Quote",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4731,7 +4731,7 @@
       },
       "annotations": {
         "title": "Llm Infer",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4788,7 +4788,7 @@
       },
       "annotations": {
         "title": "Address Profile",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4845,7 +4845,7 @@
       },
       "annotations": {
         "title": "Aml Screen",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4884,7 +4884,7 @@
       },
       "annotations": {
         "title": "X402 Auditor",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4919,7 +4919,7 @@
       },
       "annotations": {
         "title": "Cross Chain Arb",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4976,7 +4976,7 @@
       },
       "annotations": {
         "title": "Due Diligence",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
