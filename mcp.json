@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "x402_evm_rpc",
-      "description": "Execute a read-only Ethereum JSON-RPC method on the target network (distinct from HTTP 402 payment rails). Supply positional JSON-RPC arguments in params (or [] for zero-arg calls) and optional request id for JSON-RPC correlation. Rejects write methods or oversized eth_getLogs ranges with HTTP 400 and enforces rate limits (HTTP 429 on bursts). Use for custom JQN-RPC calls; use x402_pqc_rpc_proof for SLH-DSA state proofs or x402_erc20_balances and x402_tx_receipt for typed queries. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only Ethereum JSON-RPC method on the target network (distinct from HTTP 402 payment rails). Supply positional JSON-RPC arguments in params (or [] for zero-arg calls) and optional request id for JSON-RPC correlation. Rejects write methods or oversized eth_getLogs ranges with HTTP 400 and enforces rate limits (HTTP 429 on bursts). Use for custom JSON-RPC calls; use x402_pqc_rpc_proof for SLH-DSA state proofs or x402_erc20_balances and x402_tx_receipt for typed queries. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -21,7 +21,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "method": {
             "type": "string",
@@ -76,7 +76,7 @@
       },
       "annotations": {
         "title": "Evm Rpc",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -103,7 +103,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "pair": {
             "type": "string",
@@ -148,7 +148,7 @@
       },
       "annotations": {
         "title": "Price Feed",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -175,7 +175,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -207,7 +207,7 @@
       },
       "annotations": {
         "title": "Gas Oracle",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -259,7 +259,7 @@
       },
       "annotations": {
         "title": "Ens",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -286,7 +286,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "data": {
             "type": "string",
@@ -329,7 +329,7 @@
       },
       "annotations": {
         "title": "Decode",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -356,7 +356,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "hash": {
             "type": "string",
@@ -399,7 +399,7 @@
       },
       "annotations": {
         "title": "Tx Receipt",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -426,7 +426,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "pool": {
             "type": "string",
@@ -469,7 +469,7 @@
       },
       "annotations": {
         "title": "Pool Spot",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -496,7 +496,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -544,7 +544,7 @@
       },
       "annotations": {
         "title": "Tx Nonce Sim",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -600,7 +600,7 @@
       },
       "annotations": {
         "title": "Private Ai Oracle",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -666,7 +666,7 @@
       },
       "annotations": {
         "title": "Vat Compliance Check",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -689,7 +689,7 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "pool": {
             "type": "string",
@@ -729,7 +729,7 @@
       },
       "annotations": {
         "title": "Pool Price Quote",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -756,7 +756,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -799,7 +799,7 @@
       },
       "annotations": {
         "title": "Wallet Profiler",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -822,7 +822,7 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
@@ -862,7 +862,7 @@
       },
       "annotations": {
         "title": "Decoded Tx Explain",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -885,7 +885,7 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "raw": {
             "type": "string",
@@ -1006,7 +1006,7 @@
       },
       "annotations": {
         "title": "Erc4337 Userop Sim",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1029,7 +1029,7 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1076,7 +1076,7 @@
       },
       "annotations": {
         "title": "Asset Transfers",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1103,7 +1103,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1146,7 +1146,7 @@
       },
       "annotations": {
         "title": "Erc20 Balances",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1173,7 +1173,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "from": {
             "type": "string",
@@ -1244,7 +1244,7 @@
       },
       "annotations": {
         "title": "Guard Tx",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1271,7 +1271,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "from": {
             "type": "string",
@@ -1332,7 +1332,7 @@
       },
       "annotations": {
         "title": "Simulate",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1359,7 +1359,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1402,7 +1402,7 @@
       },
       "annotations": {
         "title": "Abi Fetch",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1429,7 +1429,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1477,7 +1477,7 @@
       },
       "annotations": {
         "title": "Contract Storage",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1504,7 +1504,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1547,7 +1547,7 @@
       },
       "annotations": {
         "title": "Allowance",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1574,7 +1574,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -1606,7 +1606,7 @@
       },
       "annotations": {
         "title": "Mempool Watch",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1633,7 +1633,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -1665,7 +1665,7 @@
       },
       "annotations": {
         "title": "Mev",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1692,7 +1692,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1746,7 +1746,7 @@
       },
       "annotations": {
         "title": "Event Logs",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1773,7 +1773,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1848,7 +1848,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -1891,7 +1891,7 @@
       },
       "annotations": {
         "title": "Intel",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1918,7 +1918,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "token": {
             "type": "string",
@@ -1961,7 +1961,7 @@
       },
       "annotations": {
         "title": "Token Launch",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -1988,7 +1988,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "from": {
             "type": "string",
@@ -2049,7 +2049,7 @@
       },
       "annotations": {
         "title": "Trace",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3017,7 +3017,7 @@
       },
       "annotations": {
         "title": "Pqc Rpc Proof",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3200,7 +3200,7 @@
       },
       "annotations": {
         "title": "Meimei Architect",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3294,7 +3294,7 @@
       },
       "annotations": {
         "title": "Safe Exec Bundle",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3321,7 +3321,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "from": {
             "type": "string",
@@ -3382,7 +3382,7 @@
       },
       "annotations": {
         "title": "Sentinel",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3409,7 +3409,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "raw": {
             "type": "string",
@@ -3476,7 +3476,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
@@ -3519,7 +3519,7 @@
       },
       "annotations": {
         "title": "Ai Explain Tx",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3583,7 +3583,7 @@
       },
       "annotations": {
         "title": "Facilitate",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3701,7 +3701,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tokenIn": {
             "type": "string",
@@ -3751,7 +3751,7 @@
       },
       "annotations": {
         "title": "Institutional Desk",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -3778,7 +3778,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "rawTx": {
             "type": "string",
@@ -3906,7 +3906,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -4162,7 +4162,7 @@
       },
       "annotations": {
         "title": "Ai Compute Lab",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4258,7 +4258,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
@@ -4303,7 +4303,7 @@
       },
       "annotations": {
         "title": "Tx Finality Proof",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4330,7 +4330,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
@@ -4377,7 +4377,7 @@
       },
       "annotations": {
         "title": "Tx Graph Trace",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4404,7 +4404,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -4447,7 +4447,7 @@
       },
       "annotations": {
         "title": "Privacy Exposure Audit",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4474,7 +4474,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -4522,7 +4522,7 @@
       },
       "annotations": {
         "title": "Wallet Risk Report",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4549,7 +4549,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tokenAddress": {
             "type": "string",
@@ -4612,7 +4612,7 @@
       },
       "annotations": {
         "title": "Reserve Proof",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4639,7 +4639,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "protocolAddress": {
             "type": "string",
@@ -4682,7 +4682,7 @@
       },
       "annotations": {
         "title": "Protocol Health Cert",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4709,7 +4709,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
@@ -4778,7 +4778,7 @@
       },
       "annotations": {
         "title": "Verify Settlement",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4805,7 +4805,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
@@ -4870,7 +4870,7 @@
       },
       "annotations": {
         "title": "Verify Payment",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4897,7 +4897,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "code": {
             "type": "string",
@@ -4937,7 +4937,7 @@
       },
       "annotations": {
         "title": "Audit",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -4964,7 +4964,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -5023,7 +5023,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -5181,7 +5181,7 @@
       },
       "annotations": {
         "title": "Safe Intent",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5251,7 +5251,7 @@
       },
       "annotations": {
         "title": "Rfq",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5374,7 +5374,7 @@
       },
       "annotations": {
         "title": "Mev Shield Sim",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5424,7 +5424,7 @@
       },
       "annotations": {
         "title": "Sig Auditor",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5451,7 +5451,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -5510,7 +5510,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
@@ -5597,7 +5597,7 @@
       },
       "annotations": {
         "title": "Web Extract",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5624,7 +5624,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "pair": {
             "type": "string",
@@ -5682,7 +5682,7 @@
       },
       "annotations": {
         "title": "Build Swap Tx",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5709,7 +5709,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "pair": {
             "type": "string",
@@ -5755,7 +5755,7 @@
       },
       "annotations": {
         "title": "Dex Quote",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5810,7 +5810,7 @@
       },
       "annotations": {
         "title": "Llm Infer",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5837,7 +5837,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -5880,7 +5880,7 @@
       },
       "annotations": {
         "title": "Address Profile",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -5907,7 +5907,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -5950,7 +5950,7 @@
       },
       "annotations": {
         "title": "Aml Screen",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -6002,7 +6002,7 @@
       },
       "annotations": {
         "title": "X402 Auditor",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -6050,7 +6050,7 @@
       },
       "annotations": {
         "title": "Cross Chain Arb",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -6077,7 +6077,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
@@ -6120,7 +6120,7 @@
       },
       "annotations": {
         "title": "Due Diligence",
-        "readOnlyHint": false,
+        "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
@@ -6213,7 +6213,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM blockchain network"
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
           },
           "tx_hash": {
             "type": "string",
