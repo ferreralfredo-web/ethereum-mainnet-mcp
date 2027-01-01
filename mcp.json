@@ -1555,7 +1555,7 @@
     },
     {
       "name": "x402_mempool_watch",
-      "description": "Inspect live uncached pending mempool congestion, base fee pressure, and queued transaction counts on the target chain. L2 rollups without a public mempool report zero queued transactions; rejects unsupported chains with HTTP 400 and aborts without retrying on payment failure. Use for pending queue congestion; skip when a simple fee quote suffices via x402_gas_oracle, or use x402_mev for sandwich and arbitrage risk. Read-only query returning structured JSON. Cost: 0.040 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Take a live, uncached one-shot snapshot (<1s, 5s RPC timeout) of pending mempool congestion, base fee pressure, and queued tx counts on the target chain; aborts without retrying on HTTP 402 payment failure. Use for single pre-broadcast queue checks (poll at most once per block ~12s rather than tight loops; use x402_webhook_30d for continuous alerts), skip to x402_gas_oracle for simple fee quotes, or use x402_mev for sandwich risk. Read-only query returning structured JSON. Cost: 0.040 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1574,7 +1574,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+            "description": "Target EVM chain to inspect (independent of HTTP 402 payment network). Only ethereum exposes a full public pending txpool; L2 rollups (arbitrum, base, optimism, polygon) use private sequencers and return 0 queued txs with live baseFee pressure only."
           },
           "tx_hash": {
             "type": "string",
@@ -1829,7 +1829,7 @@
     },
     {
       "name": "x402_intel",
-      "description": "Classify an address as EOA or SMART_CONTRACT on the target chain (independent of HTTP 402 payment networks), returning bytecode size, transaction count, and deployment metadata. Classification is chain-specific\u2014the same address may be SMART_CONTRACT on one network and EOA with zero bytecode/nonce where undeployed or inactive. Rejects invalid addresses with HTTP 400; retry HTTP 402 with PAYMENT-SIGNATURE. Use for contract metadata; use x402_address_profile for full portfolio and AML screening. Read-only query returning structured JSON. Cost: 0.065 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Classify an address as EOA or SMART_CONTRACT on the target chain (<1s, 5s RPC timeout), returning bytecode size, nonce, and deployment metadata. Because bytecode is chain-specific, the same address may be SMART_CONTRACT on one network and EOA where undeployed; rejects invalid addresses with HTTP 400 and retries HTTP 402 via PAYMENT-SIGNATURE or prepaid pass without looping on payment failure. Use for contract metadata; use x402_address_profile for balances and AML screening. Read-only query returning structured JSON. Cost: 0.065 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1856,7 +1856,7 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-char EVM address (checksummed or lowercase) inspected strictly on the selected chain; addresses with empty runtime bytecode on that network classify as EOA"
           },
           "tx_hash": {
             "type": "string",
@@ -3527,14 +3527,14 @@
     },
     {
       "name": "x402_facilitate",
-      "description": "Verify an off-chain EIP-3009 Base USDC PAYMENT-SIGNATURE payload via ecrecover in <200ms and issue a signed secp256k1 EU zero-logs settlement receipt for third-party APIs. Pass the raw Base64 PAYMENT-SIGNATURE string in paymentHeader, optional expectedPayTo to enforce recipient matching, and optional minUnits as a 6-decimal USDC micro-unit floor (e.g. 1000000 = 1.00 USDC). Rejects malformed Base64 payloads, invalid signatures, payee mismatches, or authorizations below minUnits with HTTP 400. Use to validate incoming x402 headers before settlement; use x402_verify_settlement or x402_verify_payment to verify already-mined transactions. Read-only query returning structured JSON. Cost: 0.005 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify an off-chain EIP-3009 USDC PAYMENT-SIGNATURE header via ecrecover without broadcasting on-chain, returning a JSON verification receipt with signer, recipient, atomic value, validity window, and secp256k1 oracle signature (5s timeout). Rejects malformed Base64 strings, invalid signatures, recipient mismatches, or amounts below minUnits with HTTP 400, and aborts without retrying on payment failure. Use for pre-settlement header validation by third-party APIs; use x402_verify_settlement or x402_verify_payment to verify already-mined transactions. Read-only query returning structured JSON. Cost: 0.005 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "paymentHeader": {
             "type": "string",
-            "description": "Base64 EIP-3009 PAYMENT-SIGNATURE payload",
+            "description": "Raw Base64-encoded EIP-3009 PAYMENT-SIGNATURE JSON payload without Bearer or scheme prefixes",
             "minLength": 1
           },
           "expectedPayTo": {
@@ -3543,12 +3543,13 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "Optional 0x-prefixed 42-char recipient address; enforces exact match against EIP-3009 authorization 'to' field when provided (recipient check skipped if omitted)"
           },
           "minUnits": {
             "type": "integer",
             "default": 0,
-            "description": "Parameter 'minUnits' for facilitate execution (optional if default is set)."
+            "minimum": 0,
+            "description": "Minimum required USDC amount in 6-decimal atomic micro-units (e.g., 1000000 = 1.00 USDC; 0 default enforces no floor)"
           },
           "tx_hash": {
             "type": "string",
@@ -4530,7 +4531,7 @@
     },
     {
       "name": "x402_reserve_proof",
-      "description": "Audit live on-chain token supply against multi-vault reserve balances on the target chain and issue a secp256k1-signed Proof of Reserve certificate without modifying blockchain state. Sums live reserveAsset balances across distinct, order-independent vaultAddresses (duplicates rejected) against tokenAddress total supply; rejects invalid inputs with HTTP 400 without settling payment, while each successful call settles a fresh per-call fee without covering retries (do not auto-retry payment on timeout). Use for multi-vault reserve ratios; use x402_proof_of_solvency for single-address SLH-DSA checks, x402_proof_of_solvency_pqc for dual-PQC treasury certificates, or x402_protocol_health_cert for full protocol TVL/risk audits. Read-only query returning structured JSON. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit live on-chain tokenAddress totalSupply() against summed reserveAsset balances across 1-10 distinct, order-independent vaultAddresses on chain, issuing a secp256k1-signed Proof of Reserve certificate (<2s, 10s RPC timeout). On-chain reads are idempotent, but HTTP 402 payment (2.50 USDC) settles per successful call\u2014invalid inputs fail with HTTP 400 at zero cost, whereas repeated calls or timeout retries incur a fresh fee. Use for multi-vault reserve ratios; use x402_proof_of_solvency for single-address SLH-DSA checks, x402_proof_of_solvency_pqc for dual-PQC treasury certificates, or x402_protocol_health_cert for full protocol TVL/risk audits. Read-only query returning structured JSON. Cost: 2.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4557,7 +4558,7 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-char ERC-20 token contract address on chain whose totalSupply() is audited"
           },
           "vaultAddresses": {
             "type": "array",
@@ -4571,12 +4572,13 @@
             },
             "minItems": 1,
             "maxItems": 10,
-            "description": "List of 1 to 10 0x-prefixed reserve vault addresses"
+            "uniqueItems": true,
+            "description": "1 to 10 distinct 0x-prefixed EVM reserve vault addresses on chain (order-independent; duplicates rejected)"
           },
           "reserveAsset": {
             "type": "string",
             "default": "native",
-            "description": "Reserve asset to sum across vaults: 'native' (ETH, default) or 0x ERC-20 reserve contract address"
+            "description": "Asset backing the token on chain: 'native' for the chain's native gas token (ETH/POL) or a 0x-prefixed ERC-20 contract address"
           },
           "tx_hash": {
             "type": "string",
@@ -5690,7 +5692,7 @@
     },
     {
       "name": "x402_dex_quote",
-      "description": "Calculate Uniswap V3 swap output and price impact at current block height in <1s for amountIn (in base token decimal units) of a BASE/QUOTE pair (such as ETH/USDC, WBTC/USDC, ARB/USDC, OP/USDC, or MATIC/USDC) on the target chain. Rejects unsupported pairs or non-positive amounts with HTTP 400 and aborts without retrying on payment failure. Use for unsigned swap execution quotes with slippage/price impact; use x402_price_feed for simple spot prices without a trade size, x402_build_swap_tx for executable calldata, x402_pool_price_quote for dual-PQC signed pool quotes, or x402_pool_spot for raw pool reserves. Read-only query returning structured JSON. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Calculate live Uniswap V3 swap output, optimal fee tier, and price impact at current block height (<1s latency, 5s RPC timeout) for a BASE/QUOTE pair on the target chain. Rejects unsupported pairs or non-positive amounts with HTTP 400 and aborts without retrying on payment failure. Use for unsigned swap quotes with trade-size price impact; use x402_price_feed for spot prices without trade size, x402_build_swap_tx for executable calldata, x402_pool_price_quote for dual-PQC signed pool state, or x402_pool_spot for raw reserves. Read-only query returning structured JSON. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5714,13 +5716,18 @@
           "pair": {
             "type": "string",
             "default": "ETH/USDC",
-            "description": "Trading pair symbol to query (e.g., ETH/USD, BTC/USD, USDC/EUR).",
-            "minLength": 1
+            "pattern": "^[A-Z0-9]+/[A-Z0-9]+$",
+            "examples": [
+              "ETH/USDC",
+              "WBTC/USDC"
+            ],
+            "description": "Uppercase BASE/QUOTE token symbol pair available on Uniswap V3 on the selected chain (e.g., ETH/USDC); token order sets swap direction (BASE sold for QUOTE)."
           },
           "amountIn": {
             "type": "number",
             "default": 1.0,
-            "description": "Input token amount"
+            "exclusiveMinimum": 0,
+            "description": "Positive trade input size expressed in human-readable decimal units of the BASE token (not Wei). Auto-routes across standard Uniswap V3 fee tiers (0.05%, 0.3%, 1%)."
           },
           "tx_hash": {
             "type": "string",
