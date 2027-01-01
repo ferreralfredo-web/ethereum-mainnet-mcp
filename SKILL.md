@@ -13,7 +13,7 @@ metadata:
 
 > **Operator:** Estrategias y Desarrollos de Mercados SL (CIF ESB67486316) · Barcelona, Catalunya, EU
 > **Base URL:** `https://ferreralfredo.com`
-> **Verified Live Latency:** 2.04 ms P50 / 4.22 ms P95 (97% faster vs 59.63 ms public RPC · Audit: 2027-01-01 00:00 UTC) · https://ferreralfredo.com
+> **Verified Live Latency:** 2.20 ms P50 / 4.44 ms P95 (96% faster vs 52.55 ms public RPC · Audit: 2027-01-01 04:00 UTC) · https://ferreralfredo.com
 > **Discovery:** `/.well-known/x402.json · /.well-known/agent-card.json` · `/.well-known/mcp.json` · `/openapi.json` · `/llms.txt`
 > **Compliance:** Strict Zero-Logs (EU GDPR), 100% Non-Custodial, Flat-Rate (Zero Compute Units)
 - **Autonomous Resilience:** Google Atomic Time Drift Guard (<2s), Triple ETH/EUR Oracle (CoinGecko + Kraken + Coinbase), Live OFAC SDN Feed & RAID-6 Self-Healing.
