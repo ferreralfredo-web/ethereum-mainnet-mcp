@@ -45,16 +45,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -117,16 +117,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -179,16 +179,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -231,16 +231,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -298,16 +298,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -368,16 +368,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -407,7 +407,7 @@
     },
     {
       "name": "x402_pool_spot",
-      "description": "Query live on-chain reserves from a deployed Uniswap V2 or V3 pool contract on the target chain, returning sqrtPriceX96, tick, and liquidity for V3 pools or reserve0 and reserve1 for V2 pools. Pass the pair/pool contract address itself in pool\u2014never an ERC-20 token or EOA address\u2014and match chain to the network where that pool is deployed, distinct from HTTP 402 payment networks. Rejects non-pool addresses or wrong-chain contracts with HTTP 400; retry HTTP 402 with an EIP-3009 USDC PAYMENT-SIGNATURE header. Use ONLY for fast unsigned raw reserves of a known pool contract; use x402_price_feed for unsigned BASE/QUOTE spot prices, x402_pool_price_quote for dual-PQC signed pool quotes, x402_dex_quote for swap output, or x402_cross_chain_arb for multi-chain spreads. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Query live reserves from a Uniswap V2 or V3 pool on the selected chain. Provide the pool contract address in pool, not a token or EOA address. Returns V3 sqrtPriceX96 and tick, or V2 reserve0 and reserve1. Uses read-only eth_call and does not submit transactions. No request or result logs are retained under the service zero-logs policy. Use price-feed for pair prices or pool-price-quote for signed pool data. Cost: 0.020 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -438,16 +438,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -513,16 +513,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -569,16 +569,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -635,16 +635,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -698,16 +698,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -768,16 +768,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -831,16 +831,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -894,16 +894,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -975,16 +975,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1045,16 +1045,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1115,16 +1115,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1213,16 +1213,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1301,16 +1301,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1371,16 +1371,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1446,16 +1446,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1516,16 +1516,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1578,16 +1578,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -1637,16 +1637,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -1715,16 +1715,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1790,16 +1790,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1860,16 +1860,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -1930,16 +1930,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2018,16 +2018,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2074,16 +2074,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2138,16 +2138,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2215,16 +2215,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2276,16 +2276,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2340,16 +2340,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2410,16 +2410,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2471,16 +2471,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2537,16 +2537,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2603,16 +2603,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2677,16 +2677,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2758,16 +2758,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2829,16 +2829,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2911,16 +2911,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -2986,16 +2986,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3051,16 +3051,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3106,16 +3106,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3169,16 +3169,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3263,16 +3263,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3351,16 +3351,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3418,16 +3418,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3488,16 +3488,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3552,16 +3552,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3643,16 +3643,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3720,16 +3720,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3794,16 +3794,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3848,16 +3848,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -3932,16 +3932,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4000,16 +4000,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4068,16 +4068,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4131,16 +4131,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4200,16 +4200,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4272,16 +4272,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4349,16 +4349,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -4416,16 +4416,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4491,16 +4491,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4580,16 +4580,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4651,16 +4651,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4747,16 +4747,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4839,16 +4839,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4906,16 +4906,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -4968,16 +4968,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -5027,16 +5027,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -5075,16 +5075,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -5150,16 +5150,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5219,16 +5219,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5283,16 +5283,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5346,16 +5346,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -5393,16 +5393,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5455,16 +5455,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -5514,16 +5514,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -5566,16 +5566,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5651,16 +5651,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5724,16 +5724,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5779,16 +5779,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5849,16 +5849,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5919,16 +5919,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -5971,16 +5971,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -6022,16 +6022,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
@@ -6089,16 +6089,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -6154,16 +6154,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         },
         "required": [
@@ -6217,16 +6217,16 @@
           },
           "tx_hash": {
             "type": "string",
-            "description": "Hash de transacci\u00f3n USDC (si no se env\u00eda en cabecera)"
+            "description": "USDC transaction hash (if not sent in header)"
           },
           "x402_pass": {
             "type": "string",
-            "description": "Token prepagado x402 (si no se env\u00eda en cabecera)"
+            "description": "Prepaid x402 token (if not sent in header)"
           },
           "payment_network": {
             "type": "string",
             "default": "base",
-            "description": "Red donde se liquid\u00f3 el pago"
+            "description": "Network where the payment was settled"
           }
         }
       },
