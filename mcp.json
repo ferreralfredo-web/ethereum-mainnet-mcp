@@ -2183,7 +2183,7 @@
     },
     {
       "name": "x402_pqc_a4_certificate",
-      "description": "Issue a printable DIN A4 Post-Quantum integrity and timestamp certificate (HTML + NIST FIPS 204 ML-DSA-65 + FIPS 205 SLH-DSA-128s + RFC 3161 TSA) with zero logs retained. Client must pre-compute digest locally so original files never leave the client; optional title prints as the public document heading (avoid sensitive PII), and lang localizes legal clauses and labels on the rendered sheet. Rejects malformed digests with HTTP 400 and is non-refundable once issued; on HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header without auto-retrying payment on timeout. Use for printable DIN A4 certificates; use x402_pqc_notarize for raw JSON timestamps, x402_pqc_dual_seal for institutional JSON seals with dual-email delivery, or x402_pqc_cert_t02..t06l for specialized JSON tiers. State-changing execution returning structured JSON. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a printable DIN A4 Post-Quantum integrity and RFC 3161 timestamp certificate (<2s, 10s timeout) signed with NIST FIPS 204 + FIPS 205 and zero logs retained. Rejects malformed digests with HTTP 400; HTTP 402 payment (195.00 USDC) is non-refundable once issued (never auto-retry payment on timeout). Use for printable DIN A4 certificates; use x402_pqc_notarize for raw JSON timestamps, x402_pqc_dual_seal for institutional seals with dual-email delivery, or x402_pqc_cert_t02..t06l for specialized JSON tiers. State-changing execution returning structured JSON. Cost: 195.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2194,12 +2194,13 @@
             "examples": [
               "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "64-char SHA-256 hex digest of the file or intellectual property to certify"
+            "description": "Client-computed 64-char SHA-256 hex digest of the file to certify (raw document never leaves the client)"
           },
           "title": {
             "type": "string",
+            "maxLength": 120,
             "default": "Post-Quantum Integrity Certificate",
-            "description": "Document title printed on the DIN A4 certificate (max 120 chars)"
+            "description": "Optional public document heading printed on the DIN A4 certificate (max 120 chars; avoid sensitive PII)"
           },
           "lang": {
             "type": "string",
@@ -2217,7 +2218,7 @@
               "th"
             ],
             "default": "en",
-            "description": "Certificate output language"
+            "description": "ISO language code localizing legal clauses and labels on the DIN A4 sheet ('en' default)"
           },
           "tx_hash": {
             "type": "string",
@@ -3601,7 +3602,7 @@
     },
     {
       "name": "x402_escrow",
-      "description": "Create, inspect, or settle a conditional agent-to-agent USDC escrow verified by SHA-256 deliverable matching and a secp256k1 oracle signature. Requires distinct buyer and seller addresses (self-escrow rejected with HTTP 400); during 'release', proofPayload is UTF-8 SHA-256 hashed and matched byte-for-byte against the pre-computed lowercase expectedHash before disbursing USDC to seller (HTTP 400 on mismatch). Inspect via 'status' using the escrowId returned by 'create' before calling 'release'; 'create' and 'release' are non-idempotent and non-refundable once settled (never auto-retry payment on timeout). Use for conditional fund locking; use x402_pqc_cosign for non-custodial compliance receipts. State-changing execution returning structured JSON. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Create, inspect, or settle a conditional agent-to-agent USDC escrow (<1s, 5s timeout) verified by SHA-256 deliverable matching and a secp256k1 oracle signature. Rejects self-escrow, missing fields, or SHA-256 hash mismatches with HTTP 400; 'create' and 'release' are non-idempotent and HTTP 402 payment (0.10 USDC) is non-refundable once settled (never auto-retry payment on timeout). Use for conditional fund locking; use x402_pqc_cosign for non-custodial compliance receipts. State-changing execution returning structured JSON. Cost: 0.10 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3614,42 +3615,43 @@
               "status"
             ],
             "default": "status",
-            "description": "Escrow operation: 'create' (requires buyer, seller, amountUsdc, expectedHash), 'release' (requires escrowId, proofPayload), or 'status' (requires escrowId)"
+            "description": "Escrow operation: 'create' (mints escrowId), 'release' (verifies proofPayload and disburses USDC), or 'status' (read-only lookup; status default)"
           },
           "escrowId": {
             "type": "string",
             "default": "",
-            "description": "Unique escrow identifier (required for 'release' and 'status')"
+            "description": "Escrow identifier returned by 'create' (required when action is 'release' or 'status')"
           },
           "buyer": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "Buyer 0x EVM address (required for 'create')"
+            "description": "0x-prefixed 42-char buyer address (required for 'create'; must differ from seller)"
           },
           "seller": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "Seller 0x EVM address (required for 'create')"
+            "description": "0x-prefixed 42-char seller payout address (required for 'create'; must differ from buyer)"
           },
           "amountUsdc": {
             "type": "number",
             "default": 0,
-            "description": "Escrow amount in USDC (required for 'create')"
+            "minimum": 0,
+            "description": "Positive USDC amount in human decimal units (required and >0 for 'create')"
           },
           "conditionType": {
             "type": "string",
             "default": "sha256_deliverable",
-            "description": "Release condition type (default: sha256_deliverable)"
+            "description": "Release condition mode ('sha256_deliverable' default)"
           },
           "expectedHash": {
             "type": "string",
             "default": "",
-            "description": "Expected 64-char SHA-256 hex digest of the deliverable (required for 'create')"
+            "description": "Pre-computed 64-char lowercase SHA-256 hex digest of expected deliverable (required for 'create')"
           },
           "proofPayload": {
             "type": "string",
             "default": "",
-            "description": "Deliverable payload or digest verified against expectedHash (required for 'release')"
+            "description": "Raw UTF-8 deliverable string hashed via SHA-256 and matched byte-for-byte against expectedHash (required for 'release')"
           },
           "tx_hash": {
             "type": "string",
@@ -4118,27 +4120,27 @@
     },
     {
       "name": "x402_ai_compute_lab",
-      "description": "Execute stateless Python 3.11 stdlib code (no third-party packages, --network=none, read-only filesystem, zero logs) and sign a secp256k1 attestation binding code, input, and output SHA-256 hashes. Pass JSON-serializable input in injectData (bound as global DATA; omit or pass {} if unused), terminating with stderr on timeout/error and aborting without retrying on payment failure. Use for fast lightweight calculations; use x402_ai_compute_lab_pro (12s, 768MB, 24h receipt) or x402_ai_compute_lab_ultra (18s, 1GB) for heavier workloads. Read-only query returning structured JSON. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute stateless Python 3.11 stdlib code air-gapped (1-6s timeout, zero logs) and sign a secp256k1 attestation binding code, input, and output SHA-256 hashes. Terminates with stderr on timeout/error and aborts without retrying on HTTP 402 payment failure (0.12 USDC). Use for lightweight deterministic scripts; use x402_ai_compute_lab_pro (12s, 768MB) or x402_ai_compute_lab_ultra (18s, 1GB) for heavier workloads. Read-only query returning structured JSON. Cost: 0.12 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "code": {
             "type": "string",
-            "description": "Python 3.11 code to execute (pre-loaded variable DATA contains injectData)",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Non-empty Python 3.11 stdlib-only source code executed air-gapped (--network=none, read-only filesystem; global DATA holds injectData)"
           },
           "injectData": {
             "type": "object",
             "default": {},
-            "description": "Optional JSON object injected as DATA and /tmp/input.json"
+            "description": "Optional JSON-serializable input bound as global DATA and /tmp/input.json ({} default)"
           },
           "timeoutSec": {
             "type": "integer",
             "default": 6,
             "minimum": 1,
             "maximum": 6,
-            "description": "Max execution time in seconds (1-6)"
+            "description": "Execution timeout ceiling in seconds (1-6, 6 default)"
           },
           "tx_hash": {
             "type": "string",
@@ -4960,7 +4962,7 @@
     },
     {
       "name": "x402_pass_100",
-      "description": "Issue a 30-day prepaid API key (X-402-Pass) with 100 RPC/x402 calls to eliminate per-request EIP-3009 signing overhead. Each call mints a fresh key that expires after 30 days or 100 calls, is non-refundable once issued, and must be saved immediately from the response (never auto-retry payment on timeout). Optional chain sets preferred default EVM network metadata (ethereum default), while the key remains valid across all supported chains. Use for low-volume 30-day starter workloads; use x402_pass_500 for 500 calls, x402_pack for 24h bundles, x402_credits for 1,000 flexible units, or x402_agent_cluster for 10,000-call swarms. State-changing execution returning structured JSON. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a non-idempotent 30-day prepaid API key (X-402-Pass, <1s, 5s timeout) granting 100 RPC/x402 calls across all supported chains; save the returned key immediately as it cannot be retrieved later. HTTP 402 payment (0.35 USDC) is non-refundable once issued (never auto-retry payment on timeout). Use for starter 30-day workloads; use x402_pass_500 for 500 calls, x402_pack for 24h bundles, x402_credits for 1,000 units, or x402_agent_cluster for 10,000-call swarms. State-changing execution returning structured JSON. Cost: 0.35 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4979,7 +4981,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+            "description": "Optional preferred default EVM network metadata (ethereum default; minted X-402-Pass key works across all supported chains)"
           },
           "tx_hash": {
             "type": "string",
@@ -5284,7 +5286,7 @@
     },
     {
       "name": "x402_proof_of_solvency",
-      "description": "Verify live native on-chain balance at current block height for an EOA or multisig address on the target chain (independent of HTTP 402 payment networks) and issue a lightweight Proof of Solvency attestation signed with NIST FIPS 205 SLH-DSA. Measures native gas-token balance only (reporting zero native balance if holdings are solely ERC-20 tokens); rejects malformed addresses with HTTP 400 and is non-refundable once issued (do not auto-retry payment on timeout). Use for fast SLH-DSA treasury solvency checks; use x402_proof_of_solvency_pqc for institutional dual-PQC certificates, x402_reserve_proof for multi-vault reserve ratios, or x402_pqc_a4_certificate for printable DIN A4 seals. State-changing execution returning structured JSON. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify live native gas-token balance at current block height for an EOA or multisig on chain (<1s, 5s RPC timeout) and issue a NIST FIPS 205 SLH-DSA Proof of Solvency attestation. Rejects malformed addresses with HTTP 400; HTTP 402 payment (0.50 USDC) is non-refundable once issued (never auto-retry payment on timeout). Use for fast SLH-DSA solvency checks; use x402_proof_of_solvency_pqc for dual-PQC certificates, x402_reserve_proof for multi-vault ERC-20 reserve ratios, or x402_pqc_a4_certificate for DIN A4 seals. State-changing execution returning structured JSON. Cost: 0.50 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5299,12 +5301,12 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Parameter 'chain' for proof-of-solvency execution (optional if default is set)."
+            "description": "Target EVM chain where native balance is verified (independent of HTTP 402 payment network)"
           },
           "address": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "0x treasury EVM address"
+            "description": "0x-prefixed 42-char EOA or multisig treasury address on chain (measures native gas-token balance only; reports 0 if holdings are strictly ERC-20)"
           },
           "tx_hash": {
             "type": "string",
@@ -5575,7 +5577,7 @@
     },
     {
       "name": "x402_web_extract",
-      "description": "Fetch a public HTTPS URL (blocking private/internal IPs via SSRF filtering) and extract clean Markdown text without retaining logs. Rejects invalid URLs, SSRF targets, or unreachable upstream pages with HTTP 400, truncates oversized payloads at fetch limits, and requires PAYMENT-SIGNATURE or a prepaid pass on challenge (aborting without retrying if payment fails). Use for unsigned Markdown extraction; use x402_pqc_wrap for SLH-DSA notarized responses or x402_pqc_cert_t05 for Type 05 web forensic certificates. Read-only query returning structured JSON. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch a public HTTPS URL (<2s, 10s HTTP timeout, SSRF-filtered) and extract clean Markdown text without retaining logs, truncating oversized responses at fetch limits. Rejects non-HTTPS URLs, private IPs, or unreachable pages with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.008 USDC). Use for unsigned Markdown extraction; use x402_pqc_wrap for SLH-DSA notarized responses or x402_pqc_cert_t05 for forensic web certificates. Read-only query returning structured JSON. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5583,11 +5585,11 @@
           "url": {
             "type": "string",
             "format": "uri",
+            "pattern": "^https://",
             "examples": [
               "https://ethereum.org"
             ],
-            "description": "Public https:// URL to extract clean text/Markdown from",
-            "minLength": 1
+            "description": "Public external https:// URL to fetch and convert to Markdown (private/loopback SSRF targets and non-HTTPS URLs are rejected)"
           },
           "tx_hash": {
             "type": "string",
@@ -5793,19 +5795,19 @@
     },
     {
       "name": "x402_llm_infer",
-      "description": "Run stateless, zero-data-retention LLM inference (qwen3:8b) on local EU bare-metal GPU without storing prompts or outputs. Include full context inside prompt (no multi-turn memory is retained across calls) and use optional system to constrain output format, language, or persona; rejects empty prompts with HTTP 400. On HTTP 402 PAYMENT-REQUIRED, retry with an EIP-3009 USDC PAYMENT-SIGNATURE header or prepaid X-402-Pass / X-X402-Session token. Use for low-cost unsigned text generation; use x402_private_ai_oracle for dual-PQC signed outputs, x402_meimei_architect for EVM/Solidity audits, or x402_ai_compute_lab for Python sandboxes. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Run stateless zero-data-retention LLM inference (qwen3:8b, ~2-5s, 15s GPU timeout) without storing prompts or outputs. Rejects empty prompts with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.025 USDC). Use for unsigned text generation; use x402_private_ai_oracle for dual-PQC signed outputs, x402_meimei_architect for EVM/Solidity audits, or x402_ai_compute_lab for Python sandboxes. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "prompt": {
             "type": "string",
-            "description": "Prompt for zero-logs local Meimei GPU inference",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Non-empty stateless user prompt with full context included (no multi-turn conversation memory is retained across calls)"
           },
           "system": {
             "type": "string",
-            "description": "Optional system role instruction"
+            "description": "Optional system role instruction constraining output format, persona, or language"
           },
           "tx_hash": {
             "type": "string",
@@ -6158,29 +6160,45 @@
     },
     {
       "name": "x402_webhook_30d",
-      "description": "Create a 30-day HMAC-SHA256 signed real-time transaction and transfer webhook subscription for a monitored address on the target chain (independent of HTTP 402 payment networks). Delivers JSON POST payloads signed with a per-subscription HMAC secret returned once upon creation; webhookUrl must be a reachable external HTTPS endpoint (private/SSRF targets or invalid addresses fail with HTTP 400), while optional email is retained solely during the 30-day window for delivery-failure alerts. Each settled call provisions a distinct subscription without auto-renewal and is non-refundable (do not auto-retry payment on timeout). Use for 30-day production monitoring; use x402_whale_watch for lightweight single-address alerts or x402_asset_transfers for historical transfer queries. State-changing execution returning structured JSON. Cost: 25.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Create a non-idempotent 30-day HMAC-SHA256 signed real-time transaction webhook subscription for address on chain (<1s, 5s timeout), returning a one-time per-subscription HMAC secret without auto-renewal. Rejects invalid addresses or non-HTTPS/SSRF webhook URLs with HTTP 400; HTTP 402 payment (25.00 USDC) is non-refundable once provisioned (never auto-retry payment on timeout). Use for 30-day production monitoring; use x402_whale_watch for lightweight alerts or x402_asset_transfers for historical queries. State-changing execution returning structured JSON. Cost: 25.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ethereum",
+              "arbitrum",
+              "base",
+              "optimism",
+              "polygon"
+            ],
+            "default": "ethereum",
+            "examples": [
+              "ethereum",
+              "base"
+            ],
+            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+          },
           "address": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-char EVM address monitored for real-time transactions and transfers on chain"
           },
           "webhook": {
             "type": "string",
             "format": "uri",
-            "description": "HTTPS endpoint for HMAC-signed alerts",
-            "minLength": 1
+            "pattern": "^https://",
+            "description": "Public external https:// endpoint receiving HMAC-SHA256 signed JSON POST payloads (private/SSRF IPs and HTTP rejected)"
           },
           "email": {
             "type": "string",
             "format": "email",
-            "description": "Notification email"
+            "description": "Optional alert email retained solely during the 30-day subscription window for delivery-failure notices"
           },
           "tx_hash": {
             "type": "string",
