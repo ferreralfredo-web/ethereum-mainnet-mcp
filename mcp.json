@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "x402_evm_rpc",
-      "description": "Execute a read-only Ethereum JSON-RPC method on the target network (distinct from HTTP 402 payment rails). Supply positional JSON-RPC arguments in params (or [] for zero-arg calls) and optional request id for JSON-RPC correlation. Rejects write methods or oversized eth_getLogs ranges with HTTP 400 and enforces rate limits (HTTP 429 on bursts). Use for custom JSON-RPC calls; use x402_pqc_rpc_proof for SLH-DSA state proofs or x402_erc20_balances and x402_tx_receipt for typed queries. Read-only query returning structured JSON. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only Ethereum JSON-RPC method on network (<1s, 5s RPC timeout) without broadcasting transactions. Rejects write methods or oversized eth_getLogs ranges with HTTP 400, enforces burst rate limits (HTTP 429), and aborts without retrying on HTTP 402 payment failure (0.004 USDC). Use for raw JSON-RPC calls; use x402_pqc_rpc_proof for SLH-DSA state proofs or x402_erc20_balances and x402_tx_receipt for typed queries. Read-only query returning structured JSON. Cost: 0.004 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -21,27 +21,27 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+            "description": "Target EVM chain to query via JSON-RPC (independent of HTTP 402 payment settlement network)"
           },
           "method": {
             "type": "string",
+            "pattern": "^(eth|net|web3)_[a-zA-Z0-9_]+$",
             "default": "eth_blockNumber",
             "examples": [
               "eth_blockNumber",
               "eth_getBalance"
             ],
-            "description": "Standard Ethereum JSON-RPC method",
-            "minLength": 1
+            "description": "Read-only Ethereum JSON-RPC method name (write/admin methods rejected)"
           },
           "params": {
             "type": "array",
             "default": [],
-            "description": "JSON-RPC positional parameters"
+            "description": "Positional JSON-RPC arguments matching method signature ([] default for zero-arg calls)"
           },
           "id": {
             "type": "integer",
             "default": 1,
-            "description": "JSON-RPC request ID"
+            "description": "Optional JSON-RPC correlation request ID (1 default)"
           },
           "tx_hash": {
             "type": "string",
@@ -156,7 +156,7 @@
     },
     {
       "name": "x402_gas_oracle",
-      "description": "Estimate real-time EIP-1559 baseFeeGwei and slow, standard, and fast priority gas tiers in decimal Gwei from bare-metal EU nodes. The chain parameter selects the queried EVM execution network (independent of HTTP 402 payment networks; L2 rollups report sub-Gwei base fees), and unsupported chains return HTTP 400. Use for fee estimation; use x402_mev for sandwich risk or x402_tx_nonce_sim for full nonce and ETH balance checks. Read-only query returning structured JSON. Cost: 0.010 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch live uncached EIP-1559 baseFeeGwei and slow, standard, and fast priority fee tiers in decimal Gwei on chain (<1s, 5s RPC timeout). Aborts without retrying on HTTP 402 payment failure (0.010 USDC). Use for fee estimation; use x402_mev for sandwich risk, x402_mempool_watch for pending queue depth, or x402_tx_nonce_sim for nonce and ETH balance checks. Read-only query returning structured JSON. Cost: 0.010 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -175,7 +175,7 @@
               "ethereum",
               "base"
             ],
-            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+            "description": "Target EVM chain for live EIP-1559 fee telemetry (independent of HTTP 402 payment network; L2 rollups report sub-Gwei base fees)"
           },
           "tx_hash": {
             "type": "string",
@@ -215,19 +215,19 @@
     },
     {
       "name": "x402_ens",
-      "description": "Resolve an ENS .eth name to its Ethereum address or perform reverse lookup from address to primary ENS name with zero logs. Pass either name or address (if both are supplied, address takes precedence; rejects missing or malformed inputs with HTTP 400) and returns null when unregistered. Retry HTTP 402 with PAYMENT-SIGNATURE or a prepaid pass; use x402_address_profile for balances and AML risk. Read-only query returning structured JSON. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve an ENS .eth name to its Ethereum Mainnet address or reverse-resolve an address to its primary ENS name (<1s, 5s RPC timeout). Returns null when unregistered, rejects missing or malformed inputs with HTTP 400, and aborts without retrying on HTTP 402 payment failure (0.012 USDC). Use for ENS forward/reverse lookups; use x402_address_profile for balances and AML risk. Read-only query returning structured JSON. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "name": {
             "type": "string",
-            "description": "ENS domain name to forward-resolve (e.g., vitalik.eth)"
+            "description": "ENS .eth domain name to forward-resolve on Ethereum Mainnet (e.g., vitalik.eth; ignored if address is also provided)"
           },
           "address": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "0x EVM address to reverse-resolve (used if name is omitted)"
+            "description": "0x-prefixed 42-char EVM address to reverse-resolve to its primary ENS name (takes precedence over name if both are supplied)"
           },
           "tx_hash": {
             "type": "string",
@@ -808,7 +808,7 @@
     },
     {
       "name": "x402_decoded_tx_explain",
-      "description": "Fetch a confirmed mined EVM transaction on the target chain and decode status, parties, native value, 4-byte selector, gas used, and event count into structured JSON with zero logs. Match chain to the network where txHash was mined (cross-chain hashes return not-found); rejects unmined, pending, or malformed hashes with HTTP 400 and aborts without retrying on payment failure. Use for structured JSON decoding; use x402_ai_explain_tx for natural-language summaries or x402_tx_receipt for raw event logs. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch a confirmed mined EVM transaction on chain (<1s, 5s RPC timeout) and decode status, parties, native value, 4-byte selector, gas used, and event count into structured JSON. Rejects unmined, pending, cross-chain, or malformed hashes with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.025 USDC). Use for structured JSON decoding; use x402_ai_explain_tx for natural-language summaries or x402_tx_receipt for raw event logs. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -823,12 +823,12 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+            "description": "Target EVM chain where txHash was mined (independent of HTTP 402 payment settlement network)"
           },
           "txHash": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{64}$",
-            "description": "0x-prefixed 66-character transaction hash"
+            "description": "0x-prefixed 66-character confirmed mined transaction hash on chain (unmined, pending, or cross-chain hashes fail)"
           },
           "tx_hash": {
             "type": "string",
@@ -934,22 +934,24 @@
     },
     {
       "name": "x402_erc4337_userop_sim",
-      "description": "Dry-run an ERC-4337 Account Abstraction UserOperation on the target chain without broadcasting or altering on-chain state. Supply the counterfactual or deployed smart wallet address in sender, the matching EntryPoint contract in entryPoint, and account-level execution calldata in callData (not outer bundler handleOps). Returns simulationSuccess=false with revertReason when execution reverts, rejects invalid addresses or unsupported EntryPoints with HTTP 400, and aborts without retrying on payment failure. Use for ERC-4337 UserOperations; use x402_simulate or x402_guard_tx for standard EOA transactions. Read-only query returning structured JSON. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Dry-run an ERC-4337 Account Abstraction UserOperation on chain via eth_call (<2s, 5s RPC timeout) without broadcasting or altering state. Returns simulationSuccess=false with revertReason on revert, rejects invalid addresses or unsupported EntryPoints with HTTP 400, and aborts without retrying on HTTP 402 payment failure (0.035 USDC). Use for ERC-4337 smart account operations; use x402_simulate or x402_guard_tx for standard EOA transactions. Read-only query returning structured JSON. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "userOp": {
             "type": "object",
-            "description": "ERC-4337 UserOperation payload containing at minimum sender (0x smart account address) and callData (0x hex)",
+            "description": "ERC-4337 UserOperation object containing at minimum sender and account-level callData (not outer bundler handleOps calldata)",
             "properties": {
               "sender": {
                 "type": "string",
-                "pattern": "^0x[a-fA-F0-9]{40}$"
+                "pattern": "^0x[a-fA-F0-9]{40}$",
+                "description": "0x-prefixed 42-char counterfactual or deployed ERC-4337 smart account address"
               },
               "callData": {
                 "type": "string",
-                "default": "0x"
+                "default": "0x",
+                "description": "0x-prefixed hex account execution calldata (0x default)"
               }
             },
             "required": [
@@ -1015,7 +1017,7 @@
     },
     {
       "name": "x402_asset_transfers",
-      "description": "Scan incoming and outgoing ERC-20 Transfer event logs for address across a lookback window from latest minus blocks to latest on the target chain. Returns up to 100 matching transfers in oldest-first order within that single window without pagination (empty list if none), with zero logs retained; rejects invalid addresses or out-of-range blocks with HTTP 400. Use for bounded transfer history; use x402_erc20_balances for current balances, x402_tx_graph_trace for single-tx hops, or x402_whale_watch for live alerts. Read-only query returning structured JSON. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Scan incoming and outgoing ERC-20 Transfer event logs for address on chain (<2s, 10s RPC timeout), returning up to 100 transfers in oldest-first order without pagination (empty list if none). Rejects invalid addresses or out-of-range blocks with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.030 USDC). Use for bounded transfer history; use x402_erc20_balances for current balances, x402_tx_graph_trace for single-tx hops, or x402_whale_watch for live alerts. Read-only query returning structured JSON. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1030,19 +1032,19 @@
               "polygon"
             ],
             "default": "ethereum",
-            "description": "Target EVM chain to query (independent of HTTP 402 payment settlement network)"
+            "description": "Target EVM chain to scan (independent of HTTP 402 payment settlement network)"
           },
           "address": {
             "type": "string",
             "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-character EOA or contract address queried for incoming and outgoing ERC-20 Transfer logs"
           },
           "blocks": {
             "type": "integer",
             "default": 500,
             "minimum": 1,
             "maximum": 5000,
-            "description": "Recent block lookback window (1-5000)"
+            "description": "Recent block lookback window from latest minus blocks to latest (1-5000, 500 default; results cap at 100 transfers oldest-first without pagination)"
           },
           "tx_hash": {
             "type": "string",
@@ -1344,7 +1346,7 @@
     },
     {
       "name": "x402_abi_fetch",
-      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata on the target chain. Pass a proxy or direct contract address matching the deployment chain. Chained proxies resolve to the final target, EIP-2535 Diamonds return top-level selectors only, and undeployed addresses return EOA with empty selectors. Rejects malformed addresses with HTTP 400 and aborts without retrying on payment failure. Use for contract interface discovery; use x402_contract_storage for raw storage slots or x402_decode for raw hex calldata. Read-only query returning structured JSON. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve EIP-1967 and EIP-1167 proxy implementations and extract 4-byte function selectors and bytecode metadata on chain (<1s, 5s RPC timeout). Chained proxies resolve to the final target while EIP-2535 Diamonds return top-level selectors only; rejects malformed addresses with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.030 USDC). Use for contract interface discovery; use x402_contract_storage for raw storage slots or x402_decode for raw hex calldata. Read-only query returning structured JSON. Cost: 0.030 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1371,7 +1373,7 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-char proxy (EIP-1967/1167) or direct contract address on chain; undeployed addresses return EOA with empty selectors"
           },
           "tx_hash": {
             "type": "string",
@@ -2319,7 +2321,7 @@
     },
     {
       "name": "x402_pqc_cert_t03",
-      "description": "Issue a Type 03 EU AI Act (Arts. 12 & 58) decision traceability and integrity certificate signed with NIST FIPS 204 + FIPS 205 for AI model outputs or agent logs. Client must pre-compute decisionHash locally so plaintext never leaves the client; optional modelId and context are embedded as auditable metadata in the signed certificate. Rejects malformed digests with HTTP 400 and is non-refundable once issued (do not auto-retry payment on timeout). Use specifically for formal EU AI Act compliance certificates; use x402_ai_decision_receipt (0.25 USDC) for lightweight per-decision receipts, x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t05 for web snapshots, or x402_pqc_cert_t06..t06l for ML-KEM-768 encrypted envelopes. State-changing execution returning structured JSON. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a Type 03 EU AI Act (Arts. 12 & 58) decision traceability certificate (<1s, 5s timeout) signed with NIST FIPS 204 + FIPS 205. Rejects malformed digests with HTTP 400; HTTP 402 payment (29.00 USDC) is non-refundable once issued (never auto-retry payment on timeout). Use for formal EU AI Act certificates; use x402_ai_decision_receipt for lightweight receipts, x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t04 for code releases, x402_pqc_cert_t05 for web snapshots, or x402_pqc_cert_t06..t06l for ML-KEM-768 envelopes. State-changing execution returning structured JSON. Cost: 29.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2330,17 +2332,18 @@
             "examples": [
               "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "64-char SHA-256 hex digest of the AI decision record"
+            "description": "Client-computed 64-char SHA-256 hex digest of the AI decision record (raw plaintext never leaves the client)"
           },
           "modelId": {
             "type": "string",
             "default": "autonomous-agent",
-            "description": "Identifier of the AI model or agent system"
+            "description": "Optional identifier of the AI model or agent system embedded in the signed certificate (autonomous-agent default)"
           },
           "context": {
             "type": "string",
+            "maxLength": 160,
             "default": "EU-AI-Act-Art12-Traceability",
-            "description": "Non-confidential compliance label"
+            "description": "Optional non-confidential compliance label embedded in the certificate (max 160 chars)"
           },
           "tx_hash": {
             "type": "string",
@@ -2383,7 +2386,7 @@
     },
     {
       "name": "x402_pqc_cert_t04",
-      "description": "Issue a Type 04 software release and source code authorship seal signed with NIST FIPS 204 + FIPS 205. Client must pre-compute digest locally from the release archive or Git commit so source code never leaves the client; version and optional repo are embedded as auditable metadata in the signed seal. Re-issuing on a previously sealed digest mints an independent certificate with a fresh timestamp without revoking prior seals; rejects malformed digests with HTTP 400 and is non-refundable (do not auto-retry payment on timeout). Use specifically for software releases; use x402_pqc_cert_t02 for domain TLS audits, x402_pqc_cert_t03 for EU AI Act logs, x402_pqc_cert_t05 for web snapshots, x402_pqc_cert_t06..t06l for ML-KEM-768 envelopes, or x402_pqc_a4_certificate for printable DIN A4 documents. State-changing execution returning structured JSON. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Issue a Type 04 software release authorship seal (<1s, 5s timeout) signed with NIST FIPS 204 + FIPS 205; re-issuing on an existing digest mints a new timestamped seal without revoking prior ones. Rejects malformed digests or empty versions with HTTP 400; HTTP 402 payment (95.00 USDC) is non-refundable (never auto-retry payment on timeout). Use for software releases; use x402_pqc_cert_t02 for TLS audits, x402_pqc_cert_t03 for EU AI Act logs, x402_pqc_cert_t05 for web snapshots, x402_pqc_cert_t06..t06l for ML-KEM-768 envelopes, or x402_pqc_a4_certificate for DIN A4 documents. State-changing execution returning structured JSON. Cost: 95.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2394,23 +2397,25 @@
             "examples": [
               "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
             ],
-            "description": "64-char SHA-256 hex digest of the release archive or source tree"
+            "description": "Client-computed 64-char SHA-256 hex digest of the release archive or Git commit (source code never leaves the client)"
           },
           "version": {
             "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
             "examples": [
               "v2.8.0"
             ],
-            "description": "Software release version tag",
-            "minLength": 1
+            "description": "Non-empty software release version tag sealed inside the certificate"
           },
           "repo": {
             "type": "string",
             "default": "",
+            "maxLength": 160,
             "examples": [
               "ferreralfredo-web/ethereum-mainnet-mcp"
             ],
-            "description": "Optional repository identifier"
+            "description": "Optional repository identifier embedded as auditable metadata (empty default)"
           },
           "tx_hash": {
             "type": "string",
@@ -4245,7 +4250,7 @@
     },
     {
       "name": "x402_tx_finality_proof",
-      "description": "Verify whether a mined transaction on the target chain (independent of HTTP 402 payment networks) has reached irreversible Casper FFG or rollup finality and issue a secp256k1-signed receipt. Masks sender, receiver, and value by default for GDPR compliance unless ownerSignature provides an EIP-191 personal_sign of 'Verify ownership for Ferrer RPC: <lowercase_address>'. Returns finalized=false if unmined or still within the finality window, rejects invalid hashes or mismatched signatures with HTTP 400, and is non-refundable once issued. Use for cryptographic finality proofs; use x402_tx_receipt for raw logs, x402_decoded_tx_explain for decoded JSON, or x402_verify_settlement for payment threshold proofs. Read-only query returning structured JSON. Cost: 1.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Verify whether a mined transaction on chain (<1s, 5s RPC timeout) has reached irreversible Casper FFG or rollup finality and issue a secp256k1-signed receipt. Returns finalized=false if unmined or within the finality window, rejects invalid hashes or mismatched signatures with HTTP 400, and HTTP 402 payment (1.00 USDC) is non-refundable once issued. Use for cryptographic finality proofs; use x402_tx_receipt for raw logs, x402_decoded_tx_explain for decoded JSON, or x402_verify_settlement for payment proofs. Read-only query returning structured JSON. Cost: 1.00 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -4268,13 +4273,16 @@
           },
           "txHash": {
             "type": "string",
-            "description": "0x transaction hash (66 chars)",
-            "minLength": 1
+            "pattern": "^0x[a-fA-F0-9]{64}$",
+            "examples": [
+              "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"
+            ],
+            "description": "0x-prefixed 66-char mined transaction hash on chain to verify for Casper FFG or rollup finality"
           },
           "ownerSignature": {
             "type": "string",
             "default": "",
-            "description": "Optional EIP-191 signature of Verify ownership for Ferrer RPC: <lowercase_address> to include sender, receiver, and value"
+            "description": "Optional EIP-191 personal_sign signature of 'Verify ownership for Ferrer RPC: <lowercase_address>'; empty default masks sender, receiver, and value for GDPR compliance"
           },
           "tx_hash": {
             "type": "string",
@@ -5840,7 +5848,7 @@
     },
     {
       "name": "x402_address_profile",
-      "description": "Aggregate EOA or smart contract classification, native and canonical ERC-20 balances, nonce, and AML risk score for address on the target chain in one call. Accepts checksummed or lowercase EOA/contract addresses; chain scopes all checks to that single network (returning zero balances and clean risk where inactive). Rejects invalid addresses with HTTP 400 and retries HTTP 402 via PAYMENT-SIGNATURE or prepaid pass. Use for full account overview; use x402_erc20_balances for tokens only or x402_aml_screen for sanctions. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Aggregate EOA/contract classification, native and canonical ERC-20 balances, nonce, and AML risk score for address on chain (<1s, 5s RPC timeout). Returns zero balances and clean risk if inactive on chain, rejects invalid addresses with HTTP 400, and aborts without retrying on HTTP 402 payment failure (0.025 USDC). Use for full account overview; use x402_erc20_balances for tokens only or x402_aml_screen for sanctions. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5867,7 +5875,7 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-char EOA or contract address (checksummed or lowercase) evaluated strictly on chain without cross-chain aggregation"
           },
           "tx_hash": {
             "type": "string",
@@ -5980,7 +5988,7 @@
     },
     {
       "name": "x402_x402_auditor",
-      "description": "Probe an external public HTTPS endpoint (blocking private/internal IPs via SSRF filtering) to validate its HTTP 402 PAYMENT-REQUIRED header, x402 v2 schema, EIP-3009 USDC domain, TLS certificate, and response latency. Rejects non-HTTPS, SSRF, or unreachable URLs with HTTP 400; returns a diagnostic failure verdict if the endpoint omits HTTP 402 or times out, and aborts without retrying on payment failure. Use to audit third-party x402 endpoints; use x402_facilitate to verify client PAYMENT-SIGNATURE headers or x402_pqc_wrap for general SLH-DSA HTTP notarization. Read-only query returning structured JSON. Cost: 0.15 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Probe an external public HTTPS endpoint (<2s, 10s HTTP timeout, SSRF-filtered) to validate its HTTP 402 PAYMENT-REQUIRED header, x402 v2 schema, EIP-3009 USDC domain, and TLS certificate. Rejects non-HTTPS, private IPs, or unreachable URLs with HTTP 400, returns a diagnostic failure verdict if HTTP 402 is missing, and aborts without retrying on payment failure (0.15 USDC). Use to audit external x402 endpoints; use x402_facilitate to verify PAYMENT-SIGNATURE headers or x402_pqc_wrap for SLH-DSA notarization. Read-only query returning structured JSON. Cost: 0.15 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -5988,8 +5996,8 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "description": "External https:// x402 endpoint URL to certify",
-            "minLength": 1
+            "pattern": "^https://",
+            "description": "Public external https:// x402 endpoint URL to probe (HTTP, private/loopback SSRF IPs, and invalid URLs are rejected)"
           },
           "tx_hash": {
             "type": "string",
