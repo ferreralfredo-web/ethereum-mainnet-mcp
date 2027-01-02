@@ -84,7 +84,7 @@
     },
     {
       "name": "x402_price_feed",
-      "description": "Fetch live uncached Uniswap V3 spot prices at current block height on chain (<1s, 5s RPC timeout). Rejects unsupported pairs with HTTP 400; on HTTP 402, retry with PAYMENT-SIGNATURE or prepaid pass without looping on payment failure. Use for fast unsigned BASE/QUOTE spot prices without trade size; use x402_dex_quote for swap output with price impact, x402_pool_price_quote for dual-PQC signed pool state, or x402_pool_spot for raw pool reserves. Read-only query returning structured JSON. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch live uncached Uniswap V3 spot prices at current block height on chain (<1s, 5s RPC timeout, zero logs). Rejects unsupported pairs with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.008 USDC). Use when you need fast unsigned BASE/QUOTE spot prices; do not use for trade-size swap quotes (use x402_dex_quote instead) or dual-PQC signed pool state (use x402_pool_price_quote instead). Read-only query returning structured JSON. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -108,12 +108,12 @@
           "pair": {
             "type": "string",
             "default": "ETH/USDC",
-            "pattern": "^[A-Z0-9]+/[A-Z0-9]+$",
+            "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$",
             "examples": [
               "ETH/USDC",
               "WBTC/USDC"
             ],
-            "description": "Uppercase BASE/QUOTE Uniswap V3 pair on chain (e.g., ETH/USDC); returns spot price in QUOTE units per 1 BASE"
+            "description": "Slash-delimited BASE/QUOTE Uniswap V3 pair on chain (e.g., ETH/USDC); returns spot price in QUOTE units per 1 BASE"
           },
           "tx_hash": {
             "type": "string",
@@ -1157,7 +1157,7 @@
     },
     {
       "name": "x402_guard_tx",
-      "description": "Evaluate unsigned transaction safety on chain (<2s, 5s RPC timeout) via eth_call simulation, bytecode inspection, OFAC screening, and spend/slippage limits without broadcasting. Returns a SAFE/WARN/CRITICAL verdict plus a signed secp256k1 challenge code for policy approval; rejects invalid addresses or malformed hex with HTTP 400 and aborts without retrying on HTTP 402 payment failure. Use as a pre-sign firewall; use x402_simulate for raw dry-run output only or x402_safe_exec_bundle to include pending-block MEV risk. Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Evaluate unsigned transaction safety on chain (<2s, 5s RPC timeout, zero logs) via eth_call simulation, bytecode inspection, OFAC screening, and spend/slippage limits without broadcasting. Returns a SAFE/WARN/CRITICAL verdict plus a signed secp256k1 challenge code; rejects invalid addresses or malformed hex with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.025 USDC). Use when you need a pre-sign firewall; do not use for raw dry-run output only (use x402_simulate instead) or pending-block MEV risk (use x402_safe_exec_bundle instead). Read-only query returning structured JSON. Cost: 0.025 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -1975,7 +1975,7 @@
     },
     {
       "name": "x402_trace",
-      "description": "Execute a read-only EVM call trace on the target chain (independent of HTTP 402 payment networks) returning internal sub-calls, opcodes, and execution depth for an unsigned transaction without broadcasting. Supply actual sender in from and exact Wei amount in value so internal call frames reflect real balance and permission state; rejects invalid addresses or malformed hex calldata with HTTP 400, and on HTTP 402 retry with PAYMENT-SIGNATURE or prepaid pass. Use when debugging internal contract calls; use x402_simulate for simple pass/fail. Read-only query returning structured JSON. Cost: 0.085 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Execute a read-only EVM call trace on chain (<2s, 5s RPC timeout, zero logs) returning internal sub-calls, opcodes, and execution depth without broadcasting. Rejects invalid addresses or malformed hex calldata with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.085 USDC). Use when debugging internal contract call frames; do not use for simple pass/fail dry-runs (use x402_simulate instead) or pre-sign drainer verdicts (use x402_guard_tx instead). Read-only query returning structured JSON. Cost: 0.085 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -2002,7 +2002,7 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "Optional 0x-prefixed sender address for eth_call balance/permission state (defaults to zero address if omitted)"
           },
           "to": {
             "type": "string",
@@ -2010,17 +2010,17 @@
             "examples": [
               "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
             ],
-            "description": "0x-prefixed 42-character EVM address"
+            "description": "0x-prefixed 42-char target contract or recipient address"
           },
           "data": {
             "type": "string",
             "default": "0x",
-            "description": "0x-prefixed hex-encoded calldata payload for contract simulation (e.g., 0x)."
+            "description": "0x-prefixed hex calldata (0x default traces a plain native transfer)"
           },
           "value": {
             "type": "string",
             "default": "0x0",
-            "description": "Parameter 'value' for trace execution (optional if default is set)."
+            "description": "Native gas token value in Wei as 0x hex or decimal string (0x0 default)"
           },
           "tx_hash": {
             "type": "string",
@@ -5409,14 +5409,14 @@
     },
     {
       "name": "x402_sig_auditor",
-      "description": "Audit an off-chain EIP-712 typed data object (domain, types, primaryType, message) or Permit2 approval structure for phishing and unlimited token spend risks before signing, returning a verdict signed with NIST FIPS 205 SLH-DSA. Rejects malformed JSON with HTTP 400; retry HTTP 402 with PAYMENT-SIGNATURE and never auto-retry payment on timeout. Use for off-chain signature and Permit2 inspection; use x402_audit for on-chain contract bytecode or x402_safe_intent for transaction simulation. Read-only query returning structured JSON. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Audit an off-chain EIP-712 or Permit2 typed data object (<1s, 5s timeout, zero logs) for phishing and unlimited spend risks, returning a NIST FIPS 205 SLH-DSA verdict. Rejects malformed or empty payloads with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.035 USDC). Use when inspecting off-chain signatures before signing; do not use for on-chain contract bytecode (use x402_audit instead) or transaction simulation (use x402_safe_intent instead). Read-only query returning structured JSON. Cost: 0.035 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "typedData": {
             "type": "object",
-            "description": "EIP-712 typed data JSON payload to audit"
+            "description": "Non-empty EIP-712 or Permit2 typed data JSON object containing domain, types, primaryType, and message fields"
           },
           "tx_hash": {
             "type": "string",
