@@ -84,7 +84,7 @@
     },
     {
       "name": "x402_price_feed",
-      "description": "Fetch live uncached Uniswap V3 spot prices at current block height on chain (<1s, 5s RPC timeout, zero logs). Rejects unsupported pairs with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.008 USDC). Use when you need fast unsigned BASE/QUOTE spot prices; do not use for trade-size swap quotes (use x402_dex_quote instead) or dual-PQC signed pool state (use x402_pool_price_quote instead). Read-only query returning structured JSON. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Fetch live uncached Uniswap V3 spot prices at current block height on chain (<1s, 5s RPC timeout, zero logs). Rejects invalid or unsupported pairs with HTTP 400 and aborts without retrying on HTTP 402 payment failure (0.008 USDC). Use for fast unsigned BASE/QUOTE spot prices; do not use for trade-size swap quotes (use x402_dex_quote instead) or signed pool state (use x402_pool_price_quote instead). Read-only query returning structured JSON. Cost: 0.008 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -113,7 +113,7 @@
               "ETH/USDC",
               "WBTC/USDC"
             ],
-            "description": "Slash-delimited BASE/QUOTE Uniswap V3 pair on chain (e.g., ETH/USDC); returns spot price in QUOTE units per 1 BASE"
+            "description": "BASE/QUOTE Uniswap V3 trading pair on chain (e.g., ETH/USDC); returns spot price in QUOTE per 1 BASE"
           },
           "tx_hash": {
             "type": "string",
@@ -215,13 +215,14 @@
     },
     {
       "name": "x402_ens",
-      "description": "Resolve an ENS .eth name to its Ethereum Mainnet address or reverse-resolve an address to its primary ENS name (<1s, 5s RPC timeout). Returns null when unregistered, rejects missing or malformed inputs with HTTP 400, and aborts without retrying on HTTP 402 payment failure (0.012 USDC). Use for ENS forward/reverse lookups; use x402_address_profile for balances and AML risk. Read-only query returning structured JSON. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
+      "description": "Resolve an ENS .eth domain to its Ethereum Mainnet address or reverse-resolve a 0x address to its primary ENS name (<1s, 5s RPC timeout, zero logs). Returns null when unregistered, rejects missing or malformed inputs with HTTP 400, and aborts without retrying on HTTP 402 payment failure (0.012 USDC). Use for ENS forward/reverse lookups; do not use for token balances or AML risk (use x402_address_profile instead). Read-only query returning structured JSON. Cost: 0.012 USDC via HTTP 402 (Base, Polygon & Monad USDC).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 3,
             "description": "ENS .eth domain name to forward-resolve on Ethereum Mainnet (e.g., vitalik.eth; ignored if address is also provided)"
           },
           "address": {
@@ -242,7 +243,19 @@
             "default": "base",
             "description": "Network where the payment was settled"
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "name"
+            ]
+          },
+          {
+            "required": [
+              "address"
+            ]
+          }
+        ]
       },
       "outputSchema": {
         "type": "object",
